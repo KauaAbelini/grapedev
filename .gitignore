@@ -1,0 +1,14 @@
+# Chave da IA do Nex (fica só no seu computador)
+backend/nex/api/nex_chave.php
+
+# falas do Nex guardadas em cache
+backend/nex/cache_voz/
+
+# senha do e-mail (recuperação de senha)
+backend/services/email_config.php
+
+# respostas do Nex em cache
+backend/nex/cache_resp/
+
+# copia do banco com dados de usuarios (nao vai pro GitHub)
+docs/banco/

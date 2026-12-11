@@ -21,23 +21,23 @@
     <style>
       /* ================= IDENTIDADE GRAPEDEV ================= */
       :root {
-        --ink: #f5f1fa;
+        --ink: #f1f4fa;
         --muted: #a39cb5;
         --soft: #c9c3d6;
-        --line: rgba(150, 60, 255, 0.2);
+        --line: rgba(60, 132, 255, 0.2);
         --line-soft: rgba(255, 255, 255, 0.07);
-        --glass: rgba(9, 6, 20, 0.82);
-        --glass-strong: rgba(8, 5, 18, 0.94);
-        --purple: #963cff;
-        --purple-light: #b46cff;
-        --purple-deep: #7021e8;
+        --glass: rgba(6, 11, 20, 0.82);
+        --glass-strong: rgba(5, 10, 18, 0.94);
+        --purple: #3c84ff;
+        --purple-light: #6ca2ff;
+        --purple-deep: #1c69ed;
         --blue: #4388ff;
         --cyan: #3fd0ff;
-        --violet: #a45cff;
-        --grad: linear-gradient(100deg, #7021e8, #a744ff);
-        --grad-water: linear-gradient(100deg, #963cff, #4388ff 60%, #3fd0ff);
+        --violet: #5c98ff;
+        --grad: linear-gradient(100deg, #1c69ed, #4489ff);
+        --grad-water: linear-gradient(100deg, #3c84ff, #4388ff 60%, #3fd0ff);
         --side-w: 88px;
-        --panel-w: 340px;
+        --panel-w: 390px;
       }
       * {
         box-sizing: border-box;
@@ -48,7 +48,7 @@
         height: 100%;
         margin: 0;
         overflow: hidden;
-        background: #05030d;
+        background: #03070d;
         color: var(--ink);
         font-family: "Nunito", "Segoe UI", Arial, sans-serif;
       }
@@ -77,8 +77,8 @@
         align-items: center;
         justify-content: center;
         background:
-          radial-gradient(circle at 50% 45%, rgba(116, 27, 255, 0.22), transparent 40%),
-          #05030d;
+          radial-gradient(circle at 50% 45%, rgba(27, 111, 255, 0.22), transparent 40%),
+          #03070d;
         transition: opacity 0.6s;
       }
       .loading.hidden {
@@ -108,7 +108,7 @@
       .load-track {
         width: 220px;
         height: 3px;
-        background: rgba(150, 60, 255, 0.18);
+        background: rgba(60, 132, 255, 0.18);
         border-radius: 9px;
         overflow: hidden;
         margin-top: 26px;
@@ -140,7 +140,7 @@
         flex-direction: column;
         padding: 18px 0 16px;
         background:
-          radial-gradient(ellipse at 50% 0%, rgba(150, 60, 255, 0.16), transparent 45%),
+          radial-gradient(ellipse at 50% 0%, rgba(60, 132, 255, 0.16), transparent 45%),
           var(--glass-strong);
         border-right: 1px solid var(--line);
         backdrop-filter: blur(16px);
@@ -152,19 +152,19 @@
         display: grid;
         place-items: center;
         border-radius: 14px;
-        background: rgba(150, 60, 255, 0.1);
-        border: 1px solid rgba(150, 60, 255, 0.3);
+        background: rgba(60, 132, 255, 0.1);
+        border: 1px solid rgba(60, 132, 255, 0.3);
         transition: transform 0.3s, box-shadow 0.3s;
       }
       .brand:hover {
         transform: rotate(-6deg) scale(1.05);
-        box-shadow: 0 0 24px rgba(150, 60, 255, 0.35);
+        box-shadow: 0 0 24px rgba(60, 132, 255, 0.35);
       }
       .brand img {
         width: 34px;
         height: 34px;
         object-fit: contain;
-        filter: drop-shadow(0 0 8px rgba(145, 55, 255, 0.7));
+        filter: drop-shadow(0 0 8px rgba(55, 129, 255, 0.7));
       }
       .nav {
         width: 100%;
@@ -204,16 +204,16 @@
       }
       .nav a:hover {
         color: var(--ink);
-        background: rgba(150, 60, 255, 0.08);
+        background: rgba(60, 132, 255, 0.08);
       }
       .nav a:hover i {
         transform: translateY(-2px);
       }
       .nav a.active {
         color: #fff;
-        background: linear-gradient(145deg, rgba(126, 37, 230, 0.42), rgba(67, 136, 255, 0.14));
-        border-color: rgba(167, 68, 255, 0.45);
-        box-shadow: 0 8px 22px rgba(112, 33, 232, 0.25);
+        background: linear-gradient(145deg, rgba(37, 108, 230, 0.42), rgba(67, 136, 255, 0.14));
+        border-color: rgba(68, 137, 255, 0.45);
+        box-shadow: 0 8px 22px rgba(33, 107, 232, 0.25);
       }
       .nav a.active::before {
         content: "";
@@ -227,7 +227,7 @@
         box-shadow: 0 0 12px var(--purple);
       }
       .nav a.active i {
-        color: #d9b8ff;
+        color: #b8d2ff;
       }
       .side-foot {
         margin-top: auto;
@@ -325,7 +325,7 @@
         border-color: transparent;
         background: var(--grad);
         color: #fff;
-        box-shadow: 0 8px 22px rgba(112, 33, 232, 0.35);
+        box-shadow: 0 8px 22px rgba(33, 107, 232, 0.35);
       }
       .action .small-dot {
         display: inline-block;
@@ -347,23 +347,24 @@
         width: var(--panel-w);
         display: flex;
         flex-direction: column;
-        overflow: auto;
+        overflow-y: auto;
+        overflow-x: hidden;
         padding: 22px 20px 20px;
         background:
-          radial-gradient(ellipse at 100% 0%, rgba(150, 60, 255, 0.16), transparent 40%),
+          radial-gradient(ellipse at 100% 0%, rgba(60, 132, 255, 0.16), transparent 40%),
           radial-gradient(ellipse at 0% 100%, rgba(67, 136, 255, 0.1), transparent 45%),
           var(--glass-strong);
         border-left: 1px solid var(--line);
         backdrop-filter: blur(16px);
         -webkit-backdrop-filter: blur(16px);
         scrollbar-width: thin;
-        scrollbar-color: #5b23a8 transparent;
+        scrollbar-color: #2053ab transparent;
       }
       .panel::-webkit-scrollbar {
         width: 4px;
       }
       .panel::-webkit-scrollbar-thumb {
-        background: #5b23a8;
+        background: #2053ab;
         border-radius: 10px;
       }
       .panel-close {
@@ -455,7 +456,7 @@
       .mode button.active {
         background: var(--grad);
         color: #fff;
-        box-shadow: 0 6px 18px rgba(112, 33, 232, 0.35);
+        box-shadow: 0 6px 18px rgba(33, 107, 232, 0.35);
       }
       .stat {
         position: relative;
@@ -466,7 +467,7 @@
         margin: 8px 0;
         border-radius: 14px;
         border: 1px solid var(--line-soft);
-        background: linear-gradient(145deg, rgba(26, 16, 42, 0.75), rgba(10, 7, 20, 0.85));
+        background: linear-gradient(145deg, rgba(16, 26, 42, 0.75), rgba(7, 12, 20, 0.85));
         cursor: pointer;
         transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
       }
@@ -484,9 +485,9 @@
       }
       .stat:hover,
       .stat.active {
-        border-color: rgba(167, 68, 255, 0.55);
+        border-color: rgba(68, 137, 255, 0.55);
         transform: translateX(-3px);
-        box-shadow: 0 10px 28px rgba(100, 25, 200, 0.18);
+        box-shadow: 0 10px 28px rgba(25, 90, 200, 0.18);
       }
       .stat:hover::after,
       .stat.active::after {
@@ -494,7 +495,7 @@
         transform: translate(0, -50%);
       }
       .stat.active {
-        background: linear-gradient(145deg, rgba(126, 37, 230, 0.28), rgba(14, 9, 28, 0.9));
+        background: linear-gradient(145deg, rgba(37, 108, 230, 0.28), rgba(9, 16, 28, 0.9));
       }
       .stat-icon {
         width: 40px;
@@ -502,8 +503,8 @@
         display: grid;
         place-items: center;
         border-radius: 12px;
-        background: rgba(150, 60, 255, 0.12);
-        border: 1px solid rgba(150, 60, 255, 0.25);
+        background: rgba(60, 132, 255, 0.12);
+        border: 1px solid rgba(60, 132, 255, 0.25);
         color: var(--purple-light);
         font-size: 18px;
       }
@@ -550,7 +551,7 @@
         font-size: 11px;
         font-weight: 900;
         letter-spacing: 0.05em;
-        box-shadow: 0 10px 28px rgba(113, 26, 227, 0.3);
+        box-shadow: 0 10px 28px rgba(26, 100, 227, 0.3);
         transition: transform 0.25s, box-shadow 0.25s;
       }
       .catalog-wrap {
@@ -559,7 +560,7 @@
       }
       .catalog:hover {
         transform: translateY(-2px);
-        box-shadow: 0 14px 34px rgba(113, 26, 227, 0.42);
+        box-shadow: 0 14px 34px rgba(26, 100, 227, 0.42);
       }
 
       /* ================= RÓTULOS DA CENA ================= */
@@ -568,10 +569,10 @@
         z-index: 20;
         transform: translate(-50%, -50%);
         padding: 7px 11px;
-        border: 1px solid rgba(167, 68, 255, 0.45);
+        border: 1px solid rgba(68, 137, 255, 0.45);
         border-radius: 9px;
-        background: rgba(9, 6, 20, 0.82);
-        color: #f2eaff;
+        background: rgba(6, 11, 20, 0.82);
+        color: #eaf2ff;
         font-size: 9px;
         font-weight: 900;
         letter-spacing: 0.1em;
@@ -613,7 +614,7 @@
       }
       .controls button:hover {
         color: #fff;
-        background: rgba(150, 60, 255, 0.12);
+        background: rgba(60, 132, 255, 0.12);
       }
       .controls button.active {
         background: var(--grad);
@@ -683,11 +684,11 @@
         transform: translate(-50%, -50%);
         width: min(420px, 88vw);
         padding: 24px;
-        border: 1px solid rgba(167, 68, 255, 0.4);
+        border: 1px solid rgba(68, 137, 255, 0.4);
         border-radius: 18px;
         background:
-          radial-gradient(ellipse at 100% 0%, rgba(150, 60, 255, 0.18), transparent 50%),
-          #0b0816;
+          radial-gradient(ellipse at 100% 0%, rgba(60, 132, 255, 0.18), transparent 50%),
+          #080d16;
         box-shadow: 0 25px 80px rgba(0, 0, 0, 0.6);
       }
       .info.show {
@@ -707,7 +708,7 @@
       .info button {
         float: right;
         border: 1px solid var(--line);
-        background: rgba(150, 60, 255, 0.1);
+        background: rgba(60, 132, 255, 0.1);
         color: #fff;
         border-radius: 9px;
         padding: 7px 12px;
@@ -736,7 +737,7 @@
       /* ================= RESPONSIVO ================= */
       @media (max-width: 1100px) {
         :root {
-          --panel-w: 300px;
+          --panel-w: 350px;
         }
         .actions {
           flex-wrap: wrap;
@@ -847,7 +848,7 @@
           height: 34px;
           border: 1px solid var(--line);
           border-radius: 10px;
-          background: rgba(150, 60, 255, 0.1);
+          background: rgba(60, 132, 255, 0.1);
           color: #fff;
           cursor: pointer;
           font-size: 14px;
@@ -883,6 +884,46 @@
         }
       }
     </style>
+  
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+    <style>
+      /* ===== Camada visual GrapeDev 2.0 (azul elétrico) ===== */
+      .load-title, .heading h1, .panel-head h2 { font-family: "Orbitron", sans-serif !important; letter-spacing: 2px; }
+      /* Orbitron é bem mais larga que a Bebas: título do painel menor para caber sem cortar */
+      .panel-head h2 { font-size: 23px !important; letter-spacing: 1.5px !important; }
+      .load-title span, .heading h1 span, .panel-head h2 span {
+        background: linear-gradient(100deg, #7fe9ff, #1e6bff 55%, #8f3dff);
+        -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+        filter: drop-shadow(0 0 12px rgba(30, 140, 255, 0.7));
+      }
+      .load-sub, .heading p, .panel-head p, .panel-title, .notice, .tags span { font-family: "JetBrains Mono", monospace !important; }
+      .load-track i { background: linear-gradient(90deg, #00d9ff, #1e6bff, #8f3dff) !important; box-shadow: 0 0 16px #1e8bff; }
+      .sidebar, .panel, .heading, .controls, .actions .action, .notice, .info {
+        backdrop-filter: blur(18px) saturate(150%) !important;
+        -webkit-backdrop-filter: blur(18px) saturate(150%) !important;
+        box-shadow: 0 20px 60px rgba(0, 8, 40, 0.55), 0 0 40px rgba(30, 107, 255, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+      }
+      .heading-icon, .aqua-mark, .stat-icon { box-shadow: 0 0 22px rgba(30, 140, 255, 0.55) !important; }
+      .controls button.active, .mode button.active, .action.active, .catalog {
+        background: linear-gradient(100deg, #0f5bff, #2f7bff 45%, #7a3dff) !important;
+        color: #fff !important; border-color: transparent !important;
+        box-shadow: 0 8px 26px rgba(30, 107, 255, 0.5) !important;
+      }
+      .nav a.active::before { background: linear-gradient(180deg, #00d9ff, #1e6bff) !important; box-shadow: 0 0 12px #1e8bff !important; }
+      .stat { --mx: -500px; --my: -500px; position: relative; isolation: isolate; transition: transform 0.2s ease; }
+      .stat:hover { transform: translateX(4px); }
+      .stat .gd-spot { position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 0.3s ease;
+        background: radial-gradient(280px circle at var(--mx) var(--my), rgba(30, 120, 255, 0.25), transparent 60%); }
+      .stat:hover .gd-spot { opacity: 1; }
+      .stat .gd-ring { position: absolute; inset: 0; z-index: 0; padding: 1px; border-radius: inherit; pointer-events: none;
+        background: radial-gradient(200px circle at var(--mx) var(--my), rgba(0, 217, 255, 0.95), rgba(30, 107, 255, 0.5) 35%, transparent 65%);
+        -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+        mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+      .gd-glow { position: fixed; left: 0; top: 0; z-index: 5; width: 460px; height: 460px; margin: -230px 0 0 -230px; border-radius: 50%;
+        background: radial-gradient(circle, rgba(30, 120, 255, 0.12), transparent 65%); pointer-events: none; mix-blend-mode: screen; }
+      @media (pointer: coarse) { .gd-glow { display: none; } }
+    </style>
+    <link rel="stylesheet" href="../css/mobile.css?v=1" />
   </head>
   <body>
     <div class="loading" id="loading">
@@ -899,7 +940,7 @@
     <aside class="sidebar">
       <a
         class="brand"
-        href="home.html"
+        href="home.php"
         title="GrapeDev — Início"
         aria-label="GrapeDev — Início"
         ><img
@@ -908,8 +949,7 @@
           onerror="this.style.visibility = 'hidden'"
       /></a>
       <nav class="nav" aria-label="Navegação">
-        <a href="home.html"><i class="bi bi-house"></i>Início</a>
-        <a href="projetos.html"><i class="bi bi-grid-1x2"></i>Projetos</a>
+        <a href="home.php"><i class="bi bi-house"></i>Início</a>
         <a href="catalogo.html"><i class="bi bi-bag"></i>Catálogo</a>
         <div class="nav-sep"></div>
         <a class="active" href="cidade_3d.html"><i class="bi bi-buildings"></i>Cidade 3D</a>
@@ -1075,6 +1115,9 @@
       controls.maxDistance = 2300;
       controls.maxPolarAngle = Math.PI / 2.15;
       controls.autoRotateSpeed = 0.55;
+      // expõe a câmera para o controle por gestos (cidade-gestos.js)
+      window.Cidade3D = { THREE, camera, controls, scene, renderer, noite: () => isNight };
+      window.dispatchEvent(new Event("cidade3d-pronta"));
 
       /* ---------------- utilitários ---------------- */
       function makeRng(seed) {
@@ -1171,7 +1214,7 @@
           g.fillRect(0, 0, w, h);
         }, { repeat: false });
       const SKY_DAY = skyTex("#4f9ad6", "#a6d0ee", "#eaf3f8");
-      const SKY_NIGHT = skyTex("#04030b", "#100a26", "#2b1656");
+      const SKY_NIGHT = skyTex("#03060b", "#091427", "#142d58");
       scene.background = SKY_DAY;
       scene.fog = new THREE.Fog(0xdcebf4, 1900, 5200);
 
@@ -1224,14 +1267,14 @@
         tankWhite: std(0xeef1f6, { roughness: 0.3, metalness: 0.35 }),
         solar: std(0x1c2b57, { roughness: 0.2, metalness: 0.65 }),
         carGlass: std(0x1b2431, { roughness: 0.12, metalness: 0.6 }),
-        plinth: std(0x150e29, { roughness: 0.55, metalness: 0.25 }),
+        plinth: std(0x0d182a, { roughness: 0.55, metalness: 0.25 }),
         houseWin: std(0x2d3c52, { roughness: 0.15, metalness: 0.4, emissive: 0xffc97c, emissiveIntensity: 0 }),
         lamp: std(0xfff6dc, { emissive: 0xffdca0, emissiveIntensity: 0 }),
         aviation: std(0xff3344, { emissive: 0xff2233, emissiveIntensity: 2 }),
         headlight: std(0xffffff, { emissive: 0xfff2cc, emissiveIntensity: 0.3 }),
         taillight: std(0xff3030, { emissive: 0xff1a1a, emissiveIntensity: 0.5 }),
-        rim: std(0x963cff, { emissive: 0x963cff, emissiveIntensity: 1.1 }),
-        purple: std(0x7d3cf0, { emissive: 0x963cff, emissiveIntensity: 0.55, roughness: 0.4 }),
+        rim: std(0x3c84ff, { emissive: 0x3c84ff, emissiveIntensity: 1.1 }),
+        purple: std(0x387df4, { emissive: 0x3c84ff, emissiveIntensity: 0.55, roughness: 0.4 }),
         cyanGlow: std(0x3fd0ff, { emissive: 0x3fd0ff, emissiveIntensity: 1.4 }),
         jet: std(0xd8f4ff, { transparent: true, opacity: 0.55, roughness: 0.1, emissive: 0x6fd8ff, emissiveIntensity: 0.25 }),
         foam: std(0xeef9ff, { transparent: true, opacity: 0.8, roughness: 0.3 }),
@@ -1411,8 +1454,8 @@
           new THREE.MeshBasicMaterial({
             map: canvasTex(256, 256, (g2, w) => {
               const gr = g2.createRadialGradient(w / 2, w / 2, w * 0.18, w / 2, w / 2, w / 2);
-              gr.addColorStop(0, "rgba(150,60,255,0.55)");
-              gr.addColorStop(1, "rgba(150,60,255,0)");
+              gr.addColorStop(0, "rgba(60, 132, 255,0.55)");
+              gr.addColorStop(1, "rgba(60, 132, 255,0)");
               g2.fillStyle = gr;
               g2.fillRect(0, 0, w, w);
             }, { repeat: false }),
@@ -2580,7 +2623,7 @@
       });
       const flowMat = new THREE.MeshStandardMaterial({ color: 0x0b4f7a, emissive: 0xffffff, emissiveMap: flowTex, emissiveIntensity: 2.2, roughness: 0.3, metalness: 0.2 });
       const flowMat2 = flowMat.clone();
-      flowMat2.emissive = new THREE.Color(0xc89bff);
+      flowMat2.emissive = new THREE.Color(0x9bc0ff);
       {
         const parts = [], parts2 = [];
         const pipeSeg = (a, b, r, list) => {
@@ -2704,7 +2747,7 @@
       function setNight(value) {
         isNight = value;
         scene.background = value ? SKY_NIGHT : SKY_DAY;
-        scene.fog.color.set(value ? 0x1a1036 : 0xdcebf4);
+        scene.fog.color.set(value ? 0x0f1e37 : 0xdcebf4);
         hemi.intensity = value ? 0.32 : 1.35;
         hemi.color.set(value ? 0x7d8cff : 0xe4f2ff);
         sun.intensity = value ? 0.5 : 3.1;
@@ -2716,8 +2759,8 @@
         stars.visible = value;
         nightLights.forEach((l) => (l.intensity = value ? 700 : 0));
         damLight.intensity = value ? 1600 : 0;
-        facadeMats.forEach((m) => (m.emissiveIntensity = value ? 0.95 : 0.03));
-        MAT.houseWin.emissiveIntensity = value ? 1.25 : 0;
+        facadeMats.forEach((m) => (m.emissiveIntensity = value ? 0.5 : 0.03));
+        MAT.houseWin.emissiveIntensity = value ? 1.0 : 0;
         MAT.lamp.emissiveIntensity = value ? 3.2 : 0;
         MAT.headlight.emissiveIntensity = value ? 3 : 0.3;
         MAT.taillight.emissiveIntensity = value ? 2.2 : 0.5;
@@ -2899,11 +2942,45 @@
 
         controls.update();
         updateLabels();
-        renderer.render(scene, camera);
+        // cidade-extras.js pode trocar por um render com brilho (bloom)
+        if (window.Cidade3D && window.Cidade3D.render) window.Cidade3D.render(dt);
+        else renderer.render(scene, camera);
       }
       setNight(false);
       animate();
       setTimeout(() => $("loading").classList.add("hidden"), 900);
     </script>
+  
+    <script>
+      /* Luz que segue o mouse nos cards das áreas (GrapeDev 2.0) */
+      (function () {
+        const stats = document.querySelectorAll(".stat");
+        stats.forEach((el) => {
+          const a = document.createElement("span"); a.className = "gd-spot";
+          const b = document.createElement("span"); b.className = "gd-ring";
+          el.prepend(a, b);
+        });
+        if (!window.matchMedia("(pointer: fine)").matches) return;
+        const glow = document.createElement("div"); glow.className = "gd-glow"; document.body.appendChild(glow);
+        let x = -999, y = -999, pend = false;
+        document.addEventListener("pointermove", (e) => {
+          x = e.clientX; y = e.clientY;
+          if (pend) return; pend = true;
+          requestAnimationFrame(() => {
+            pend = false;
+            glow.style.transform = "translate(" + x + "px," + y + "px)";
+            stats.forEach((el) => {
+              const r = el.getBoundingClientRect();
+              el.style.setProperty("--mx", x - r.left + "px");
+              el.style.setProperty("--my", y - r.top + "px");
+            });
+          });
+        });
+      })();
+    </script>
+      <script type="module" src="../js/cidade-gestos.js?v=2"></script>
+      <script type="module" src="../js/cidade-extras.js?v=2"></script>
+      <script type="module" src="../js/cidade-luzes.js?v=2"></script>
+    <script src="../js/tema.js?v=1"></script>
   </body>
 </html>

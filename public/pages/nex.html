@@ -11,6 +11,13 @@
     >
 
     <title>Nex — GrapeDev</title>
+    <script>
+      // Voltou do login que o Nex abriu "aqui dentro": avisa a página do Nex e não carrega outro Nex dentro dele
+      if (window.top !== window.self && /[?&]logou=1/.test(location.search)) {
+        try { window.parent.NexIlha && window.parent.NexIlha.voltouDoLogin(); } catch (e) {}
+        try { window.stop(); } catch (e) {}
+      }
+    </script>
 
 
     <style>
@@ -24,14 +31,14 @@
 
         :root {
 
-            --purple: #9b3cff;
-            --purple2: #6e28ff;
+            --purple: #3c7eff;
+            --purple2: #2871ff;
             --blue: #21aaff;
-            --pink: #ff36d5;
+            --pink: #367aff;
 
             --green: #45ff9b;
 
-            --dark: #05040c;
+            --dark: #04070c;
 
         }
 
@@ -45,7 +52,7 @@
             overflow: hidden;
 
             background:
-                #05040c;
+                #04070c;
 
             color: white;
 
@@ -80,7 +87,7 @@
             overflow: hidden;
 
             background:
-                #05040c;
+                #04070c;
 
         }
 
@@ -147,8 +154,8 @@
                 radial-gradient(
                     ellipse at center,
                     transparent 25%,
-                    rgba(0,0,0,.22) 65%,
-                    rgba(0,0,0,.65) 100%
+                    rgba(0, 0, 0,.22) 65%,
+                    rgba(0, 0, 0,.65) 100%
                 );
 
             transition:
@@ -171,8 +178,8 @@
 
                 radial-gradient(
                     circle at center,
-                    rgba(35,15,65,.05),
-                    rgba(0,0,0,.72)
+                    rgba(14, 32, 66,.05),
+                    rgba(0, 0, 0,.72)
                 );
 
             pointer-events: none;
@@ -237,7 +244,7 @@
                     saturate(1.4)
                     drop-shadow(
                         0 0 40px
-                        rgba(151,60,255,.9)
+                        rgba(60, 126, 255,.9)
                     );
 
                 transform:
@@ -290,8 +297,8 @@
 
                 radial-gradient(
                     circle at center,
-                    rgba(255,255,255,.95),
-                    rgba(168,60,255,.4) 25%,
+                    rgba(255, 255, 255,.95),
+                    rgba(60, 126, 255,.4) 25%,
                     transparent 65%
                 );
 
@@ -355,8 +362,8 @@
 
                 radial-gradient(
                     ellipse at center,
-                    rgba(142,46,255,.18),
-                    rgba(38,91,255,.07) 35%,
+                    rgba(46, 117, 255,.18),
+                    rgba(38, 91, 255,.07) 35%,
                     transparent 68%
                 );
 
@@ -403,23 +410,23 @@
                 10px 17px;
 
             border:
-                1px solid rgba(165,76,255,.28);
+                1px solid rgba(76, 137, 255,.28);
 
             border-radius:
                 30px;
 
             background:
-                rgba(7,5,17,.76);
+                rgba(5, 9, 17,.76);
 
             backdrop-filter:
                 blur(15px);
 
             box-shadow:
                 0 0 30px
-                rgba(120,40,255,.15);
+                rgba(40, 113, 255,.15);
 
             color:
-                rgba(255,255,255,.78);
+                rgba(255, 255, 255,.78);
 
             font-size: 12px;
 
@@ -459,7 +466,7 @@
 
             box-shadow:
                 0 0 12px
-                rgba(255,200,61,.8);
+                rgba(255, 200, 61,.8);
 
             animation:
                 statusPulse 1.4s infinite;
@@ -474,7 +481,7 @@
 
             box-shadow:
                 0 0 12px
-                rgba(69,255,155,.9);
+                rgba(69, 255, 155,.9);
 
         }
 
@@ -519,7 +526,7 @@
             z-index: 55;
 
             color:
-                rgba(255,255,255,.42);
+                rgba(255, 255, 255,.42);
 
             font-size: 10px;
 
@@ -571,13 +578,13 @@
 
             border:
                 1px solid
-                rgba(69,255,155,.25);
+                rgba(69, 255, 155,.25);
 
             border-radius:
                 30px;
 
             background:
-                rgba(4,10,10,.72);
+                rgba(4, 10, 10,.72);
 
             backdrop-filter:
                 blur(15px);
@@ -593,10 +600,14 @@
             font-size: 11px;
 
             color:
-                rgba(255,255,255,.8);
+                rgba(255, 255, 255,.8);
 
         }
 
+
+        /* a voz principal está passando pelo filtro: o indicador brilha */
+        .listening-indicator.active.voz-on { box-shadow: 0 0 0 2px rgba(34, 211, 238, .55), 0 0 26px rgba(34, 211, 238, .45); }
+        .listening-indicator.active.voz-on .listening-bars span { animation-duration: .45s; }
 
         .listening-indicator.active {
 
@@ -707,13 +718,13 @@
 
             border:
                 1px solid
-                rgba(168,60,255,.3);
+                rgba(60, 126, 255,.3);
 
             border-radius:
                 30px;
 
             background:
-                rgba(12,5,22,.75);
+                rgba(5, 11, 22,.75);
 
             backdrop-filter:
                 blur(15px);
@@ -816,15 +827,15 @@
             background:
                 linear-gradient(
                     135deg,
-                    #7b35ff,
-                    #b442ff
+                    #357aff,
+                    #4282ff
                 );
 
             box-shadow:
                 0 0 30px
-                rgba(144,55,255,.45),
+                rgba(55, 123, 255,.45),
                 0 12px 35px
-                rgba(0,0,0,.4);
+                rgba(0, 0, 0,.4);
 
             transition:
                 transform .25s ease,
@@ -841,9 +852,9 @@
 
             box-shadow:
                 0 0 40px
-                rgba(144,55,255,.7),
+                rgba(55, 123, 255,.7),
                 0 15px 40px
-                rgba(0,0,0,.5);
+                rgba(0, 0, 0,.5);
 
         }
 
@@ -921,7 +932,7 @@
 
             border:
                 2px solid
-                rgba(255,255,255,.15);
+                rgba(255, 255, 255,.15);
 
             border-radius: 45px;
 
@@ -930,14 +941,14 @@
                     145deg,
                     #262331,
                     #0a0910 40%,
-                    #20172c
+                    #161e2d
                 );
 
             box-shadow:
                 0 35px 90px
-                rgba(0,0,0,.65),
+                rgba(0, 0, 0,.65),
                 0 0 55px
-                rgba(130,40,255,.2);
+                rgba(40, 113, 255,.2);
 
         }
 
@@ -958,7 +969,7 @@
 
             border:
                 1px solid
-                rgba(255,255,255,.08);
+                rgba(255, 255, 255,.08);
 
         }
 
@@ -991,9 +1002,9 @@
 
             box-shadow:
                 inset 0 1px 2px
-                rgba(255,255,255,.04),
+                rgba(255, 255, 255,.04),
                 0 2px 8px
-                rgba(0,0,0,.7);
+                rgba(0, 0, 0,.7);
 
         }
 
@@ -1020,7 +1031,7 @@
             font-weight: 600;
 
             color:
-                rgba(255,255,255,.9);
+                rgba(255, 255, 255,.9);
 
         }
 
@@ -1058,7 +1069,7 @@
             background:
                 linear-gradient(
                     180deg,
-                    #0e0b18,
+                    #0b0f18,
                     #07070c
                 );
 
@@ -1084,10 +1095,10 @@
 
             border-bottom:
                 1px solid
-                rgba(255,255,255,.07);
+                rgba(255, 255, 255,.07);
 
             background:
-                rgba(16,12,27,.9);
+                rgba(12, 17, 27,.9);
 
             backdrop-filter:
                 blur(20px);
@@ -1113,13 +1124,13 @@
             background:
                 linear-gradient(
                     135deg,
-                    #752bff,
-                    #b73dff
+                    #2b73ff,
+                    #3d7fff
                 );
 
             box-shadow:
                 0 0 18px
-                rgba(157,53,255,.35);
+                rgba(53, 122, 255,.35);
 
         }
 
@@ -1157,7 +1168,7 @@
             font-size: 9px;
 
             color:
-                rgba(255,255,255,.42);
+                rgba(255, 255, 255,.42);
 
         }
 
@@ -1174,7 +1185,7 @@
 
             box-shadow:
                 0 0 10px
-                rgba(69,255,155,.8);
+                rgba(69, 255, 155,.8);
 
         }
 
@@ -1191,10 +1202,10 @@
             border-radius: 50%;
 
             background:
-                rgba(255,255,255,.07);
+                rgba(255, 255, 255,.07);
 
             color:
-                rgba(255,255,255,.8);
+                rgba(255, 255, 255,.8);
 
             font-size: 17px;
 
@@ -1209,7 +1220,7 @@
         .close-phone:hover {
 
             background:
-                rgba(255,255,255,.14);
+                rgba(255, 255, 255,.14);
 
             color: white;
 
@@ -1269,7 +1280,7 @@
         .messages::-webkit-scrollbar-thumb {
 
             background:
-                rgba(158,63,255,.4);
+                rgba(63, 128, 255,.4);
 
             border-radius: 10px;
 
@@ -1335,7 +1346,7 @@
             letter-spacing: .5px;
 
             color:
-                rgba(255,255,255,.38);
+                rgba(255, 255, 255,.38);
 
         }
 
@@ -1347,19 +1358,19 @@
             background:
                 linear-gradient(
                     135deg,
-                    rgba(126,54,190,.2),
-                    rgba(77,35,125,.12)
+                    rgba(51, 99, 193,.2),
+                    rgba(33, 65, 127,.12)
                 );
 
             border:
                 1px solid
-                rgba(172,77,255,.15);
+                rgba(77, 138, 255,.15);
 
             border-bottom-left-radius: 5px;
 
             box-shadow:
                 0 6px 20px
-                rgba(0,0,0,.12);
+                rgba(0, 0, 0,.12);
 
         }
 
@@ -1371,19 +1382,19 @@
             background:
                 linear-gradient(
                     135deg,
-                    #7135ed,
-                    #a03bff
+                    #3072f2,
+                    #3b7eff
                 );
 
             border:
                 1px solid
-                rgba(255,255,255,.08);
+                rgba(255, 255, 255,.08);
 
             border-bottom-right-radius: 5px;
 
             box-shadow:
                 0 8px 20px
-                rgba(87,31,180,.22);
+                rgba(27, 80, 184,.22);
 
         }
 
@@ -1413,7 +1424,7 @@
             border-radius: 50%;
 
             background:
-                rgba(255,255,255,.55);
+                rgba(255, 255, 255,.55);
 
             animation:
                 typing 1s infinite;
@@ -1478,7 +1489,7 @@
 
             border-top:
                 1px solid
-                rgba(255,255,255,.045);
+                rgba(255, 255, 255,.045);
 
         }
 
@@ -1499,15 +1510,15 @@
 
             border:
                 1px solid
-                rgba(160,68,255,.22);
+                rgba(68, 132, 255,.22);
 
             border-radius: 11px;
 
             background:
-                rgba(134,55,255,.08);
+                rgba(55, 123, 255,.08);
 
             color:
-                rgba(255,255,255,.7);
+                rgba(255, 255, 255,.7);
 
             font-size: 9px;
 
@@ -1526,10 +1537,10 @@
             color: white;
 
             background:
-                rgba(134,55,255,.2);
+                rgba(55, 123, 255,.2);
 
             border-color:
-                rgba(180,80,255,.45);
+                rgba(80, 139, 255,.45);
 
         }
 
@@ -1550,11 +1561,11 @@
                 9px;
 
             background:
-                rgba(6,6,11,.95);
+                rgba(6, 6, 11,.95);
 
             border-top:
                 1px solid
-                rgba(255,255,255,.07);
+                rgba(255, 255, 255,.07);
 
         }
 
@@ -1574,12 +1585,12 @@
 
             border:
                 1px solid
-                rgba(255,255,255,.08);
+                rgba(255, 255, 255,.08);
 
             border-radius: 13px;
 
             background:
-                rgba(255,255,255,.055);
+                rgba(255, 255, 255,.055);
 
             color: white;
 
@@ -1595,11 +1606,11 @@
         #messageInput:focus {
 
             border-color:
-                rgba(160,70,255,.45);
+                rgba(70, 133, 255,.45);
 
             box-shadow:
                 0 0 15px
-                rgba(130,45,255,.1);
+                rgba(45, 116, 255,.1);
 
         }
 
@@ -1607,7 +1618,7 @@
         #messageInput::placeholder {
 
             color:
-                rgba(255,255,255,.28);
+                rgba(255, 255, 255,.28);
 
         }
 
@@ -1632,7 +1643,7 @@
             color: white;
 
             background:
-                rgba(255,255,255,.07);
+                rgba(255, 255, 255,.07);
 
             cursor: pointer;
 
@@ -1647,7 +1658,7 @@
         .action-button:hover {
 
             background:
-                rgba(255,255,255,.13);
+                rgba(255, 255, 255,.13);
 
         }
 
@@ -1657,13 +1668,13 @@
             background:
                 linear-gradient(
                     135deg,
-                    #743cff,
-                    #b23cff
+                    #3c7eff,
+                    #3c7eff
                 );
 
             box-shadow:
                 0 0 16px
-                rgba(146,54,255,.22);
+                rgba(54, 122, 255,.22);
 
         }
 
@@ -1746,10 +1757,174 @@
 
     </style>
 
-</head>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+    <style>
+      /* ===== Camada visual GrapeDev 2.0 (azul elétrico) ===== */
+      .wake-status, .wake-hint, .listening-indicator, .speaking-indicator {
+        backdrop-filter: blur(16px) saturate(150%) !important;
+        box-shadow: 0 14px 40px rgba(0, 8, 40, 0.5), 0 0 30px rgba(30, 107, 255, 0.3) !important;
+      }
+      .wake-status, .wake-hint { font-family: "JetBrains Mono", monospace !important; letter-spacing: 0.5px; }
+      .app-title strong { font-family: "Orbitron", sans-serif !important; letter-spacing: 1.5px;
+        background: linear-gradient(90deg, #fff, #7fe9ff); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+      .phone-frame { box-shadow: 0 40px 100px rgba(0, 8, 40, 0.7), 0 0 80px rgba(30, 107, 255, 0.35), inset 0 0 0 1px rgba(120, 190, 255, 0.25) !important; }
+      .phone-launcher { box-shadow: 0 0 0 1px rgba(150, 200, 255, 0.5), 0 12px 34px rgba(30, 107, 255, 0.55), 0 0 50px rgba(30, 140, 255, 0.45) !important; animation: gdPulse 2.4s ease-in-out infinite; }
+      @keyframes gdPulse { 50% { box-shadow: 0 0 0 10px rgba(30, 140, 255, 0), 0 12px 34px rgba(30, 107, 255, 0.55), 0 0 70px rgba(30, 140, 255, 0.65); } }
+      .message.nex small { font-family: "JetBrains Mono", monospace; color: #7fe9ff !important; }
+      .suggestion { position: relative; isolation: isolate; overflow: hidden; transition: transform 0.2s ease, box-shadow 0.2s ease !important; }
+      .suggestion:hover { transform: translateY(-2px); box-shadow: 0 0 20px rgba(30, 140, 255, 0.45) !important; }
+      .send-button, #voiceButton { box-shadow: 0 0 18px rgba(30, 140, 255, 0.45); }
+      .gd-glow { position: fixed; left: 0; top: 0; z-index: 2; width: 520px; height: 520px; margin: -260px 0 0 -260px; border-radius: 50%;
+        background: radial-gradient(circle, rgba(30, 120, 255, 0.14), transparent 65%); pointer-events: none; mix-blend-mode: screen; }
+      .gd-back { position: fixed; z-index: 50; top: 22px; left: 22px; display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 12px;
+        border: 1px solid rgba(100, 170, 255, 0.45); background: rgba(3, 10, 30, 0.6); backdrop-filter: blur(14px); color: #e6f2ff; text-decoration: none;
+        font: 700 11px "Orbitron", sans-serif; letter-spacing: 1.5px; box-shadow: 0 0 24px rgba(30, 107, 255, 0.3); transition: 0.25s ease; }
+      .gd-back:hover { border-color: #00d9ff; box-shadow: 0 0 30px rgba(0, 200, 255, 0.5); transform: translateY(-2px); }
+      .gd-back img { width: 22px; height: 24px; object-fit: contain; filter: drop-shadow(0 0 6px rgba(130, 90, 255, 0.9)); }
+      @media (pointer: coarse) { .gd-glow { display: none; } }
+      .nex-action-link { display: inline-block; margin-top: 6px; padding: 9px 14px; border-radius: 10px; background: linear-gradient(100deg, #0f5bff, #2f7bff 45%, #7a3dff); color: #fff !important; font-weight: 800; text-decoration: none; box-shadow: 0 6px 18px rgba(30, 107, 255, 0.45); }
+      .nex-action-link:hover { filter: brightness(1.12); }
+      .nex-meta { display: block; margin-top: 6px; font: 600 10.5px "JetBrains Mono", monospace; color: #9db3dc; opacity: 0.75; letter-spacing: 0.2px; }
+    </style>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="../css/nex-eventos.css" />
+    <link rel="stylesheet" href="../css/nex-ilha.css?v=4" />
+    <link rel="stylesheet" href="../css/mobile.css?v=1" />
+    <!-- ===== Nex 2.0: abajur clicável, medidor de som e celular novo ===== -->
+    <style>
+      /* abajur: toque para acender e acordar o Nex */
+      .abajur-hotspot { position: fixed; z-index: 60; width: 74px; height: 74px; margin: -37px 0 0 -37px; border: 0; border-radius: 50%;
+        background: radial-gradient(circle, rgba(196, 150, 255, 0.28), rgba(196, 150, 255, 0) 70%); cursor: pointer; }
+      .abajur-hotspot::before, .abajur-hotspot::after { content: ""; position: absolute; inset: 10px; border-radius: 50%; border: 2px solid rgba(216, 180, 254, 0.75);
+        animation: abajurPulso 2s ease-out infinite; }
+      .abajur-hotspot::after { animation-delay: 1s; }
+      @keyframes abajurPulso { from { transform: scale(0.6); opacity: 1; } to { transform: scale(1.5); opacity: 0; } }
+      .abajur-dica { position: fixed; z-index: 61; transform: translate(-6px, -50%); padding: 7px 12px; border-radius: 999px; white-space: nowrap;
+        background: rgba(10, 6, 26, 0.85); border: 1px solid rgba(192, 132, 252, 0.5); color: #f3e8ff; font: 800 12px Nunito, sans-serif;
+        backdrop-filter: blur(8px); pointer-events: none; }
+      .abajur-botao { position: fixed; z-index: 60; left: 50%; bottom: 120px; transform: translateX(-50%); display: none; align-items: center; gap: 8px;
+        padding: 12px 20px; border-radius: 999px; border: 1px solid rgba(192, 132, 252, 0.6); background: rgba(20, 8, 40, 0.8); color: #fff;
+        font: 800 14px Nunito, sans-serif; backdrop-filter: blur(10px); box-shadow: 0 10px 30px rgba(124, 58, 237, 0.45); cursor: pointer; }
+      .abajur-luz { position: fixed; z-index: 55; pointer-events: none; width: 10px; height: 10px; border-radius: 50%; transform: translate(-50%, -50%) scale(0);
+        background: radial-gradient(circle, rgba(255, 236, 200, 0.95), rgba(216, 180, 254, 0.55) 30%, rgba(124, 58, 237, 0) 70%);
+        transition: transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 1.4s ease 0.6s; mix-blend-mode: screen; }
+      .abajur-luz.on { transform: translate(-50%, -50%) scale(260); opacity: 0; }
+      body.awake .abajur-hotspot, body.awake .abajur-dica, body.awake .abajur-botao { display: none !important; }
+
+      /* medidor do microfone: mostra que o Nex está ouvindo */
+      .clap-meter { display: flex; align-items: center; gap: 8px; margin-top: 10px; justify-content: center; font: 700 11px "JetBrains Mono", monospace; color: #c4b5fd; }
+      .clap-meter .trilho { width: 150px; height: 6px; border-radius: 9px; background: rgba(255, 255, 255, 0.12); overflow: hidden; }
+      .clap-meter .nivel { height: 100%; width: 0; border-radius: 9px; background: linear-gradient(90deg, #22d3ee, #a855f7); transition: width 0.08s linear; }
+      .clap-meter.forte .nivel { background: linear-gradient(90deg, #4ade80, #22d3ee); }
+      body.awake .clap-meter { display: none; }
+
+      /* ===== celular do Nex — visual novo ===== */
+      .phone { width: 370px !important; height: 700px !important; }
+      .phone-frame { padding: 9px !important; border-radius: 52px !important; border: 0 !important;
+        background: linear-gradient(150deg, #5b5670 0%, #1a1724 18%, #0b0a12 50%, #262236 82%, #6b6585 100%) !important;
+        box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18), 0 40px 100px rgba(0, 0, 0, 0.7), 0 0 90px rgba(124, 58, 237, 0.35) !important; }
+      .phone-frame::before, .phone-frame::after { content: ""; position: absolute; width: 4px; border-radius: 3px; background: linear-gradient(#6b6585, #2a2638); }
+      .phone-frame::before { left: -3px; top: 120px; height: 70px; }
+      .phone-frame::after { right: -3px; top: 150px; height: 96px; }
+      .phone-inner { border-radius: 44px !important; border: 0 !important;
+        background: radial-gradient(120% 60% at 0% 0%, rgba(124, 58, 237, 0.35), transparent 60%),
+                    radial-gradient(120% 60% at 100% 100%, rgba(34, 211, 238, 0.22), transparent 60%), #06040f !important; }
+      .phone-inner::after { content: ""; position: absolute; left: 50%; bottom: 8px; width: 120px; height: 5px; margin-left: -60px; border-radius: 9px; background: rgba(255, 255, 255, 0.55); z-index: 30; }
+      .dynamic-island { top: 12px !important; width: 116px !important; height: 32px !important; background: #000 !important; }
+      .dynamic-island::after { content: ""; position: absolute; right: 14px; top: 50%; width: 10px; height: 10px; margin-top: -5px; border-radius: 50%;
+        background: radial-gradient(circle at 35% 35%, #3b4a7a, #0b0f1e 60%); box-shadow: 0 0 0 2px #111; }
+      .phone-status { padding: 16px 26px 0 !important; font-size: 12px !important; }
+      .phone-app { background: transparent !important; }
+      .app-header { margin: 6px 12px 0 !important; padding: 10px 12px !important; border-radius: 22px !important;
+        background: rgba(255, 255, 255, 0.06) !important; border: 1px solid rgba(255, 255, 255, 0.1) !important; backdrop-filter: blur(14px); }
+      .nex-avatar { padding: 2px !important; border-radius: 50% !important; background: conic-gradient(from 0deg, #22d3ee, #a855f7, #d946ef, #22d3ee) !important;
+        animation: nexAnel 6s linear infinite; }
+      .nex-avatar img { border-radius: 50% !important; border: 2px solid #06040f; animation: nexAnel 6s linear infinite reverse; }
+      @keyframes nexAnel { to { transform: rotate(360deg); } }
+      .app-title strong { font: 400 22px/1 "Bebas Neue", sans-serif !important; letter-spacing: 1px; }
+      .app-title span { font-size: 11px !important; color: #a5f3fc !important; }
+      .online { box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.25), 0 0 12px #4ade80 !important; }
+      .close-phone { border-radius: 12px !important; background: rgba(255, 255, 255, 0.08) !important; border: 1px solid rgba(255, 255, 255, 0.12) !important; }
+      .messages { padding: 14px 14px 6px !important; scroll-behavior: smooth; }
+      .message { border-radius: 20px !important; padding: 11px 14px !important; font-size: 13.5px !important; line-height: 1.5 !important;
+        animation: msgEntra 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both; max-width: 86% !important; }
+      @keyframes msgEntra { from { opacity: 0; transform: translateY(10px) scale(0.97); } }
+      .message.nex { border-top-left-radius: 6px !important; background: rgba(255, 255, 255, 0.07) !important;
+        border: 1px solid rgba(255, 255, 255, 0.1) !important; backdrop-filter: blur(10px); }
+      .message.user { border-top-right-radius: 6px !important; background: linear-gradient(135deg, #7c3aed, #2563eb) !important; border: 0 !important;
+        box-shadow: 0 8px 22px rgba(124, 58, 237, 0.4) !important; }
+      .suggestions { display: flex !important; flex-wrap: nowrap !important; overflow-x: auto !important; gap: 8px !important; padding: 6px 14px 10px !important; scrollbar-width: none; }
+      .suggestions::-webkit-scrollbar { display: none; }
+      .suggestion { flex: 0 0 auto !important; border-radius: 999px !important; padding: 9px 14px !important; font-size: 12.5px !important;
+        background: rgba(255, 255, 255, 0.07) !important; border: 1px solid rgba(192, 132, 252, 0.35) !important; }
+      .suggestion:hover { transform: translateY(-2px); border-color: #22d3ee !important; }
+      .input-area { margin: 0 12px 24px !important; padding: 6px !important; border-radius: 999px !important; gap: 6px !important;
+        background: rgba(255, 255, 255, 0.07) !important; border: 1px solid rgba(255, 255, 255, 0.12) !important; backdrop-filter: blur(14px); }
+      .input-area input { background: transparent !important; border: 0 !important; font-size: 14px !important; }
+      .action-button { width: 40px !important; height: 40px !important; min-width: 40px; border-radius: 50% !important; }
+      .send-button { background: linear-gradient(135deg, #a855f7, #2563eb) !important; }
+      @media (max-width: 560px) {
+        .phone { left: 50% !important; right: auto !important; bottom: 16px !important; width: min(370px, calc(100vw - 20px)) !important;
+          height: min(700px, calc(100dvh - 110px)) !important; transform: translate(-50%, 30px) scale(0.94) !important; }
+        .phone.open { transform: translate(-50%, 0) scale(1) !important; }
+      }
+    </style>
+
+
+    <!-- ===== celular do Nex no CELULAR DE VERDADE: vira tela cheia ===== -->
+    <style>
+      @media (max-width: 600px) {
+        html body .phone { position: fixed !important; left: 0 !important; right: 0 !important; top: 0 !important; bottom: 0 !important;
+          width: 100vw !important; height: 100dvh !important; max-width: none !important; margin: 0 !important; z-index: 120 !important;
+          transform: translateY(104%) !important; opacity: 1 !important; visibility: hidden;
+          transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s linear 0.45s !important; }
+        html body .phone.open { transform: translateY(0) !important; visibility: visible; transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) !important; }
+        html body .phone-frame { width: 100% !important; height: 100% !important; padding: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: #06040f !important; }
+        html body .phone-frame::before, html body .phone-frame::after { display: none !important; }
+        html body .phone-inner { width: 100% !important; height: 100% !important; border-radius: 0 !important; display: flex !important; flex-direction: column !important; overflow: hidden !important; }
+        html body .phone-inner::after, html body .dynamic-island, html body .phone-status { display: none !important; }
+        html body .phone-app { position: absolute !important; inset: 0 !important; height: auto !important; min-height: 0 !important; display: flex !important; flex-direction: column !important; }
+        html body .app-header { margin: calc(10px + env(safe-area-inset-top)) 10px 0 !important; flex: none !important; }
+        html body .phone-content { flex: 1 1 auto !important; min-height: 0 !important; display: flex !important; flex-direction: column !important; }
+        html body .messages { flex: 1 1 auto !important; min-height: 0 !important; overflow-y: auto !important; }
+        html body .message { max-width: 88% !important; font-size: 14.5px !important; }
+        html body .suggestions { flex: none !important; }
+        html body .input-area { flex: none !important; margin: 0 10px calc(12px + env(safe-area-inset-bottom)) !important; }
+        html body .input-area input { font-size: 16px !important; min-width: 0 !important; }   /* 16px: o iPhone não dá zoom ao digitar */
+        html body .close-phone { width: 42px !important; height: 42px !important; }
+        /* com o celular aberto o botão azul some (fecha pelo X) */
+        html body .phone.open ~ .phone-launcher, body:has(.phone.open) .phone-launcher { opacity: 0 !important; pointer-events: none !important; }
+        /* "Nex está falando" não fica mais por cima do logo */
+        .speaking-indicator, .listening-indicator { top: 74px !important; }
+        .gd-back { z-index: 70; }
+      }
+    </style>
+
+    <!-- ===== ajustes de celular: tela do Nex dormindo/acordado e chat ===== -->
+    <style>
+      @media (max-width: 600px) {
+        /* status e dica usam a largura que sobra ao lado do botão azul, sem ficar por baixo dele */
+        html body .wake-status { left: 14px !important; right: 84px !important; transform: none !important; bottom: calc(26px + env(safe-area-inset-bottom)) !important;
+          max-width: none !important; justify-content: center; white-space: normal !important; text-align: center; font-size: 11px !important; line-height: 1.35; }
+        html body .wake-hint { left: 16px !important; right: 16px !important; transform: none !important; bottom: calc(96px + env(safe-area-inset-bottom)) !important;
+          text-align: center; font-size: 11px !important; line-height: 1.5; white-space: normal !important; }
+        html body .phone-launcher { right: 16px !important; bottom: calc(18px + env(safe-area-inset-bottom)) !important; }
+        /* botão do abajur numa linha só */
+        html body .abajur-botao { white-space: nowrap; font-size: 13px !important; padding: 11px 18px !important; bottom: calc(160px + env(safe-area-inset-bottom)) !important; }
+        /* chat: microfone visível, ícones maiores e sugestões com respiro */
+        html body #voiceButton { background: rgba(168, 85, 247, 0.3) !important; color: #fff !important; border: 1px solid rgba(192, 132, 252, 0.55) !important; }
+        html body .action-button i { font-size: 17px; }
+        html body .suggestions { padding: 6px 10px 10px !important; scroll-padding: 10px; }
+        html body .message { line-height: 1.55; }
+        .gd-back { top: calc(14px + env(safe-area-inset-top)) !important; left: 14px !important; padding: 9px 13px !important; }
+      }
+    </style>
+  </head>
 
 
 <body>
+    <a class="gd-back" href="home.php" title="Voltar ao início"><img src="../../storage/images/icone_uva_sem_fundo.png" alt="" /> GRAPEDEV</a>
+
 
 
     <!-- =====================================================
@@ -1761,7 +1936,7 @@
         <img
             id="nexScene"
             class="scene-image"
-            src="../../storage/expressoes/nex_dormindo.png"
+            src="../../storage/expressoes/nex_dormindo%20(2).png"
             alt="Nex dormindo"
         >
 
@@ -1843,7 +2018,7 @@
         id="wakeHint"
     >
 
-        👏 Bata uma palma para acordar o Nex
+        Bata uma palma ou toque no abajur para acordar o Nex
 
     </div>
 
@@ -1970,7 +2145,7 @@
                                     NEX
                                 </small>
 
-                                Olá! 👋
+                                Olá! 
 
                                 <br><br>
 
@@ -1999,7 +2174,7 @@
                                 class="suggestion"
                                 data-message="Olá Nex!"
                             >
-                                👋 Olá
+                                Olá
                             </button>
 
 
@@ -2007,7 +2182,7 @@
                                 class="suggestion"
                                 data-message="O que é o AquaFlow?"
                             >
-                                💧 AquaFlow
+                                AquaFlow
                             </button>
 
 
@@ -2015,7 +2190,7 @@
                                 class="suggestion"
                                 data-message="O que é a GrapeDev?"
                             >
-                                🍇 GrapeDev
+                                GrapeDev
                             </button>
 
 
@@ -2023,7 +2198,7 @@
                                 class="suggestion"
                                 data-message="Como você funciona?"
                             >
-                                🤖 Como funciona?
+                                Como funciona?
                             </button>
 
 
@@ -2040,7 +2215,7 @@
                                 id="voiceButton"
                                 title="Falar"
                             >
-                                🎙
+                                <i class="bi bi-mic-fill"></i>
                             </button>
 
 
@@ -2056,7 +2231,7 @@
                                 class="action-button send-button"
                                 id="sendButton"
                             >
-                                ➤
+                                <i class="bi bi-send-fill"></i>
                             </button>
 
 
@@ -2075,6 +2250,8 @@
 
     </div>
 
+
+    <script src="../js/nex-cenas.js"></script>
 
     <script>
 
@@ -2186,6 +2363,168 @@
         let recognition = null;
 
         let reconhecimentoAtivo = false;
+        let temParcial = false;
+        let usandoTrilhaFiltrada = false;
+        // o filtro de "voz principal" deixava a sua voz baixa demais e o Nex não entendia:
+        // agora o reconhecimento usa o microfone direto (o filtro continua só medindo quando você parou de falar)
+        let trilhaFiltradaOk = false;
+
+        /* =====================================================
+           VOZ PRINCIPAL
+           Abre um microfone só para a fala (com redução de ruído e
+           cancelamento de eco do navegador) e passa por um "portão":
+           ele aprende o barulho do ambiente e só deixa passar a voz que
+           fica bem acima dele — a de quem está perto, falando com o Nex.
+           TV, música e gente conversando longe ficam quase mudas.
+        ===================================================== */
+        const VozPrincipal = (function () {
+            let ctx = null, an = null, portao = null, trilha = null, buf = null, timer = null;
+            let fundo = 0.004, ultimaVoz = 0, pico = 0, aberto = false, tentando = null, avisouBarulho = false;
+            // impressão da voz de quem está falando nesta frase: tom (F0) e timbre (centro do espectro)
+            let fbuf = null, f0s = [], centSoma = 0, centN = 0, quadroVoz = 0;
+
+            function estimarF0(b, sr) {
+                const minLag = Math.floor(sr / 400), maxLag = Math.min(Math.floor(sr / 70), b.length - 256);
+                const rs = new Float32Array(maxLag + 2);
+                let melhor = 0;
+                for (let lag = minLag; lag <= maxLag; lag++) {
+                    let c = 0, e1 = 0, e2 = 0;
+                    for (let i = 0; i + lag < b.length; i += 2) { const x = b[i], y = b[i + lag]; c += x * y; e1 += x * x; e2 += y * y; }
+                    rs[lag] = c / Math.sqrt(e1 * e2 + 1e-12);
+                    if (rs[lag] > melhor) melhor = rs[lag];
+                }
+                if (melhor < 0.6) return 0;
+                // o primeiro pico quase tão alto quanto o maior é o tom de verdade (evita errar a oitava)
+                for (let lag = minLag + 1; lag < maxLag; lag++) {
+                    if (rs[lag] >= melhor * 0.9 && rs[lag] >= rs[lag - 1] && rs[lag] >= rs[lag + 1]) return sr / lag;
+                }
+                return 0;
+            }
+
+            function analisarVoz() {
+                if ((quadroVoz++ & 1) || !fbuf) return;   // a cada ~60 ms
+                const f0 = estimarF0(buf, ctx.sampleRate);
+                if (f0) f0s.push(f0);
+                an.getFloatFrequencyData(fbuf);
+                let sw = 0, s = 0;
+                for (let i = 2; i < fbuf.length; i++) {
+                    const f = i * ctx.sampleRate / an.fftSize;
+                    if (f > 4500) break;
+                    const m = Math.pow(10, fbuf[i] / 20);
+                    sw += m * f; s += m;
+                }
+                if (s > 0) { centSoma += sw / s; centN++; }
+            }
+
+            function medir() {
+                an.getFloatTimeDomainData(buf);
+                let soma = 0;
+                for (let i = 0; i < buf.length; i++) soma += buf[i] * buf[i];
+                const rms = Math.sqrt(soma / buf.length);
+                const agora = performance.now();
+
+                // o fundo desce rápido e sobe devagar: acompanha o barulho constante, não a sua fala
+                fundo = rms < fundo ? fundo * 0.85 + rms * 0.15 : fundo * 0.997 + rms * 0.003;
+                if (fundo < 0.0015) fundo = 0.0015;
+                const limite = Math.max(fundo * 3.2, 0.01);
+
+                if (rms > limite) {
+                    ultimaVoz = agora;
+                    pico = Math.max(pico, rms / fundo);
+                    analisarVoz();
+                }
+                const abrir = agora - ultimaVoz < 400;
+                if (abrir !== aberto) {
+                    aberto = abrir;
+                    portao.gain.setTargetAtTime(abrir ? 1 : 0.06, ctx.currentTime, abrir ? 0.01 : 0.12);
+                    if (listeningIndicator) listeningIndicator.classList.toggle("voz-on", abrir);
+                }
+                if (!avisouBarulho && fundo > 0.03 && nexAwake) {
+                    avisouBarulho = true;
+                    avisoVoz("Ambiente barulhento: fale perto do microfone e comece com \"Nex, ...\"", 5000);
+                }
+                if (window.__vozNivel) window.__vozNivel(rms, limite, aberto);
+            }
+
+            function iniciar() {
+                if (ctx) return Promise.resolve(true);
+                if (tentando) return tentando;
+                if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return Promise.resolve(false);
+                tentando = navigator.mediaDevices.getUserMedia({
+                    audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 }
+                }).then(function (stream) {
+                    ctx = new (window.AudioContext || window.webkitAudioContext)();
+                    const src = ctx.createMediaStreamSource(stream);
+                    const hp = ctx.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 140;  // tira zumbido/batidas graves
+                    const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 4500;  // tira chiado agudo
+                    an = ctx.createAnalyser(); an.fftSize = 1024; an.smoothingTimeConstant = 0;
+                    buf = new Float32Array(an.fftSize);
+                    fbuf = new Float32Array(an.frequencyBinCount);
+                    portao = ctx.createGain(); portao.gain.value = 0.06;
+                    const destino = ctx.createMediaStreamDestination();
+                    src.connect(hp); hp.connect(lp); lp.connect(an); lp.connect(portao); portao.connect(destino);
+                    trilha = destino.stream.getAudioTracks()[0] || null;
+                    ctx.resume().catch(function () {});
+                    timer = setInterval(medir, 30);
+                    return true;
+                }).catch(function (e) {
+                    console.log("Voz principal indisponível:", e);
+                    ctx = null;
+                    return false;
+                }).finally(function () { tentando = null; pronto_ = true; });
+                return tentando;
+            }
+            let pronto_ = false;
+
+            return {
+                iniciar: iniciar,
+                pronto: function () { return pronto_; },
+                ativo: function () { return !!ctx && !!timer; },
+                trilha: function () { return trilha; },
+                pico: function () { return pico; },
+                zerar: function () { pico = 0; f0s = []; centSoma = 0; centN = 0; },
+                amostra: function () {
+                    if (f0s.length < 4 || !centN) return null;
+                    const ord = f0s.slice().sort((a, b) => a - b);
+                    return { f0: ord[Math.floor(ord.length / 2)], cent: centSoma / centN, n: f0s.length };
+                },
+                silencioMs: function () { return ultimaVoz ? performance.now() - ultimaVoz : Infinity; }
+            };
+        })();
+
+        /* =====================================================
+           VOZ DO DONO
+           Na primeira vez você chama "Nex, ..." e ele aprende o tom
+           e o timbre da sua voz. Depois disso ele responde a você
+           sem precisar falar o nome, e ignora vozes diferentes
+           (TV, outras pessoas). "Nex, esquece minha voz" apaga.
+        ===================================================== */
+        const VozDono = (function () {
+            let p = null;
+            try { p = JSON.parse(localStorage.getItem("nex-voz-dono") || "null"); } catch (_) {}
+            function salvar() { try { localStorage.setItem("nex-voz-dono", JSON.stringify(p)); } catch (_) {} }
+            return {
+                temPerfil: function () { return !!(p && p.f0); },
+                aprender: function (a) {
+                    if (!a || !a.f0) return;
+                    if (!p) p = { f0: a.f0, cent: a.cent, n: 1 };
+                    else {
+                        const k = Math.max(0.15, 1 / (p.n + 1));
+                        p.f0 = p.f0 * (1 - k) + a.f0 * k;
+                        p.cent = p.cent * (1 - k) + a.cent * k;
+                        p.n = Math.min(p.n + 1, 50);
+                    }
+                    salvar();
+                },
+                confere: function (a) {
+                    if (!p || !a || !a.f0) return false;
+                    const difTom = Math.abs(Math.log2(a.f0 / p.f0));                 // 0,3 = uns 3,5 semitons
+                    const difTimbre = p.cent ? Math.abs(a.cent - p.cent) / p.cent : 0;
+                    return difTom < 0.3 && difTimbre < 0.4;
+                },
+                esquecer: function () { p = null; try { localStorage.removeItem("nex-voz-dono"); } catch (_) {} },
+            };
+        })();
 
         let falando = false;
 
@@ -2262,179 +2601,266 @@
 
 
         /* =====================================================
-           FALAR COM O NEX
+           FALAR COM O NEX (voz do próprio navegador, grátis)
         ===================================================== */
 
-        async function falarNex(
-            texto
-        ) {
-
-            if (!texto) {
-                return;
-            }
-
-
-            try {
-
-                falando = true;
-
-
-                speakingIndicator
-                    .classList
-                    .add("active");
-
-
-                const resposta =
-                    await fetch(
-                        "../../backend/api/voz.php",
-                        {
-
-                            method: "POST",
-
-                            headers: {
-
-                                "Content-Type":
-                                    "application/json"
-
-                            },
-
-                            body:
-                                JSON.stringify({
-                                    text: texto
-                                })
-
-                        }
-                    );
-
-
-                if (!resposta.ok) {
-
-                    throw new Error(
-                        "Erro ao gerar voz: " +
-                        resposta.status
-                    );
-
-                }
-
-
-                const blob =
-                    await resposta.blob();
-
-
-                if (
-                    !blob ||
-                    blob.size === 0
-                ) {
-
-                    throw new Error(
-                        "O servidor não retornou áudio."
-                    );
-
-                }
-
-
-                const url =
-                    URL.createObjectURL(
-                        blob
-                    );
-
-
-                const audio =
-                    new Audio(url);
-
-
-                audio.volume = 1;
-
-
-                audio.onplay =
-                    function() {
-
-                        falando = true;
-
-                        document.body
-                            .classList
-                            .add("speaking");
-
-                    };
-
-
-                audio.onended =
-                    function() {
-
-                        falando = false;
-
-                        document.body
-                            .classList
-                            .remove("speaking");
-
-
-                        speakingIndicator
-                            .classList
-                            .remove("active");
-
-
-                        URL.revokeObjectURL(
-                            url
-                        );
-
-
-                        /*
-                         * Depois que termina de falar,
-                         * volta a ouvir automaticamente.
-                         */
-
-                        if (nexAwake) {
-
-                            iniciarReconhecimento();
-
-                        }
-
-                    };
-
-
-                audio.onerror =
-                    function() {
-
-                        falando = false;
-
-                        document.body
-                            .classList
-                            .remove("speaking");
-
-
-                        speakingIndicator
-                            .classList
-                            .remove("active");
-
-
-                        URL.revokeObjectURL(
-                            url
-                        );
-
-                    };
-
-
-                await audio.play();
-
-            }
-
-            catch (erro) {
-
-                console.error(
-                    "Erro na voz:",
-                    erro
-                );
-
-
+        function escolherVozPtBr() {
+            if (!("speechSynthesis" in window)) return null;
+            const vozes = window.speechSynthesis.getVoices();
+            return (
+                vozes.find((v) => /pt-BR/i.test(v.lang) && /google|francisca|antonio|thalita|natural|online/i.test(v.name)) ||
+                vozes.find((v) => /pt-BR/i.test(v.lang)) ||
+                vozes.find((v) => /^pt/i.test(v.lang)) ||
+                null
+            );
+        }
+
+        if ("speechSynthesis" in window) {
+            window.speechSynthesis.onvoiceschanged = escolherVozPtBr;
+        }
+
+        function textoParaFala(texto) {
+            return String(texto)
+                .replace(/https?:\/\/\S+/g, "")
+                .replace(/[*_#`>]/g, "")
+                .replace(/\s+/g, " ")
+                .trim();
+        }
+
+        /* ---------- voz principal: IA do Google (masculina, natural) ---------- */
+        let nexFalaId = 0;
+        let nexAudioAtual = null;
+        let nexSemVozIA = false;
+        let nexBatidaTimer = null;
+
+        window.__nexPararAudio = function () {
+            nexFalaId++;
+            if (nexAudioAtual) { try { nexAudioAtual.pause(); } catch (_) {} nexAudioAtual = null; }
+            clearInterval(nexBatidaTimer);
+            if (falando) {
                 falando = false;
-
-
-                speakingIndicator
-                    .classList
-                    .remove("active");
-
+                document.body.classList.remove("speaking");
+                speakingIndicator.classList.remove("active");
+                if (window.NexPalco) window.NexPalco.falando(false);
             }
+        };
 
+        function dividirFala(fala) {
+            const m = fala.match(/^(.{20,160}?[.!?])\s+(.+)$/);
+            if (!m) return [fala.slice(0, 700)];
+            return [m[1], m[2].slice(0, 600)];
+        }
+
+        function pedirVozIA(trecho, voz) {
+            const ctrl = new AbortController();
+            const t = setTimeout(() => ctrl.abort(), 15000);
+            return fetch("../../backend/nex/api/nex_voz.php", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ texto: trecho, voz: voz }),
+                signal: ctrl.signal,
+            })
+                .then((r) => {
+                    clearTimeout(t);
+                    if (!r.ok || !/audio/.test(r.headers.get("Content-Type") || "")) throw new Error("sem voz");
+                    return r.blob();
+                })
+                .then((b) => URL.createObjectURL(b));
+        }
+
+        function tocarAudio(url, id) {
+            return new Promise((resolve) => {
+                if (id !== nexFalaId) return resolve(false);
+                const audio = new Audio(url);
+                nexAudioAtual = audio;
+                audio.onended = () => resolve(true);
+                audio.onerror = () => resolve(false);
+                audio.onpause = () => { if (!audio.ended) resolve(false); };
+                audio.play().catch(() => resolve(false));
+            });
+        }
+
+        function falarNex(texto) {
+            return new Promise(function (resolve) {
+                const fala = textoParaFala(texto || "");
+                if (!fala) { resolve(); return; }
+
+                if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+                window.__nexPararAudio();
+                const id = nexFalaId;
+
+                function comecar() {
+                    if (window.NexMusica) window.NexMusica.abaixar();   // música fica baixinha enquanto ele fala
+                    if (window.NexPalco) window.NexPalco.falando(true);
+                    falando = true;
+                    document.body.classList.add("speaking");
+                    speakingIndicator.classList.add("active");
+                }
+
+                function terminar() {
+                    if (window.NexMusica) window.NexMusica.restaurar();
+                    if (id !== nexFalaId) { resolve(); return; }
+                    clearInterval(nexBatidaTimer);
+                    if (window.NexPalco) window.NexPalco.falando(false);
+                    falando = false;
+                    document.body.classList.remove("speaking");
+                    speakingIndicator.classList.remove("active");
+                    if (nexAwake) {
+                        try { iniciarReconhecimento(); } catch (_) {}
+                    }
+                    resolve();
+                }
+
+                function vozDoNavegador() {
+                    if (id !== nexFalaId || !("speechSynthesis" in window)) { terminar(); return; }
+                    const u = new SpeechSynthesisUtterance(fala);
+                    u.lang = "pt-BR";
+                    const voz = (window.NexPalco && window.NexPalco.vozPreferida()) || escolherVozPtBr();
+                    if (voz) u.voice = voz;
+                    const masc = window.NexPalco && window.NexPalco.vozEhMasculina(voz);
+                    u.rate = 1.02;
+                    u.pitch = masc ? 0.95 : 0.7;   // engrossa se só tiver voz feminina
+                    u.onboundary = function () { if (window.NexPalco) window.NexPalco.batida(); };
+                    u.onstart = comecar;
+                    u.onend = terminar;
+                    u.onerror = terminar;
+                    window.speechSynthesis.speak(u);
+                }
+
+                // UMA voz só (Charon), qualquer que seja a IA que respondeu.
+                // Se a voz demorar ou falhar, tenta de novo; nunca troca para a voz do navegador.
+                const voz = "Charon";
+                const partes = dividirFala(fala);
+                const pedidos = partes.map((p) => pedirVozIA(p, voz).catch(() => pedirVozIA(p, voz)));
+                pedidos.forEach((p) => p.catch(() => {}));
+
+                (async function () {
+                    let primeiro;
+                    try { primeiro = await pedidos[0]; } catch (_) { terminar(); return; }   // sem voz agora: a resposta fica só escrita
+                    if (id !== nexFalaId) { resolve(); return; }
+                    comecar();
+                    nexBatidaTimer = setInterval(() => { if (window.NexPalco) window.NexPalco.batida(); }, 170);
+                    let ok = await tocarAudio(primeiro, id);
+                    if (!ok && id === nexFalaId && nexAudioAtual && nexAudioAtual.currentTime < 0.2) {
+                        // o navegador bloqueou o áudio (falta um clique na página): não troca de voz
+                        clearInterval(nexBatidaTimer);
+                        terminar();
+                        return;
+                    }
+                    for (let i = 1; ok && i < pedidos.length; i++) {
+                        let url;
+                        try { url = await pedidos[i]; } catch (_) { break; }
+                        ok = await tocarAudio(url, id);
+                    }
+                    terminar();
+                })();
+            });
+        }
+
+
+        /* =====================================================
+           ACORDAR SEM PALMA (quando a pessoa digita)
+        ===================================================== */
+
+        function acordarSilencioso() {
+            if (nexAwake) return;
+            nexAwake = true;
+            clapDetectorAtivo = false;
+            document.body.classList.add("awake");
+            nexScene.src = window.NexCenas ? NexCenas.imgAcordando() : "../../storage/expressoes/nex_acordando.png";
+            wakeStatusText.textContent = "Nex está acordado";
+            wakeHint.textContent = "";
+        }
+
+
+        /* =====================================================
+           EXECUTAR AÇÕES (abrir páginas e sites)
+        ===================================================== */
+
+        function adicionarBotaoAcao(acao) {
+            const div = document.createElement("div");
+            div.className = "message nex";
+            const small = document.createElement("small");
+            small.textContent = "NEX";
+            const link = document.createElement("a");
+            link.href = acao.url;
+            link.className = "nex-action-link";
+            link.textContent = "Abrir " + (acao.rotulo || "link");
+            link.addEventListener("click", function (e) {
+                if (!window.NexIlha) return;
+                e.preventDefault();
+                window.NexIlha.abrir(acao);
+            });
+            div.appendChild(small);
+            div.appendChild(link);
+            messages.appendChild(div);
+            messages.scrollTop = messages.scrollHeight;
+        }
+
+        function adicionarFontes(fontes) {
+            const div = document.createElement("div");
+            div.className = "message nex";
+            const small = document.createElement("small");
+            small.textContent = "FONTES";
+            const caixa = document.createElement("div");
+            caixa.className = "nx-fontes";
+            fontes.slice(0, 4).forEach(function (f) {
+                const a = document.createElement("a");
+                a.href = f.url;
+                a.textContent = f.titulo || "fonte";
+                a.addEventListener("click", function (e) {
+                    if (!window.NexIlha) return;
+                    e.preventDefault();
+                    window.NexIlha.abrir({ url: f.url, rotulo: f.titulo || "Fonte" });
+                });
+                caixa.appendChild(a);
+            });
+            div.appendChild(small);
+            div.appendChild(caixa);
+            messages.appendChild(div);
+            messages.scrollTop = messages.scrollHeight;
+        }
+
+        // Tudo abre AQUI MESMO, em tela cheia (sem outra aba).
+        // O Nex some da tela, mas continua ouvindo pela ilha no topo (nex-ilha.js).
+        function executarAcoes(acoes) {
+            if (!Array.isArray(acoes)) return;
+            // música: toca só o áudio, não abre nada
+            acoes.forEach(function (a) {
+                if (a && (a.tipo === "musica" || a.tipo === "musica_controle") && window.NexMusica) {
+                    window.NexMusica.executar(a);
+                }
+            });
+            const acao = acoes.find(function (a) { return a && a.tipo !== "musica" && (a.url || a.embed); });
+            if (!acao) return;
+            if (window.NexIlha) {
+                // espera um instante para a resposta aparecer antes de trocar a tela
+                setTimeout(function () { window.NexIlha.abrir(acao); }, 600);
+            } else {
+                adicionarBotaoAcao(acao);
+            }
+        }
+
+
+        // Mostra embaixo da resposta de onde ela veio e quanto tempo levou
+        const NOMES_FONTE = {
+            pronta: "Resposta pronta", dados: "Seu dashboard", relogio: "Relógio", calculadora: "Calculadora",
+            "api:open-meteo": "Open-Meteo (clima)", "api:awesomeapi": "AwesomeAPI (cotação)", "api:wikipedia": "Wikipédia",
+            "api:google-noticias": "Google Notícias", "api:viacep": "ViaCEP", "api:brasilapi": "BrasilAPI",
+            "ia:gemini-busca": "Gemini + Google"
+        };
+        function mostrarFonte(dados) {
+            try {
+                if (!dados || dados.tempo_ms == null) return;
+                const ultima = messages.lastElementChild;
+                if (!ultima) return;
+                const nome = NOMES_FONTE[dados.fonte] || dados.ia || (dados.fonte ? "IA" : "Nex");
+                const ms = dados.tempo_ms < 1000 ? dados.tempo_ms + " ms" : (dados.tempo_ms / 1000).toFixed(1).replace(".", ",") + " s";
+                const meta = document.createElement("span");
+                meta.className = "nex-meta";
+                meta.textContent = nome + " · " + ms;
+                ultima.appendChild(meta);
+            } catch (_) {}
         }
 
 
@@ -2469,13 +2895,30 @@
 
 
             if (!nexAwake) {
-
-                return;
-
+                acordarSilencioso();
             }
 
+            const NP = window.NexPalco;
+
+            // Comandos que o Nex resolve na hora, sem servidor (fechar painel, trocar voz...)
+            const local = NP ? NP.comandoLocal(texto) : null;
+            if (local !== null) {
+                adicionarMensagem(texto, "user");
+                input.value = "";
+                if (local) {
+                    adicionarMensagem(local, "nex");
+                    falarNex(local);
+                }
+                return;
+            }
 
             processando = true;
+
+            if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+            if (window.__nexPararAudio) window.__nexPararAudio();
+
+            const tipoEvento = NP ? NP.classificar(texto) : "pensando";
+            if (NP) NP.iniciar(tipoEvento, texto);
 
 
             adicionarMensagem(
@@ -2529,78 +2972,47 @@
 
                 const resposta =
                     await fetch(
-                        "../..//backend/api/chat.php",
+                        "../../backend/nex/api/nex_chat.php",
                         {
-
                             method: "POST",
-
-                            headers: {
-
-                                "Content-Type":
-                                    "application/json"
-
-                            },
-
-                            body:
-                                JSON.stringify({
-
-                                    message:
-                                        texto
-
-                                })
-
+                            credentials: "same-origin",
+                            headers: { "Content-Type": "application/json" },
+                            body: JSON.stringify({ mensagem: texto, modo: tipoEvento })
                         }
                     );
 
-
-                if (!resposta.ok) {
-
+                let dados;
+                try {
+                    dados = await resposta.json();
+                } catch (_) {
                     throw new Error(
-                        "HTTP " +
-                        resposta.status
+                        resposta.status === 404
+                            ? "não encontrei o arquivo nex_chat.php no servidor."
+                            : "o servidor respondeu com erro " + resposta.status + " (o banco de dados está ligado?)."
                     );
-
                 }
 
-
-                const dados =
-                    await resposta.json();
-
-
-                if (dados.error) {
-
-                    throw new Error(
-                        dados.error
-                    );
-
+                if (!resposta.ok || !dados.sucesso) {
+                    throw new Error(dados.erro || ("HTTP " + resposta.status));
                 }
 
+                if (NP) await NP.concluir(dados);
 
                 pensando.remove();
 
+                const respostaNex = dados.resposta || "Entendido.";
 
-                const respostaNex =
-                    dados.response;
+                adicionarMensagem(respostaNex, "nex");
+                // (não mostra mais qual IA respondeu nem o tempo)
 
-
-                if (!respostaNex) {
-
-                    throw new Error(
-                        "A IA não respondeu."
-                    );
-
+                if (Array.isArray(dados.fontes) && dados.fontes.length) {
+                    adicionarFontes(dados.fontes);
                 }
 
+                executarAcoes(dados.acoes);
 
-                adicionarMensagem(
-                    respostaNex,
-                    "nex"
-                );
-
-
-                await falarNex(
-                    respostaNex
-                );
+                // fala em segundo plano: dá para mandar outra mensagem enquanto ele fala
+                falarNex(respostaNex);
 
             }
 
@@ -2615,6 +3027,8 @@
                 if (pensando) {
                     pensando.remove();
                 }
+
+                if (window.NexPalco) window.NexPalco.concluir({ evento: "erro" });
 
 
                 const erroTexto =
@@ -2729,13 +3143,13 @@
             recognition.continuous =
                 false;
 
-
+            // parciais: dá para encerrar a frase sozinho quando o barulho não deixa o navegador perceber o fim
             recognition.interimResults =
-                false;
+                true;
 
-
+            // várias tentativas de transcrição: em ambiente barulhento o "Nex" às vezes só aparece na 2ª/3ª
             recognition.maxAlternatives =
-                1;
+                4;
 
 
             recognition.onstart =
@@ -2763,6 +3177,13 @@
                         .classList
                         .remove("active");
 
+                    // Conversa contínua (estilo Alexa): volta a ouvir sozinho enquanto o Nex estiver acordado.
+                    setTimeout(function () {
+                        if (nexAwake && !falando && !processando) {
+                            iniciarReconhecimento();
+                        }
+                    }, 350);
+
                 };
 
 
@@ -2773,21 +3194,77 @@
                         return;
                     }
 
+                    // junta o que veio nesta rodada; enquanto não for final só marca que tem fala
+                    let final = false;
+                    const alternativas = [];
+                    for (let i = event.resultIndex; i < event.results.length; i++) {
+                        const r = event.results[i];
+                        if (!r.isFinal) continue;
+                        final = true;
+                        for (let k = 0; k < r.length; k++) {
+                            const t = (r[k].transcript || "").trim();
+                            if (t) alternativas.push(t);
+                        }
+                    }
+                    if (!final) {
+                        temParcial = true;
+                        return;
+                    }
+                    temParcial = false;
 
-                    const texto =
-                        event
-                            .results[0][0]
-                            .transcript
-                            .trim();
-
-
-                    if (!texto) {
+                    if (!alternativas.length) {
                         return;
                     }
 
+                    // VOZ PRINCIPAL: se nenhuma voz se destacou do barulho da sala durante a frase,
+                    // quem falou foi a TV / outra pessoa longe. Ignora (a não ser que o Nex tenha sido chamado agora).
+                    if (VozPrincipal.ativo() && VozPrincipal.pico() < 1.2 && Date.now() >= atencaoAte) {
+                        VozPrincipal.zerar();
+                        return;
+                    }
+                    const amostraVoz = VozPrincipal.amostra();
+                    VozPrincipal.zerar();
 
+                    // escolhe a primeira transcrição que chama o Nex
+                    let pedido = null;
+                    for (const alt of alternativas) {
+                        pedido = extrairPedidoParaNex(alt);
+                        if (pedido !== null) break;
+                    }
+
+                    if (pedido !== null) {
+                        VozDono.aprender(amostraVoz);            // chamou pelo nome: aprende (ou reforça) a sua voz
+                    } else if (VozDono.confere(amostraVoz)) {
+                        pedido = alternativas[0];                 // é a sua voz: não precisa dizer "Nex"
+                        VozDono.aprender(amostraVoz);
+                    }
+
+                    if (pedido && /\besquec\w*\s+(a\s+)?minha\s+voz\b/i.test(pedido)) {
+                        VozDono.esquecer();
+                        falarNex("Pronto, esqueci a sua voz. Me chame pelo nome que eu aprendo de novo.");
+                        return;
+                    }
+
+                    if (pedido !== null && window.NexCenas) {
+                        NexCenas.entrada("voz");                  // conversa por voz: Nex sem celular
+                    }
+
+                    if (pedido === null) {
+                        // Falou sem chamar o Nex (ou ele não foi chamado há pouco): ignora.
+                        mostrarDicaNome();
+                        return;
+                    }
+
+                    if (pedido === "") {
+                        // Só disse "Nex": ele avisa que está ouvindo e espera a próxima frase.
+                        abrirJanelaDeAtencao();
+                        falarNex("Oi! Pode falar.").then(abrirJanelaDeAtencao);
+                        return;
+                    }
+
+                    fecharJanelaDeAtencao();
                     responder(
-                        texto
+                        pedido
                     );
 
                 };
@@ -2800,6 +3277,10 @@
                         "Reconhecimento:",
                         event.error
                     );
+
+                    if (usandoTrilhaFiltrada && (event.error === "audio-capture" || event.error === "not-allowed" || event.error === "bad-grammar" || event.error === "language-not-supported")) {
+                        trilhaFiltradaOk = false;            // próxima vez usa o microfone direto
+                    }
 
 
                     reconhecimentoAtivo =
@@ -2819,6 +3300,95 @@
 
                 };
 
+        }
+
+
+        /* =====================================================
+           PALAVRA DE ATIVAÇÃO "NEX"
+           - "Nex, que horas são?"  -> responde "que horas são?"
+           - "Nex" (sozinho)        -> abre 8 s de atenção para a próxima frase
+           - qualquer outra frase   -> ignorada
+           O botão de microfone também abre a janela de atenção, e o que
+           for digitado no chat é sempre respondido (é um pedido explícito).
+        ===================================================== */
+
+        // Jeitos como o navegador costuma escrever "Nex" quando ouve o nome
+        const NEX_NOME = /\b(nex|next|néx|nécs|necs|neks|nexs|necks|nesk|nex's)\b/i;
+
+        const JANELA_ATENCAO_MS = 8000;
+        let atencaoAte = 0;
+        let ultimaDicaNome = 0;
+        let avisoVozTimer = null;
+
+        function avisoVoz(texto, ms) {
+            let el = document.getElementById("nexAvisoVoz");
+            if (!el) {
+                el = document.createElement("div");
+                el.id = "nexAvisoVoz";
+                el.style.cssText =
+                    "position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:80;" +
+                    "padding:8px 16px;border-radius:999px;font:600 12px 'JetBrains Mono',monospace;" +
+                    "color:#efe4ff;background:rgba(20,8,40,.82);border:1px solid rgba(168,85,247,.55);" +
+                    "box-shadow:0 0 18px rgba(168,85,247,.35);pointer-events:none;transition:opacity .35s;opacity:0";
+                document.body.appendChild(el);
+            }
+            el.textContent = texto;
+            el.style.opacity = "1";
+            clearTimeout(avisoVozTimer);
+            avisoVozTimer = setTimeout(function () { el.style.opacity = "0"; }, ms || 3500);
+        }
+
+        function abrirJanelaDeAtencao() {
+            atencaoAte = Date.now() + JANELA_ATENCAO_MS;
+            if (window.NexMusica) window.NexMusica.abaixar(JANELA_ATENCAO_MS);   // abaixa a música para ouvir você
+            avisoVoz("Estou ouvindo...", JANELA_ATENCAO_MS);
+        }
+
+        function fecharJanelaDeAtencao() {
+            atencaoAte = 0;
+        }
+
+        /*
+         * Devolve o pedido para o Nex, "" se só chamaram o nome,
+         * ou null se a frase não foi para ele.
+         */
+        // O nome precisa vir NO COMEÇO ("Nex, ...", "Ei Nex, ...") ou ser a ÚLTIMA palavra
+        // ("abre o dashboard, Nex"). "Nex" no meio de uma conversa paralela
+        // ("ontem eu mostrei o Nex pro professor") é ignorado: o Nex não se mete.
+        const NEX_INICIO = /^(?:(?:ei|hey|oi|ok|olá|ola|ô|alô|alo|e aí|e ai|fala)[\s,]+)?(nex|next|néx|nécs|necs|neks|nexs|necks|nesk|nex's|nexo|nexus|nequis|néquis|neques|nexi)\b[\s,!.?:;-]*/i;
+        const NEX_FIM = /[\s,]+(nex|next|néx|nécs|necs|neks|nexs|necks|nesk|nex's|nexo|nexus|nequis|néquis|neques|nexi)[\s!.?]*$/i;
+
+        const PEDIDO_INICIO = /^(abre|abra|abrir|mostra|mostre|mostrar|qual|quais|que|o que|quanto|quantos|quantas|como|liga|ligue|ligar|desliga|desligue|desligar|me |fala|fale|conta|conte|explica|explique|vai|vá|ir |leva|leve|onde|quem|quando|por que|porque|toca|coloca|coloque|ativa|ative|fecha|feche|volta|volte|pode|tem|cadê|cade|bom dia|boa tarde|boa noite|tudo bem|obrigad)/i;
+
+        function extrairPedidoParaNex(frase) {
+            const texto = frase.trim();
+            const inicio = texto.match(NEX_INICIO);
+            if (inicio) {
+                return texto.slice(inicio[0].length).trim();      // "Nex, abre o dashboard" ou só "Nex" -> ""
+            }
+            const fim = texto.match(NEX_FIM);
+            if (fim) {
+                return texto.slice(0, fim.index).replace(/[\s,!.?:;-]+$/, "").trim(); // "abre o dashboard, Nex"
+            }
+            if (Date.now() < atencaoAte) {
+                return texto;                                     // logo depois de chamar só "Nex"
+            }
+            // Com barulho, o navegador às vezes cola um pedaço da conversa dos outros antes:
+            // "...e aí ele falou Nex abre o dashboard". Vale se depois do nome vier um pedido.
+            const meio = /(?:^|[\s,.!?])(?:ei |hey |oi |ok )?(?:nex|next|néx|nécs|necs|neks|nexs|necks|nesk|nexo|nexus|nequis|néquis|neques|nexi)[\s,!.?:;-]+(.+)$/i.exec(texto);
+            if (meio && PEDIDO_INICIO.test(meio[1].trim())) {
+                return meio[1].trim();
+            }
+            return null;                                          // conversa paralela: ignora
+        }
+
+        function mostrarDicaNome() {
+            // a dica aparece uma vez só, para não atrapalhar quando você conversa com outra pessoa
+            const agora = Date.now();
+            if (ultimaDicaNome) return;
+            ultimaDicaNome = agora;
+            if (VozDono.temPerfil()) return;   // já conhece a sua voz: não precisa do nome
+            avisoVoz("Na primeira vez, me chame pelo nome (\"Nex, ...\") para eu aprender a sua voz. Depois não precisa mais.", 6000);
         }
 
 
@@ -2853,21 +3423,52 @@
             }
 
 
-            try {
-
-                recognition.start();
-
+            if (!VozPrincipal.pronto()) {
+                // primeira vez: liga o filtro de voz principal e depois começa a ouvir
+                VozPrincipal.iniciar().then(function () {
+                    if (nexAwake && !falando && !processando && !reconhecimentoAtivo) comecarAOuvir();
+                });
+                return;
             }
 
-            catch (erro) {
-
-                console.log(
-                    "Reconhecimento já iniciado."
-                );
-
-            }
+            comecarAOuvir();
 
         }
+
+        function comecarAOuvir() {
+            temParcial = false;
+            VozPrincipal.zerar();
+            usandoTrilhaFiltrada = false;
+            try {
+                const trilha = VozPrincipal.trilha();
+                if (trilhaFiltradaOk && trilha) {
+                    // Chrome novo: reconhece direto o áudio já filtrado (só a voz principal passa)
+                    recognition.start(trilha);
+                    usandoTrilhaFiltrada = true;
+                } else {
+                    recognition.start();
+                }
+            }
+            catch (erro) {
+                if (usandoTrilhaFiltrada || erro.name === "TypeError") {
+                    trilhaFiltradaOk = false;
+                    try { recognition.start(); } catch (e) { console.log("Reconhecimento já iniciado."); }
+                } else {
+                    console.log("Reconhecimento já iniciado.");
+                }
+            }
+        }
+
+        /* Em lugar barulhento o navegador não percebe quando você parou de falar
+           e fica esperando para sempre. Quando a SUA voz para por ~0,9 s,
+           o Nex encerra a frase sozinho e responde. */
+        setInterval(function () {
+            if (!reconhecimentoAtivo || !VozPrincipal.ativo()) return;
+            if (temParcial && VozPrincipal.pico() >= 1.8 && VozPrincipal.silencioMs() > 900) {
+                temParcial = false;
+                try { recognition.stop(); } catch (e) {}
+            }
+        }, 150);
 
 
         /* =====================================================
@@ -2882,7 +3483,8 @@
                     return;
                 }
 
-
+                // Apertar o microfone é o mesmo que chamar o Nex.
+                abrirJanelaDeAtencao();
                 iniciarReconhecimento();
 
             }
@@ -2894,445 +3496,129 @@
         ===================================================== */
 
         async function ativarMicrofone() {
-
             try {
-
-                if (
-                    !navigator.mediaDevices ||
-                    !navigator.mediaDevices.getUserMedia
-                ) {
-
-                    throw new Error(
-                        "Seu navegador não permite acesso ao microfone."
-                    );
-
+                if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                    throw new Error("Seu navegador não permite acesso ao microfone.");
                 }
+                wakeStatusText.textContent = "Solicitando acesso ao microfone...";
 
+                // pede o microfone ao abrir a página
+                microphoneStream = await navigator.mediaDevices.getUserMedia({
+                    audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: true } // ganho automático: microfone baixo de notebook também pega a palma
+                });
 
-                wakeStatusText.textContent =
-                    "Solicitando acesso ao microfone...";
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
 
+                // filtro: corta graves (voz, batida na mesa) e deixa o "estalo" da palma
+                const highpass = audioContext.createBiquadFilter();
+                highpass.type = "highpass";
+                highpass.frequency.value = 1200;
 
-                /*
-                 * Pede permissão logo ao abrir a página.
-                 */
+                analyser = audioContext.createAnalyser();
+                analyser.fftSize = 1024;                // ~21 ms: cobre o intervalo entre quadros (não perde o estalo)
+                analyser.smoothingTimeConstant = 0;
 
-                microphoneStream =
-                    await navigator
-                        .mediaDevices
-                        .getUserMedia({
+                microphoneSource = audioContext.createMediaStreamSource(microphoneStream);
+                microphoneSource.connect(highpass);
+                highpass.connect(analyser);
 
-                            audio: {
+                clapDetectorAtivo = true;
+                wakeStatusText.textContent = window.NexCenas ? NexCenas.status() : "Nex está dormindo...";
 
-                                echoCancellation: false,
-
-                                noiseSuppression: false,
-
-                                autoGainControl: false
-
-                            }
-
+                /* O Chrome deixa o áudio PAUSADO até a pessoa clicar ou tocar
+                   na página. Antes o código ficava esperando isso em silêncio
+                   e o Nex não ouvia a palma. Agora ele avisa e libera no
+                   primeiro clique/tecla. */
+                if (audioContext.state !== "running") {
+                    wakeHint.textContent = "Clique uma vez na tela para o Nex poder ouvir, depois bata uma palma";
+                    const liberar = () => {
+                        audioContext.resume().then(() => {
+                            wakeHint.textContent = "Bata uma palma ou toque no abajur para acordar o Nex";
                         });
-
-
-                audioContext =
-                    new (
-                        window.AudioContext ||
-                        window.webkitAudioContext
-                    )();
-
-
-                if (
-                    audioContext.state ===
-                    "suspended"
-                ) {
-
-                    await audioContext.resume();
-
+                        ["pointerdown", "keydown", "touchstart"].forEach((ev) =>
+                            document.removeEventListener(ev, liberar, true));
+                    };
+                    ["pointerdown", "keydown", "touchstart"].forEach((ev) =>
+                        document.addEventListener(ev, liberar, true));
+                    audioContext.resume().catch(() => {});
                 }
-
-
-                /*
-                 * Criamos filtros para eliminar
-                 * parte dos sons graves da sala.
-                 */
-
-                const highpass =
-                    audioContext
-                        .createBiquadFilter();
-
-
-                highpass.type =
-                    "highpass";
-
-
-                highpass.frequency.value =
-                    900;
-
-
-                highpass.Q.value =
-                    .7;
-
-
-                const lowpass =
-                    audioContext
-                        .createBiquadFilter();
-
-
-                lowpass.type =
-                    "lowpass";
-
-
-                lowpass.frequency.value =
-                    5000;
-
-
-                lowpass.Q.value =
-                    .7;
-
-
-                analyser =
-                    audioContext
-                        .createAnalyser();
-
-
-                analyser.fftSize =
-                    2048;
-
-
-                analyser.smoothingTimeConstant =
-                    .05;
-
-
-                microphoneSource =
-                    audioContext
-                        .createMediaStreamSource(
-                            microphoneStream
-                        );
-
-
-                microphoneSource
-                    .connect(
-                        highpass
-                    );
-
-
-                highpass
-                    .connect(
-                        lowpass
-                    );
-
-
-                lowpass
-                    .connect(
-                        analyser
-                    );
-
-
-                clapDetectorAtivo =
-                    true;
-
-
-                wakeStatusText.textContent =
-                    "Nex está dormindo...";
-
 
                 detectarPalma();
-
             }
-
             catch (erro) {
-
-                console.error(
-                    "Microfone:",
-                    erro
-                );
-
-
-                wakeStatusText.textContent =
-                    "⚠️ Permita o microfone para acordar o Nex";
-
-
-                wakeHint.textContent =
-                    "Clique na página e permita o acesso ao microfone.";
-
+                console.error("Microfone:", erro);
+                wakeStatusText.textContent = "Permita o microfone para acordar o Nex";
+                wakeHint.textContent = "Clique no cadeado da barra de endereço e permita o microfone.";
             }
-
         }
-
 
         /* =====================================================
            DETECTOR DE PALMA
+
+           Uma palma é um estalo: sobe muito de repente e some
+           em menos de ~0,2 s. Fala e música sobem devagar e
+           duram mais, então não acordam o Nex.
+           Para ver os níveis no console: adicione ?palma na URL.
         ===================================================== */
-
         function detectarPalma() {
+            if (!clapDetectorAtivo || nexAwake || !analyser) return;
 
-            if (
-                !clapDetectorAtivo ||
-                nexAwake ||
-                !analyser
-            ) {
-
-                return;
-
-            }
-
-
-            const buffer =
-                new Float32Array(
-                    analyser.fftSize
-                );
-
-
-            /*
-             * Histórico do ambiente.
-             */
-
-            let noiseFloor =
-                0.008;
-
-
-            let ultimoNivel =
-                0;
-
-
-            let picoDetectado =
-                false;
-
-
-            let inicioPico =
-                0;
-
-
-            let maiorPico =
-                0;
-
+            /* Versão mais sensível: usa o PICO do som (o estalo da palma é
+               curtíssimo e a média escondia ele em microfones baixos) e não
+               exige mais silêncio total antes da palma. */
+            const buffer = new Float32Array(analyser.fftSize);
+            const debug = /[?&]palma\b/.test(location.search);
+            let fundo = 0.005;         // pico normal do barulho da sala (se adapta)
+            let anterior = 0;
+            let candidato = null;      // { inicio, pico }
+            let ultimoDebug = 0;
 
             function analisar() {
+                if (!clapDetectorAtivo || nexAwake) return;
+                if (audioContext.state !== "running") { requestAnimationFrame(analisar); return; }
 
-                if (
-                    !clapDetectorAtivo ||
-                    nexAwake
-                ) {
+                analyser.getFloatTimeDomainData(buffer);
+                let pico = 0;
+                for (let i = 0; i < buffer.length; i++) {
+                    const v = Math.abs(buffer[i]);
+                    if (v > pico) pico = v;
+                }
+                const agora = performance.now();
+                const limite = Math.max(0.02, fundo * 4);
+                if (window.__clapNivel) window.__clapNivel(pico, limite);
 
-                    return;
-
+                if (debug && agora - ultimoDebug > 120) {
+                    ultimoDebug = agora;
+                    console.log("palma? pico", pico.toFixed(3), "fundo", fundo.toFixed(3), "limite", limite.toFixed(3));
                 }
 
-
-                analyser
-                    .getFloatTimeDomainData(
-                        buffer
-                    );
-
-
-                /*
-                 * RMS = volume real do sinal.
-                 */
-
-                let soma =
-                    0;
-
-
-                let pico =
-                    0;
-
-
-                for (
-                    let i = 0;
-                    i < buffer.length;
-                    i++
-                ) {
-
-                    const valor =
-                        Math.abs(
-                            buffer[i]
-                        );
-
-
-                    soma +=
-                        valor * valor;
-
-
-                    if (
-                        valor > pico
-                    ) {
-
-                        pico =
-                            valor;
-
-                    }
-
-                }
-
-
-                const rms =
-                    Math.sqrt(
-                        soma /
-                        buffer.length
-                    );
-
-
-                /*
-                 * Adaptamos lentamente o nível
-                 * normal do ambiente.
-                 */
-
-                if (
-                    !picoDetectado &&
-                    rms < 0.045
-                ) {
-
-                    noiseFloor =
-                        noiseFloor * .985 +
-                        rms * .015;
-
-                }
-
-
-                /*
-                 * Uma palma geralmente tem:
-                 *
-                 * - ataque muito rápido;
-                 * - pico alto;
-                 * - curta duração.
-                 */
-
-                const agora =
-                    performance.now();
-
-
-                const limite =
-                    Math.max(
-                        0.075,
-                        noiseFloor * 5.5
-                    );
-
-
-                /*
-                 * Começo de uma possível palma.
-                 */
-
-                if (
-                    !picoDetectado &&
-                    pico > limite
-                ) {
-
-                    picoDetectado =
-                        true;
-
-
-                    inicioPico =
-                        agora;
-
-
-                    maiorPico =
-                        pico;
-
-                }
-
-
-                /*
-                 * Estamos dentro do possível
-                 * som de palma.
-                 */
-
-                if (picoDetectado) {
-
-                    if (
-                        pico > maiorPico
-                    ) {
-
-                        maiorPico =
-                            pico;
-
-                    }
-
-
-                    const duracao =
-                        agora -
-                        inicioPico;
-
-
-                    /*
-                     * O som precisa cair rapidamente.
-                     */
-
-                    const caiu =
-                        pico <
-                        maiorPico * .48;
-
-
-                    /*
-                     * Evita fala longa.
-                     */
-
-                    if (
-                        duracao > 350
-                    ) {
-
-                        picoDetectado =
-                            false;
-
-
-                        maiorPico =
-                            0;
-
-                    }
-
-
-                    /*
-                     * Palma confirmada.
-                     */
-
-                    if (
-                        duracao > 25 &&
-                        duracao < 280 &&
-                        caiu &&
-                        maiorPico > .12
-                    ) {
-
-                        if (
-                            agora -
-                            ultimoClap >
-                            1000
-                        ) {
-
-                            ultimoClap =
-                                agora;
-
-
-                            picoDetectado =
-                                false;
-
-
+                if (!candidato) {
+                    // começo do estalo: passa do limite e sobe de repente
+                    if (pico > limite && pico > anterior * 1.5) candidato = { inicio: agora, pico };
+                    else fundo = fundo * 0.95 + pico * 0.05;   // aprende o barulho da sala
+                } else {
+                    candidato.pico = Math.max(candidato.pico, pico);
+                    const dur = agora - candidato.inicio;
+                    if (pico < Math.max(candidato.pico * 0.4, limite * 0.8)) {
+                        // sumiu rápido = palma
+                        if (dur < 450 && agora - ultimoClap > 800) {
+                            ultimoClap = agora;
+                            candidato = null;
+                            if (window.NexCenas) NexCenas.entrada("voz");
                             acordarNex();
-
-
                             return;
-
                         }
-
+                        candidato = null;
+                    } else if (dur > 600) {
+                        candidato = null;   // som longo: fala, música, arrastar cadeira
+                        fundo = fundo * 0.9 + pico * 0.1;
                     }
-
                 }
-
-
-                ultimoNivel =
-                    rms;
-
-
-                requestAnimationFrame(
-                    analisar
-                );
-
+                anterior = pico;
+                requestAnimationFrame(analisar);
             }
-
-
             analisar();
-
         }
-
 
         /* =====================================================
            ACORDAR NEX
@@ -3359,7 +3645,7 @@
 
 
             wakeStatusText.textContent =
-                "⚡ Nex acordando...";
+                "Nex acordando...";
 
 
             wakeHint.textContent =
@@ -3374,8 +3660,9 @@
             setTimeout(
                 function() {
 
-                    nexScene.src =
-                        "../../storage/expressoes/nex_normal.png";
+                    nexScene.src = window.NexCenas
+                        ? NexCenas.imgAcordando()
+                        : "../../storage/expressoes/nex_acordando.png";
 
                 },
                 350
@@ -3414,10 +3701,10 @@
                         "Nex está acordado";
 
 
-                    const mensagem =
-                        "Ah... olá! " +
-                        "Eu acordei. " +
-                        "Como posso ajudar você?";
+                    // a fala muda conforme a cena em que o Nex estava (nex-cenas.js)
+                    const mensagem = window.NexCenas
+                        ? NexCenas.falaAcordar()
+                        : "Ah... olá! Deixa só eu acender a luz... Pronto! Como posso ajudar você?";
 
 
                     adicionarMensagem(
@@ -3571,17 +3858,17 @@
             function() {
 
                 console.log(
-                    "🤖 Nex iniciado."
+                    "Nex iniciado."
                 );
 
 
                 console.log(
-                    "💤 Estado: dormindo."
+                    "Estado: dormindo."
                 );
 
 
                 console.log(
-                    "👏 Aguardando uma palma."
+                    "Aguardando uma palma."
                 );
 
 
@@ -3598,6 +3885,87 @@
     </script>
 
 
-</body>
+    <script>
+      (function () {
+        if (!window.matchMedia("(pointer: fine)").matches) return;
+        const g = document.createElement("div"); g.className = "gd-glow"; document.body.appendChild(g);
+        let x = -999, y = -999, p = false;
+        document.addEventListener("pointermove", (e) => {
+          x = e.clientX; y = e.clientY;
+          if (p) return; p = true;
+          requestAnimationFrame(() => { p = false; g.style.transform = "translate(" + x + "px," + y + "px)"; });
+        });
+      })();
+    </script>
+      <script src="../js/nex-arte.js"></script>
+    <script src="../js/nex-eventos.js?v=4"></script>
+    <script src="../js/nex-ilha.js?v=4"></script>
+    <script src="../js/nex-musica.js?v=1"></script>
+      <script>
+      /* ===== abajur clicável: acende a luz e acorda o Nex ===== */
+      (function () {
+        const cena = document.getElementById("nexScene");
+        if (!cena) return;
+        const LAMPADA = { x: 0.058, y: 0.585 }; // posição do abajur na imagem do quarto
+        const hot = document.createElement("button");
+        hot.type = "button"; hot.className = "abajur-hotspot"; hot.setAttribute("aria-label", "Acender o abajur e acordar o Nex");
+        const dica = document.createElement("div");
+        dica.className = "abajur-dica"; dica.textContent = "Toque no abajur";
+        const botao = document.createElement("button");
+        botao.type = "button"; botao.className = "abajur-botao"; botao.innerHTML = "Acender o abajur";
+        document.body.append(hot, dica, botao);
+
+        function posicao() {
+          // onde o abajur aparece na tela (a imagem usa object-fit: cover, centralizada)
+          const W = innerWidth, H = innerHeight;
+          const iw = cena.naturalWidth || 1672, ih = cena.naturalHeight || 941;
+          const esc = Math.max(W / iw, H / ih);
+          const x = (W - iw * esc) / 2 + LAMPADA.x * iw * esc;
+          const y = (H - ih * esc) / 2 + LAMPADA.y * ih * esc;
+          const visivel = x > 30 && x < W - 30 && y > 80 && y < H - 60;
+          hot.style.display = dica.style.display = visivel ? "" : "none";
+          botao.style.display = visivel ? "none" : "inline-flex";
+          hot.style.left = x + "px"; hot.style.top = y + "px";
+          dica.style.left = x + 44 + "px"; dica.style.top = y + "px";
+          return { x, y };
+        }
+        cena.complete ? posicao() : cena.addEventListener("load", posicao, { once: true });
+        addEventListener("resize", posicao);
+
+        function acender() {
+          if (typeof nexAwake !== "undefined" && nexAwake) return;
+          const p = posicao();
+          const luz = document.createElement("div");
+          luz.className = "abajur-luz";
+          luz.style.left = (hot.style.display === "none" ? innerWidth / 2 : p.x) + "px";
+          luz.style.top = (hot.style.display === "none" ? innerHeight / 2 : p.y) + "px";
+          document.body.appendChild(luz);
+          requestAnimationFrame(() => luz.classList.add("on"));
+          setTimeout(() => luz.remove(), 2200);
+          if (window.NexCenas && NexCenas.entrada) NexCenas.entrada("voz");
+          setTimeout(() => { if (typeof acordarNex === "function") acordarNex(); }, 250);
+        }
+        hot.addEventListener("click", acender);
+        botao.addEventListener("click", acender);
+      })();
+
+      /* ===== medidor do microfone (mostra que o Nex está ouvindo a palma) ===== */
+      (function () {
+        const hint = document.getElementById("wakeHint");
+        if (!hint) return;
+        const m = document.createElement("div");
+        m.className = "clap-meter";
+        m.innerHTML = '<i class="bi bi-mic-fill"></i> <div class="trilho"><div class="nivel"></div></div>';
+        hint.insertAdjacentElement("afterend", m);
+        const nivel = m.querySelector(".nivel");
+        window.__clapNivel = function (pico, limite) {
+          const k = Math.min(1, pico / (limite * 1.4));
+          nivel.style.width = Math.round(k * 100) + "%";
+          m.classList.toggle("forte", pico > limite);
+        };
+      })();
+    </script>
+  <script src="../js/tema.js?v=1"></script>
+  </body>
 
 </html> 

@@ -226,6 +226,7 @@ body {
 
 </style>
 
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 </head>
 
 <body>
@@ -238,7 +239,7 @@ body {
 
     <div class="titulo">
 
-        <h1>🔔 Notificações</h1>
+        <h1>Notificações</h1>
 
         <span class="contador">
             <?php echo $quantidade; ?>
@@ -251,7 +252,7 @@ body {
 
         <div class="sem-alertas">
 
-            <div class="icone">🔔</div>
+            <div class="icone"><i class="bi bi-bell"></i></div>
 
             <h2>Nenhuma notificação</h2>
 
@@ -270,7 +271,7 @@ body {
 
                 <h3>
 
-                    ⚠️
+                    <i class="bi bi-exclamation-triangle"></i>
 
                     <?php
 

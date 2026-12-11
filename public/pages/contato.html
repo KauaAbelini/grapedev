@@ -1,1873 +1,257 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#030614" />
     <title>Contato | GrapeDev</title>
-
-    <link rel="icon" href="fotos/favicon-32x32.png" type="image/png">
-
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
-
+    <link rel="icon" href="../../storage/images/icone_uva_sem_fundo.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;500;600;700;800;900&family=Orbitron:wght@500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="../css/grapedev-ui.css" />
+    <link rel="stylesheet" href="/grapedev/nex/assets/nex-jarvis.css" />
+    <script src="/grapedev/nex/assets/nex-jarvis.js" defer></script>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --bg: #090512;
-            --bg-card: rgba(255, 255, 255, 0.035);
-            --purple: #8d35ff;
-            --purple-light: #c084fc;
-            --purple-dark: #3d1d66;
-            --white: #ffffff;
-            --text: #eeeaf5;
-            --muted: rgba(255, 255, 255, .58);
-            --border: rgba(192, 132, 252, .16);
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            min-height: 100vh;
-
-            font-family: 'Nunito', sans-serif;
-
-            color: var(--white);
-
-            background:
-                radial-gradient(circle at 15% 20%,
-                    rgba(111, 35, 220, .18),
-                    transparent 30%),
-                radial-gradient(circle at 85% 70%,
-                    rgba(93, 30, 180, .16),
-                    transparent 32%),
-                var(--bg);
-
-            overflow-x: hidden;
-        }
-
-        body::before {
-            content: "";
-
-            position: fixed;
-            inset: 0;
-
-            pointer-events: none;
-
-            opacity: .18;
-
-            background-image:
-                linear-gradient(rgba(150, 70, 255, .08) 1px,
-                    transparent 1px),
-                linear-gradient(90deg,
-                    rgba(150, 70, 255, .08) 1px,
-                    transparent 1px);
-
-            background-size: 70px 70px;
-
-            z-index: -2;
-        }
-
-        body::after {
-            content: "";
-
-            position: fixed;
-
-            width: 500px;
-            height: 500px;
-
-            border-radius: 50%;
-
-            background: rgba(115, 38, 230, .08);
-
-            filter: blur(100px);
-
-            top: 20%;
-            left: 50%;
-
-            transform: translateX(-50%);
-
-            pointer-events: none;
-
-            z-index: -1;
-        }
-
-        a {
-            color: inherit;
-            text-decoration: none;
-        }
-
-
-        /* =========================
-           HERO
-        ========================= */
-
-        .hero {
-            width: min(1100px, 90%);
-
-            min-height: calc(100vh - 92px);
-
-            margin: auto;
-
-            display: grid;
-
-            grid-template-columns: .9fr 1.1fr;
-
-            gap: 80px;
-
-            align-items: center;
-        }
-
-        .hero-text {
-            animation: heroIn .9s ease forwards;
-        }
-
-        @keyframes heroIn {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .eyebrow {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-
-            margin-bottom: 20px;
-
-            color: var(--purple-light);
-
-            font-size: 12px;
-            font-weight: 800;
-
-            letter-spacing: 4px;
-
-            text-transform: uppercase;
-        }
-
-        .eyebrow::before {
-            content: "";
-
-            width: 30px;
-            height: 1px;
-
-            background: var(--purple-light);
-
-            box-shadow:
-                0 0 8px rgba(192, 132, 252, .7);
-        }
-
-        .hero h1 {
-            font-family: 'Bebas Neue', sans-serif;
-
-            font-size: clamp(80px, 9vw, 145px);
-
-            line-height: .8;
-
-            letter-spacing: 3px;
-
-            margin-bottom: 30px;
-        }
-
-        .hero h1 span {
-            display: block;
-
-            color: transparent;
-
-            -webkit-text-stroke: 1px rgba(255, 255, 255, .3);
-        }
-
-        .hero-description {
-            max-width: 470px;
-
-            color: var(--muted);
-
-            font-size: 16px;
-
-            line-height: 1.8;
-        }
-
-        .hero-highlight {
-            display: inline-block;
-
-            margin-top: 30px;
-
-            padding: 8px 15px;
-
-            border: 1px solid rgba(192, 132, 252, .22);
-
-            border-radius: 30px;
-
-            color: var(--purple-light);
-
-            background: rgba(192, 132, 252, .06);
-
-            font-size: 11px;
-            font-weight: 700;
-
-            letter-spacing: 2px;
-        }
-
-        /* =========================
-           FORM CARD
-        ========================= */
-
-        .contact-card {
-            position: relative;
-
-            padding: 38px;
-
-            border: 1px solid var(--border);
-
-            border-radius: 24px;
-
-            background:
-                linear-gradient(145deg,
-                    rgba(255, 255, 255, .055),
-                    rgba(255, 255, 255, .018));
-
-            backdrop-filter: blur(25px);
-
-            box-shadow:
-                0 30px 80px rgba(0, 0, 0, .25),
-                inset 0 1px 0 rgba(255, 255, 255, .04);
-
-            animation: cardIn 1s ease .15s both;
-        }
-
-        @keyframes cardIn {
-            from {
-                opacity: 0;
-                transform: translateY(40px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .contact-card::before {
-            content: "";
-
-            position: absolute;
-
-            width: 180px;
-            height: 180px;
-
-            top: -90px;
-            right: -90px;
-
-            border-radius: 50%;
-
-            background: var(--purple);
-
-            opacity: .08;
-
-            filter: blur(30px);
-
-            pointer-events: none;
-        }
-
-        .contact-card h2 {
-            font-family: 'Bebas Neue', sans-serif;
-
-            font-size: 38px;
-
-            letter-spacing: 2px;
-
-            margin-bottom: 7px;
-        }
-
-        .contact-card>p {
-            color: var(--muted);
-
-            font-size: 13px;
-
-            margin-bottom: 28px;
-        }
-
-        /* =========================
-           FORM
-        ========================= */
-
-        .form-group {
-            margin-bottom: 18px;
-        }
-
-        .form-group label {
-            display: block;
-
-            margin-bottom: 8px;
-
-            color: #ddd5e8;
-
-            font-size: 12px;
-            font-weight: 700;
-
-            letter-spacing: 1px;
-        }
-
-        .input-box {
-            position: relative;
-        }
-
-        .input-box i {
-            position: absolute;
-
-            left: 17px;
-            top: 50%;
-
-            transform: translateY(-50%);
-
-            color: var(--purple-light);
-
-            font-size: 16px;
-
-            pointer-events: none;
-        }
-
-        .input-box textarea+i {
-            top: 20px;
-        }
-
-        input,
-        textarea,
-        select {
-            width: 100%;
-
-            padding: 14px 16px 14px 45px;
-
-            border: 1px solid rgba(255, 255, 255, .09);
-
-            border-radius: 12px;
-
-            outline: none;
-
-            background: rgba(0, 0, 0, .22);
-
-            color: white;
-
-            font-family: 'Nunito', sans-serif;
-
-            font-size: 13px;
-
-            transition: .3s;
-        }
-
-        textarea {
-            min-height: 115px;
-
-            resize: vertical;
-
-            line-height: 1.6;
-        }
-
-        select {
-            appearance: none;
-
-            cursor: pointer;
-        }
-
-        select option {
-            background: #160b25;
-            color: white;
-        }
-
-        input::placeholder,
-        textarea::placeholder {
-            color: rgba(255, 255, 255, .3);
-        }
-
-        input:focus,
-        textarea:focus,
-        select:focus {
-            border-color: rgba(192, 132, 252, .65);
-
-            background: rgba(0, 0, 0, .3);
-
-            box-shadow:
-                0 0 0 3px rgba(141, 53, 255, .08),
-                0 0 20px rgba(141, 53, 255, .08);
-        }
-
-        .row {
-            display: grid;
-
-            grid-template-columns: 1fr 1fr;
-
-            gap: 15px;
-        }
-
-        .btn-enviar {
-            width: 100%;
-
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-
-            margin-top: 8px;
-
-            padding: 15px 20px;
-
-            border: 1px solid var(--purple-light);
-
-            border-radius: 12px;
-
-            background:
-                linear-gradient(90deg,
-                    #6d24d9,
-                    #923cff);
-
-            color: white;
-
-            font-family: 'Nunito', sans-serif;
-
-            font-size: 13px;
-            font-weight: 800;
-
-            letter-spacing: 1px;
-
-            cursor: pointer;
-
-            transition: .3s;
-        }
-
-        .btn-enviar:hover {
-            transform: translateY(-2px);
-
-            box-shadow:
-                0 12px 30px rgba(141, 53, 255, .3);
-        }
-
-        /* =========================
-           CONTATOS
-        ========================= */
-
-        .contact-info {
-            width: min(1100px, 90%);
-
-            margin: 0 auto;
-
-            padding: 30px 0 100px;
-
-            display: grid;
-
-            grid-template-columns: repeat(3, 1fr);
-
-            gap: 18px;
-        }
-
-        .info-card {
-            display: flex;
-            align-items: center;
-
-            gap: 18px;
-
-            padding: 23px;
-
-            border: 1px solid rgba(255, 255, 255, .07);
-
-            border-radius: 16px;
-
-            background: rgba(255, 255, 255, .025);
-
-            transition: .3s;
-        }
-
-        .info-card:hover {
-            transform: translateY(-5px);
-
-            border-color: rgba(192, 132, 252, .25);
-
-            background: rgba(192, 132, 252, .04);
-        }
-
-        .info-icon {
-            width: 48px;
-            height: 48px;
-
-            flex-shrink: 0;
-
-            display: grid;
-            place-items: center;
-
-            border: 1px solid rgba(141, 53, 255, .5);
-
-            border-radius: 13px;
-
-            color: var(--purple-light);
-
-            font-size: 21px;
-
-            background: rgba(141, 53, 255, .07);
-
-            box-shadow:
-                0 0 20px rgba(141, 53, 255, .08);
-        }
-
-        .info-card small {
-            display: block;
-
-            margin-bottom: 4px;
-
-            color: rgba(255, 255, 255, .38);
-
-            font-size: 10px;
-            font-weight: 700;
-
-            letter-spacing: 2px;
-
-            text-transform: uppercase;
-        }
-
-        .info-card strong {
-            color: #f5f2f8;
-
-            font-size: 13px;
-            font-weight: 700;
-        }
-
-        /* =========================
-           CTA FINAL
-        ========================= */
-
-        .final {
-            position: relative;
-
-            padding: 100px 20px;
-
-            text-align: center;
-
-            overflow: hidden;
-
-            background:
-                linear-gradient(180deg,
-                    transparent,
-                    rgba(61, 29, 102, .32));
-        }
-
-        .final::before {
-            content: "";
-
-            position: absolute;
-
-            width: 600px;
-            height: 300px;
-
-            left: 50%;
-            top: 50%;
-
-            transform: translate(-50%, -50%);
-
-            background:
-                radial-gradient(ellipse,
-                    rgba(126, 44, 230, .25),
-                    transparent 70%);
-
-            pointer-events: none;
-        }
-
-        .final-content {
-            position: relative;
-            z-index: 2;
-        }
-
-        .final-tag {
-            display: inline-block;
-
-            margin-bottom: 20px;
-
-            padding: 7px 16px;
-
-            border: 1px solid rgba(192, 132, 252, .25);
-
-            border-radius: 20px;
-
-            color: var(--purple-light);
-
-            font-size: 10px;
-            font-weight: 800;
-
-            letter-spacing: 3px;
-        }
-
-        .final h2 {
-            font-family: 'Bebas Neue', sans-serif;
-
-            font-size: clamp(55px, 8vw, 100px);
-
-            line-height: .9;
-
-            letter-spacing: 3px;
-
-            margin-bottom: 20px;
-        }
-
-        .final h2 span {
-            color: var(--purple-light);
-
-            text-shadow:
-                0 0 30px rgba(192, 132, 252, .2);
-        }
-
-        .final p {
-            max-width: 600px;
-
-            margin: auto;
-
-            color: var(--muted);
-
-            font-size: 15px;
-
-            line-height: 1.8;
-        }
-
-        /* =========================
-           FOOTER
-        ========================= */
-
-        footer {
-            border-top: 1px solid rgba(255, 255, 255, .07);
-
-            padding: 25px 5%;
-
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-
-            color: rgba(255, 255, 255, .4);
-
-            font-size: 11px;
-        }
-
-        footer strong {
-            color: var(--purple-light);
-        }
-
-        /* =========================
-           RESPONSIVO
-        ========================= */
-
-        @media(max-width: 900px) {
-
-            .hero {
-                grid-template-columns: 1fr;
-
-                gap: 45px;
-
-                padding: 80px 0;
-
-                min-height: auto;
-            }
-
-            .hero-text {
-                text-align: center;
-            }
-
-            .eyebrow {
-                justify-content: center;
-            }
-
-            .hero-description {
-                margin: auto;
-            }
-
-            .hero-highlight {
-                margin-top: 25px;
-            }
-
-            .contact-card {
-                max-width: 650px;
-
-                width: 100%;
-
-                margin: auto;
-            }
-
-            .contact-info {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        @media(max-width: 600px) {
-
-
-
-            .hero {
-                width: 90%;
-
-                padding: 70px 0 50px;
-
-                gap: 35px;
-            }
-
-            .hero h1 {
-                font-size: 76px;
-            }
-
-            .hero-description {
-                font-size: 14px;
-            }
-
-            .contact-card {
-                padding: 25px 20px;
-
-                border-radius: 18px;
-            }
-
-            .contact-card h2 {
-                font-size: 32px;
-            }
-
-            .row {
-                grid-template-columns: 1fr;
-
-                gap: 0;
-            }
-
-            input,
-            textarea,
-            select {
-                font-size: 13px;
-            }
-
-            .contact-info {
-                width: 90%;
-
-                padding-bottom: 70px;
-            }
-
-            .final {
-                padding: 75px 20px;
-            }
-
-            .final h2 {
-                font-size: 62px;
-            }
-
-            footer {
-                flex-direction: column;
-
-                gap: 10px;
-
-                text-align: center;
-            }
-        }
-    </style>
-
-<style>
-      /* ================= CABEÇALHO PADRÃO (igual à página inicial) ================= */
-      .header {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 92px;
-        padding: 0 6%;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        z-index: 100;
-      }
-
-      .logo {
-        display: flex;
-        align-items: center;
-        gap: 9px;
-        text-decoration: none;
-        color: #fff;
-      }
-
-      .logo-grape {
-        width: 38px;
-        height: 42px;
-        object-fit: contain;
-        filter: drop-shadow(0 0 8px rgba(145, 55, 255, 0.7));
-      }
-
-      .logo-text {
-        font-size: 20px;
-        font-weight: 900;
-        letter-spacing: -0.7px;
-      }
-
-      body.light .logo {
-        color: #24152f;
-      }
-      .menu {
-        display: flex;
-        align-items: center;
-        gap: 30px;
-      }
-
-      .menu a {
-        position: relative;
-
-        color: #c9c6d5;
-
-        font-family: "Nunito", sans-serif;
-        font-size: 12px;
-        font-weight: 800;
-
-        letter-spacing: 2px;
-        text-transform: uppercase;
-        text-decoration: none;
-        white-space: nowrap;
-
-        transition: color 0.25s ease;
-      }
-
-      /* Linha roxa invisível (início) */
-      .menu a::after {
-        content: "";
-
-        position: absolute;
-
-        left: 0;
-        bottom: -8px;
-
-        width: 0;
-        height: 2px;
-
-        background: #963cff;
-
-        box-shadow: 0 0 10px rgba(150, 60, 255, 0.5);
-
-        transition: width 0.25s ease;
-      }
-
-      /* Efeito ao passar o mouse (hover) e no link ativo */
-      .menu a:hover,
-      .menu a.active {
-        color: #ffffff;
-      }
-
-      /* Animação da linha expandindo para 100% */
-      .menu a:hover::after,
-      .menu a.active::after {
-        width: 100%;
-      }
-
-      /* Suporte ao Modo Claro (Light Mode) */
-      body.light .menu a {
-        color: #574d61;
-      }
-
-      body.light .menu a:hover,
-      body.light .menu a.active {
-        color: #7022ca;
-      }
-
-      .header-actions {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-      }
-
-      .search {
-        width: 32px;
-        height: 40px;
-        border: 0;
-        background: none;
-        color: #d5d1df;
-        font-size: 19px;
-        cursor: pointer;
-      }
-
-      .search:hover {
-        color: #a744ff;
-      }
-
-      .login {
-        width: 82px;
-        height: 40px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        border: 1px solid #7620d5;
-        border-radius: 10px;
-        color: #ddd8e7;
-        text-decoration: none;
-        font-size: 12px;
-        font-weight: 800;
-        transition: 0.25s;
-      }
-
-      .login:hover {
-        border-color: #a744ff;
-        box-shadow: 0 0 20px rgba(150, 60, 255, 0.25);
-      }
-
-      body.light .login {
-        color: #5c496c;
-      }
-
-      .nex-button {
-        height: 40px;
-
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 7px;
-
-        padding: 0 14px;
-
-        border: 1px solid rgba(167, 68, 255, 0.55);
-        border-radius: 10px;
-
-        background: linear-gradient(
-          135deg,
-          rgba(126, 37, 230, 0.18),
-          rgba(72, 20, 130, 0.1)
-        );
-
-        color: #d8b5ff;
-
-        text-decoration: none;
-
-        font-size: 11px;
-        font-weight: 900;
-
-        box-shadow: 0 0 15px rgba(150, 60, 255, 0.08);
-
-        transition: 0.25s ease;
-      }
-
-      .nex-button i {
-        font-size: 14px;
-        color: #b45cff;
-        transition: 0.25s ease;
-      }
-
-      .nex-button:hover {
-        transform: translateY(-2px);
-
-        border-color: #a744ff;
-
-        color: #fff;
-
-        background: linear-gradient(
-          135deg,
-          rgba(126, 37, 230, 0.35),
-          rgba(72, 20, 130, 0.2)
-        );
-
-        box-shadow: 0 0 22px rgba(150, 60, 255, 0.25);
-      }
-
-      .nex-button:hover i {
-        color: #d38cff;
-        transform: rotate(8deg) scale(1.1);
-      }
-
-      body.light .nex-button {
-        color: #7022ca;
-        border-color: rgba(112, 34, 202, 0.3);
-        background: rgba(112, 34, 202, 0.06);
-      }
-
-      body.light .nex-button i {
-        color: #7022ca;
-      }
-
-      body.light .nex-button:hover {
-        color: #fff;
-        background: #7022ca;
-        border-color: #7022ca;
-      }
-
-      body.light .nex-button:hover i {
-        color: #fff;
-      }
-
-      .theme-button {
-        width: 40px;
-        height: 40px;
-        border: none;
-        border-radius: 10px;
-        background: linear-gradient(145deg, #6c18d8, #4b0ba8);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        cursor: pointer;
-        box-shadow: 0 7px 20px rgba(78, 16, 170, 0.28);
-        transition: 0.25s;
-      }
-
-      .theme-button:hover {
-        transform: translateY(-2px);
-      }
-
-      .theme-button img {
-        width: 24px;
-        height: 24px;
-        object-fit: contain;
-        filter: brightness(0) invert(1);
-      }
-
-      .mobile-menu {
-        display: none;
-        width: 40px;
-        height: 40px;
-        border: 1px solid #7620d5;
-        border-radius: 10px;
-        background: transparent;
-        color: white;
-        font-size: 20px;
-        cursor: pointer;
-      }
-
-      @media (max-width: 1200px) {
-        .header { padding: 0 4%; }
-        .menu { gap: 20px; }
-      }
-
-      @media (max-width: 900px) {
-        .menu { display: none; }
-        .mobile-menu { display: flex; align-items: center; justify-content: center; }
-        .header-actions { gap: 8px; }
-        .mobile-menu.open { background: #7021e8; }
-        .header.mobile-open .menu {
-          position: absolute; top: 78px; left: 20px; right: 20px;
-          width: auto; height: auto; transform: none;
-          display: flex; flex-direction: column; align-items: flex-start; gap: 0;
-          padding: 15px;
-          border: 1px solid rgba(145, 55, 255, 0.25); border-radius: 14px;
-          background: rgba(10, 6, 20, 0.96); backdrop-filter: blur(20px);
-        }
-        .header.mobile-open .menu a { width: 100%; padding: 14px; }
-        .header.mobile-open .menu a.active::after { display: none; }
-      }
-
-      @media (max-width: 600px) {
-        .header { height: 75px; padding: 0 20px; }
-        .logo-text { font-size: 18px; }
-        .logo-grape { width: 34px; height: 36px; }
-        .search { display: flex !important; }
-        .login { width: 70px; height: 36px; }
-        .nex-button { width: 36px; height: 36px; padding: 0; }
-        .nex-button span { display: none; }
-        .nex-button i { font-size: 16px; }
-        .theme-button { width: 36px; height: 36px; }
-        .mobile-menu { width: 36px; height: 36px; }
-      }
-
-      /* ================= PESQUISA ================= */
-
-      .search-overlay {
-        position: fixed;
-        inset: 0;
-        z-index: 99999;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        padding: 120px 20px 40px;
-        background: rgba(3, 2, 10, 0.88);
-        backdrop-filter: blur(18px);
-        opacity: 0;
-        visibility: hidden;
-        pointer-events: none;
-        transition: 0.25s ease;
-      }
-
-      .search-overlay.active {
-        opacity: 1;
-        visibility: visible;
-        pointer-events: auto;
-      }
-
-      .search-box {
-        width: min(720px, 100%);
-        height: 58px;
-        display: flex;
-        align-items: center;
-        gap: 14px;
-        padding: 0 16px;
-        border: 1px solid #7620d5;
-        border-radius: 14px;
-        background: #100b1b;
-        box-shadow: 0 0 35px rgba(130, 45, 255, 0.2);
-      }
-
-      .search-box > i {
-        color: #a744ff;
-        font-size: 20px;
-      }
-
-      .search-box input {
-        flex: 1;
-        border: 0;
-        outline: 0;
-        background: transparent;
-        color: #fff;
-        font:
-          700 15px Nunito,
-          sans-serif;
-      }
-
-      .search-box input::placeholder {
-        color: #888195;
-      }
-
-      .search-box button {
-        width: 38px;
-        height: 38px;
-        border: 0;
-        border-radius: 9px;
-        background: transparent;
-        color: #aaa3b5;
-        cursor: pointer;
-        font-size: 17px;
-      }
-
-      .search-box button:hover {
-        color: #fff;
-        background: rgba(255, 255, 255, 0.06);
-      }
-
-      .search-results {
-        width: min(720px, 100%);
-        margin-top: 14px;
-        display: flex;
-        flex-direction: column;
-        gap: 9px;
-        max-height: 65vh;
-        overflow: auto;
-      }
-
-      .search-result {
-        display: flex;
-        flex-direction: column;
-        gap: 5px;
-        padding: 16px 18px;
-        border: 1px solid rgba(150, 68, 255, 0.25);
-        border-radius: 12px;
-        background: rgba(16, 11, 27, 0.94);
-        color: #fff;
-        text-decoration: none;
-        transition: 0.2s;
-      }
-
-      .search-result:hover {
-        border-color: #913bff;
-        transform: translateY(-2px);
-      }
-
-      .search-result strong {
-        font-size: 14px;
-        color: #c47cff;
-      }
-
-      .search-result span {
-        font-size: 12px;
-        color: #aaa3b5;
-        line-height: 1.4;
-      }
-
-      .search-empty {
-        padding: 20px;
-        text-align: center;
-        color: #aaa3b5;
-        font-size: 13px;
-        border: 1px solid rgba(150, 68, 255, 0.2);
-        border-radius: 12px;
-        background: rgba(16, 11, 27, 0.8);
-      }
-
-      body.light .search-overlay {
-        background: rgba(245, 241, 250, 0.88);
-      }
-
-      body.light .search-box,
-      body.light .search-result {
-        background: #fff;
-        color: #24152f;
-      }
-
-      body.light .search-box input {
-        color: #24152f;
-      }
-
-      body.light .search-result span {
-        color: #675b70;
-      }
-
-      body.light .search-empty {
-        background: #fff;
-        color: #675b70;
-      }
-
-      @media (max-width: 600px) {
-        .search {
-          display: flex !important;
-        }
-
-        .search-overlay {
-          padding: 90px 15px 25px;
-        }
-
-        .search-box {
-          height: 54px;
-        }
-
-        .search-results {
-          max-height: 70vh;
-        }
-      }
-
-      .search-box input { width: auto; padding: 0; border-radius: 0; box-shadow: none !important; }
-
-      /* nesta página o cabeçalho fica no fluxo, sem sobrepor o conteúdo */
-      .header { position: relative; }
-
+      .ct-hero { position: relative; overflow: hidden; padding: calc(var(--header-h) + 60px) 0 70px; }
+      .ct-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: center; gap: 60px; }
+      .ct-title { display: flex; flex-direction: column; margin: 20px 0 22px; font-size: clamp(90px, 11vw, 170px); }
+      .ct-title span { width: max-content; max-width: 100%; }
+      .ct-tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+      .ct-orb { position: absolute; left: -10%; bottom: -30%; width: 600px; height: 600px; border-radius: 50%; background: radial-gradient(circle, rgba(var(--a-rgb), 0.25), transparent 65%); filter: blur(20px); pointer-events: none; }
+
+      .form-card { padding: 36px; }
+      .form-head { display: flex; align-items: center; gap: 14px; margin-bottom: 26px; }
+      .form-head h2 { font-family: var(--font-tech); font-size: 18px; letter-spacing: 1px; }
+      .form-head p { margin-top: 4px; color: var(--muted); font-size: 13px; }
+      .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      .form-group { margin-bottom: 16px; }
+      .select { appearance: none; -webkit-appearance: none; cursor: pointer; background-image: linear-gradient(45deg, transparent 50%, var(--a2) 50%), linear-gradient(135deg, var(--a2) 50%, transparent 50%); background-position: calc(100% - 22px) 22px, calc(100% - 16px) 22px; background-size: 6px 6px; background-repeat: no-repeat; }
+      .select option { background: #071233; color: var(--a2); }
+      .field.area > i { top: 24px; }
+      .field.area .textarea { padding-left: 44px; }
+      .char { display: block; margin-top: 6px; color: #6f80a8; font-family: var(--font-mono); font-size: 10px; text-align: right; }
+      .send { margin-top: 6px; }
+      .note { display: flex; align-items: center; gap: 8px; margin-top: 14px; color: var(--muted); font-size: 12px; }
+      .note i { color: #25d366; font-size: 16px; }
+
+      .info-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+      .info { display: flex; align-items: center; gap: 16px; padding: 24px; transition: transform 0.2s ease; }
+      .info:hover { transform: translateY(-4px); }
+      .info small { display: block; color: var(--muted); font-family: var(--font-tech); font-size: 9px; letter-spacing: 2px; text-transform: uppercase; }
+      .info strong { display: block; margin-top: 5px; font-size: 16px; }
+      .info:nth-child(2) .icon-box { background: linear-gradient(145deg, #ff4fd8, #8f3dff); box-shadow: 0 10px 26px rgba(200, 60, 255, 0.45); }
+      .info:nth-child(3) .icon-box { background: linear-gradient(145deg, #00c6ff, var(--a3)); }
+
+      .big-final { text-align: center; padding: 60px 30px; }
+      .big-final h2 { font-family: var(--font-display); font-size: clamp(60px, 9vw, 140px); font-weight: 400; line-height: 0.88; }
+      .big-final p { max-width: 560px; margin: 18px auto 0; color: var(--muted); font-size: 16px; line-height: 1.8; }
+
+      @media (max-width: 1000px) { .ct-grid { grid-template-columns: 1fr; } .info-grid { grid-template-columns: 1fr; } }
+      @media (max-width: 600px) { .row { grid-template-columns: 1fr; gap: 0; } .form-card { padding: 22px; } .ct-title { font-size: 92px; } }
 </style>
-</head>
-
-
-<body>
-
-
+      <link rel="stylesheet" href="../css/loja.css" />
+    <link rel="stylesheet" href="../css/mobile.css?v=1" />
+  </head>
+  <body>
+    <div class="page-bg" aria-hidden="true"></div>
     <header class="header" id="header">
-      <a href="home.html" class="logo">
-        <img
-          src="../../storage/images/icone_uva_sem_fundo.png"
-          class="logo-grape"
-          alt="GrapeDev"
-        />
-
-        <span class="logo-text"> GrapeDev </span>
+      <a href="home.php" class="logo">
+        <img src="../../storage/images/icone_uva_sem_fundo.png" class="logo-grape" alt="GrapeDev" />
+        <span class="logo-text">GrapeDev</span>
       </a>
 
       <nav class="menu">
-        <a href="home.html"> Início </a>
-
-        <a href="projetos.html"> Projetos </a>
-
-        <a href="sobre_nos.html"> Sobre nós </a>
-
-        <a href="cartao.html"> Cartão de Visita </a>
-
-        <a class="active" href="contato.html"> Contato </a>
+        <a href="home.php">Início</a>
+        <a href="aquaflow.html">AquaFlow</a>
+        <a href="sobre_nos.html">Sobre nós</a>
+        <a href="cartao.html">Cartão de Visita</a>
+        <a href="contato.html" class="active">Contato</a>
       </nav>
 
       <div class="header-actions">
-        <button
-          class="search"
-          id="searchButton"
-          type="button"
-          aria-label="Abrir pesquisa"
-        >
-          <i class="bi bi-search"></i>
+        <button class="search" id="searchButton" type="button" aria-label="Abrir pesquisa"><i class="bi bi-search"></i></button>
+        <a href="nex.html" class="nex-button" title="Ir para o Nex"><i class="bi bi-stars"></i><span>Nex</span></a>
+        <a href="../../backend/auth/login.php" class="login">Login</a>
+        <button class="theme-button" id="themeButton" type="button" aria-label="Alternar tema">
+          <img src="../../storage/images/icone_uva_sem_fundo.png" alt="" />
         </button>
-
-        <!-- ================= NEX ================= -->
-
-        <a href="nex.html" class="nex-button" title="Ir para o Nex">
-          <i class="bi bi-stars"></i>
-          <span>Nex</span>
-        </a>
-
-        <a href="../../backend/auth/login.php" class="login"> Login </a>
-
-        <button class="theme-button" id="themeButton">
-          <img src="../../storage/images/icone_uva_sem_fundo.png" alt="Tema" />
-        </button>
-
-        <button class="mobile-menu" id="mobileMenu">
-          <i class="bi bi-list"></i>
-        </button>
+        <button class="mobile-menu" id="mobileMenu" type="button" aria-label="Abrir menu"><i class="bi bi-list"></i></button>
       </div>
     </header>
 
     <div class="search-overlay" id="searchOverlay">
       <div class="search-box">
         <i class="bi bi-search"></i>
-
-        <input
-          type="search"
-          id="searchInput"
-          placeholder="Pesquisar no site..."
-          autocomplete="off"
-        />
-
-        <button type="button" id="closeSearch" aria-label="Fechar pesquisa">
-          <i class="bi bi-x-lg"></i>
-        </button>
+        <input type="search" id="searchInput" placeholder="Pesquisar no site..." autocomplete="off" />
+        <button type="button" id="closeSearch" aria-label="Fechar pesquisa"><i class="bi bi-x-lg"></i></button>
       </div>
-
       <div class="search-results" id="searchResults"></div>
     </div>
 
-
-
-    <!-- HERO -->
-
     <main>
-
-        <section class="hero">
-
-
-            <!-- TEXTO -->
-
-            <div class="hero-text">
-
-                <p class="eyebrow">
-                    Fale com a GrapeDev
-                </p>
-
-                <h1>
-                    VAMOS
-                    <span>CRIAR?</span>
-                </h1>
-
-                <p class="hero-description">
-                    Tem uma ideia, projeto ou desafio que precisa
-                    de tecnologia? Conte para a gente. Vamos
-                    transformar sua ideia em uma solução digital
-                    moderna, eficiente e feita para você.
-                </p>
-
-                <div class="hero-highlight">
-                    TECNOLOGIA • DESIGN • INOVAÇÃO
-                </div>
-
+      <section class="ct-hero">
+        <div class="grid-reveal" data-spot aria-hidden="true"></div>
+        <div class="ct-orb" aria-hidden="true"></div>
+        <div class="container ct-grid">
+          <div class="hero-in">
+            <span class="badge"><span class="pulse-dot"></span> Fale com a GrapeDev</span>
+            <h1 class="display ct-title"><span>VAMOS</span><span class="title-grad">CRIAR?</span></h1>
+            <p class="lead">Tem uma ideia, projeto ou desafio que precisa de tecnologia? Conte para a gente. Vamos transformar sua ideia em uma solução digital moderna, eficiente e feita para você.</p>
+            <div class="ct-tags">
+              <span class="chip"><i class="bi bi-cpu"></i> Tecnologia</span>
+              <span class="chip"><i class="bi bi-palette"></i> Design</span>
+              <span class="chip"><i class="bi bi-lightning-charge"></i> Inovação</span>
             </div>
+          </div>
 
-
-            <!-- FORMULÁRIO -->
-
-            <div class="contact-card">
-
-                <h2>
-                    Entre em contato
-                </h2>
-
-                <p>
-                    Preencha os dados abaixo e fale com nossa equipe.
-                </p>
-
-
-                <form id="contactForm">
-
-
-                    <div class="row">
-
-                        <div class="form-group">
-
-                            <label for="nome">
-                                SEU NOME
-                            </label>
-
-                            <div class="input-box">
-
-                                <i class="bi bi-person"></i>
-
-                                <input type="text" id="nome" name="nome" placeholder="Digite seu nome" required>
-
-                            </div>
-
-                        </div>
-
-
-                        <div class="form-group">
-
-                            <label for="email">
-                                E-MAIL
-                            </label>
-
-                            <div class="input-box">
-
-                                <i class="bi bi-envelope"></i>
-
-                                <input type="email" id="email" name="email" placeholder="seu@email.com" required>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-
-                    <div class="form-group">
-
-                        <label for="assunto">
-                            ASSUNTO
-                        </label>
-
-                        <div class="input-box">
-
-                            <i class="bi bi-chat-square-text"></i>
-
-                            <select id="assunto" name="assunto">
-
-                                <option value="">
-                                    Selecione uma opção
-                                </option>
-
-                                <option value="Site">
-                                    Desenvolvimento de Site
-                                </option>
-
-                                <option value="Aplicativo">
-                                    Aplicativo Mobile
-                                </option>
-
-                                <option value="Sistema">
-                                    Sistema Personalizado
-                                </option>
-
-                                <option value="AquaFlow">
-                                    Projeto AquaFlow
-                                </option>
-
-                                <option value="Outro">
-                                    Outro assunto
-                                </option>
-
-                            </select>
-
-                        </div>
-
-                    </div>
-
-
-                    <div class="form-group">
-
-                        <label for="mensagem">
-                            SUA MENSAGEM
-                        </label>
-
-                        <div class="input-box">
-
-                            <i class="bi bi-pencil"></i>
-
-                            <textarea id="mensagem" name="mensagem"
-                                placeholder="Conte um pouco sobre sua ideia ou projeto..." required></textarea>
-
-                        </div>
-
-                    </div>
-
-
-                    <button type="submit" class="btn-enviar">
-
-                        <i class="bi bi-send"></i>
-
-                        ENVIAR MENSAGEM
-
-                    </button>
-
-                </form>
-
+          <div class="card form-card spot hero-in" data-spot>
+            <div class="form-head">
+              <div class="icon-box"><i class="bi bi-chat-dots"></i></div>
+              <div><h2>ENTRE EM CONTATO</h2><p>Preencha os dados abaixo e fale com nossa equipe.</p></div>
             </div>
-
-        </section>
-
-
-        <!-- INFORMAÇÕES -->
-
-        <section class="contact-info">
-
-
-            <div class="info-card">
-
-                <div class="info-icon">
-                    <i class="bi bi-envelope"></i>
+            <form id="contactForm" novalidate>
+              <div class="row">
+                <div class="form-group">
+                  <label class="label" for="nome">Seu nome</label>
+                  <div class="field"><i class="bi bi-person"></i><input class="input" type="text" id="nome" name="nome" placeholder="Digite seu nome" required /></div>
                 </div>
-
-                <div>
-
-                    <small>
-                        E-mail
-                    </small>
-
-                    <strong>
-                        Entre em contato conosco
-                    </strong>
-
+                <div class="form-group">
+                  <label class="label" for="email">E-mail</label>
+                  <div class="field"><i class="bi bi-envelope"></i><input class="input" type="email" id="email" name="email" placeholder="seu@email.com" required /></div>
                 </div>
-
-            </div>
-
-
-            <div class="info-card">
-
-                <div class="info-icon">
-                    <i class="bi bi-instagram"></i>
+              </div>
+              <div class="form-group">
+                <label class="label" for="assunto">Assunto</label>
+                <div class="field">
+                  <i class="bi bi-chat-square-text"></i>
+                  <select class="select" id="assunto" name="assunto">
+                    <option value="">Selecione uma opção</option>
+                    <option value="Site">Desenvolvimento de Site</option>
+                    <option value="Aplicativo">Aplicativo Mobile</option>
+                    <option value="Sistema">Sistema Personalizado</option>
+                    <option value="AquaFlow">Projeto AquaFlow</option>
+                    <option value="Outro">Outro assunto</option>
+                  </select>
                 </div>
+              </div>
+              <div class="form-group">
+                <label class="label" for="mensagem">Sua mensagem</label>
+                <div class="field area"><i class="bi bi-pencil"></i><textarea class="textarea" id="mensagem" name="mensagem" maxlength="1500" placeholder="Conte um pouco sobre sua ideia ou projeto..." required></textarea></div>
+                <span class="char" id="charCount">0 / 1500</span>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block send"><i class="bi bi-send"></i> Enviar mensagem</button>
+              <p class="note"><i class="bi bi-whatsapp"></i> Sua mensagem abre no WhatsApp, pronta para enviar.</p>
+            </form>
+          </div>
+        </div>
+      </section>
 
-                <div>
+      <section class="section-tight">
+        <div class="container info-grid">
+          <div class="card info spot" data-spot data-reveal><div class="icon-box"><i class="bi bi-envelope"></i></div><div><small>E-mail</small><strong>Entre em contato conosco</strong></div></div>
+          <div class="card info spot" data-spot data-reveal><div class="icon-box"><i class="bi bi-instagram"></i></div><div><small>Instagram</small><strong>@GrapeDev</strong></div></div>
+          <div class="card info spot" data-spot data-reveal><div class="icon-box"><i class="bi bi-code-slash"></i></div><div><small>GrapeDev</small><strong>Digital Studio</strong></div></div>
+        </div>
+      </section>
 
-                    <small>
-                        Instagram
-                    </small>
-
-                    <strong>
-                        @GrapeDev
-                    </strong>
-
-                </div>
-
-            </div>
-
-
-            <div class="info-card">
-
-                <div class="info-icon">
-                    <i class="bi bi-code-slash"></i>
-                </div>
-
-                <div>
-
-                    <small>
-                        GrapeDev
-                    </small>
-
-                    <strong>
-                        Digital Studio
-                    </strong>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- CTA -->
-
-        <section class="final">
-
-            <div class="final-content">
-
-                <span class="final-tag">
-                    GRAPEDEV
-                </span>
-
-                <h2>
-                    SUA IDEIA.
-                    <span>NOSSO CÓDIGO.</span>
-                </h2>
-
-                <p>
-                    Desenvolvemos soluções digitais pensando no
-                    seu projeto, no seu público e no resultado que
-                    você deseja alcançar.
-                </p>
-
-            </div>
-
-        </section>
-
+      <section class="section">
+        <div class="container">
+          <div class="card big-final spot" data-spot data-reveal>
+            <span class="eyebrow">GrapeDev</span>
+            <h2 style="margin-top: 16px">Sua ideia.<br /><span class="title-grad">Nosso código.</span></h2>
+            <p>Desenvolvemos soluções digitais pensando no seu projeto, no seu público e no resultado que você deseja alcançar.</p>
+          </div>
+        </div>
+      </section>
     </main>
 
-
-    <!-- FOOTER -->
-
-    <footer>
-
-        <span>
-            © 2026 <strong>GrapeDev</strong>. Todos os direitos reservados.
-        </span>
-
-        <span>
-            Digital Studio
-        </span>
-
+    <footer class="footer">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <img src="../../storage/images/icone_uva_sem_fundo.png" alt="GrapeDev" />
+            GrapeDev <span>BR</span>
+          </div>
+          <p class="footer-description">Desenvolvendo soluções inteligentes para transformar ideias em tecnologia real.</p>
+        </div>
+        <div>
+          <h3 class="footer-title">Links rápidos</h3>
+          <div class="footer-links">
+            <a href="home.php">Início</a>
+            <a href="sobre_nos.html">Sobre nós</a>
+            <a href="cartao.html">Cartão de Visita</a>
+            <a href="contato.html">Contato</a>
+            <a href="../../backend/dashboard/dashboard.php">Dashboard</a>
+          </div>
+        </div>
+        <div>
+          <h3 class="footer-title">Projetos</h3>
+          <div class="footer-links">
+            <a href="aquaflow.html">AquaFlow</a>
+            <a href="produtosaquaflow.html">Produtos AquaFlow</a>
+            <a href="bemestar.html">Bem-Estar Academy</a>
+            <a href="petcontrol.html">PetControl</a>
+            <a href="catalogo.html">Catálogo</a>
+          </div>
+        </div>
+        <div>
+          <h3 class="footer-title">Sigam-nos</h3>
+          <div class="footer-socials">
+            <a href="#" class="footer-social" title="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="footer-social" title="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="footer-social" title="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+            <a href="#" class="footer-social" title="LinkedIn"><i class="bi bi-linkedin"></i></a>
+          </div>
+          <h3 class="footer-title">Formas de pagamento</h3>
+          <div class="payment-icons">
+            <span class="master">Mastercard</span><span class="visa">VISA</span><span class="amex">AMERICAN EXPRESS</span>
+            <span>ELO</span><span class="hiper">Hipercard</span><span>DISCOVER</span><span class="pix">PIX</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom"><div class="copyright">© 2026 GrapeDev. Todos os direitos reservados.</div></div>
     </footer>
 
-
+    <script src="../js/grapedev-ui.js"></script>
     <script>
-
+      (function () {
         const form = document.getElementById("contactForm");
+        const msg = document.getElementById("mensagem");
+        const contador = document.getElementById("charCount");
+        msg.addEventListener("input", () => { contador.textContent = msg.value.length + " / 1500"; });
 
         form.addEventListener("submit", function (event) {
+          event.preventDefault();
+          const nome = document.getElementById("nome").value.trim();
+          const email = document.getElementById("email").value.trim();
+          const assunto = document.getElementById("assunto").value;
+          const mensagem = msg.value.trim();
 
-            event.preventDefault();
-
-            const nome = document.getElementById("nome").value;
-            const email = document.getElementById("email").value;
-            const assunto = document.getElementById("assunto").value;
-            const mensagem = document.getElementById("mensagem").value;
-
-            if (!nome || !email || !mensagem) {
-                alert("Preencha todos os campos obrigatórios.");
-                return;
-            }
-
-            const texto =
-                "Olá, GrapeDev!%0A%0A" +
-                "Nome: " + encodeURIComponent(nome) + "%0A" +
-                "E-mail: " + encodeURIComponent(email) + "%0A" +
-                "Assunto: " + encodeURIComponent(assunto || "Não informado") + "%0A%0A" +
-                "Mensagem:%0A" +
-                encodeURIComponent(mensagem);
-
-            /*
-                COLOQUE AQUI O NÚMERO DO WHATSAPP DA GRAPEDEV
-                COM DDD E CÓDIGO DO PAÍS.
-
-                Exemplo:
-                const telefone = "5519999999999";
-            */
-
-            const telefone = "5519999999999";
-
-            const whatsapp =
-                "https://wa.me/" +
-                telefone +
-                "?text=" +
-                texto;
-
-            window.open(whatsapp, "_blank");
-
-        });
-
-    </script>
-
-
-<script>
-  /* ================= CABEÇALHO: TEMA, MENU MOBILE E PESQUISA ================= */
-  (function () {
-      /* ================= TEMA ================= */
-
-      const themeButton = document.getElementById("themeButton");
-
-      const body = document.body;
-
-      const savedTheme = localStorage.getItem("grapedev-theme");
-
-      if (savedTheme === "light") {
-        body.classList.add("light");
-      }
-
-      themeButton.addEventListener("click", () => {
-        body.classList.toggle("light");
-
-        const isLight = body.classList.contains("light");
-
-        localStorage.setItem("grapedev-theme", isLight ? "light" : "dark");
-      });
-
-      /* ================= MENU MOBILE ================= */
-
-      const mobileMenu = document.getElementById("mobileMenu");
-
-      const header = document.getElementById("header");
-
-      mobileMenu.addEventListener("click", () => {
-        header.classList.toggle("mobile-open");
-
-        const icon = mobileMenu.querySelector("i");
-
-        if (header.classList.contains("mobile-open")) {
-          icon.classList.remove("bi-list");
-          icon.classList.add("bi-x-lg");
-        } else {
-          icon.classList.remove("bi-x-lg");
-          icon.classList.add("bi-list");
-        }
-      });
-
-  })();
-
-      (function () {
-        const botao = document.getElementById("searchButton");
-
-        const overlay = document.getElementById("searchOverlay");
-
-        const campo = document.getElementById("searchInput");
-
-        const fecharBotao = document.getElementById("closeSearch");
-
-        const resultados = document.getElementById("searchResults");
-
-        if (!botao || !overlay || !campo || !fecharBotao || !resultados) return;
-
-        const paginas = [
-          [
-            "Início",
-            "Conheça a GrapeDev e nossas soluções digitais.",
-            "home.html",
-          ],
-
-          [
-            "Projetos",
-            "Conheça os projetos desenvolvidos pela GrapeDev.",
-            "projetos.html",
-          ],
-
-          [
-            "AquaFlow",
-            "Sistema inteligente de monitoramento e controle de água.",
-            "aquaflow.html",
-          ],
-
-          [
-            "Sobre nós",
-            "Conheça a equipe e a história da GrapeDev.",
-            "sobre_nos.html",
-          ],
-
-          [
-            "Cartão de Visita",
-            "Conheça o cartão digital da GrapeDev.",
-            "cartao.html",
-          ],
-
-          [
-            "Contato",
-            "Entre em contato com a equipe GrapeDev.",
-            "contato.html",
-          ],
-
-          [
-            "Produtos AquaFlow",
-            "Conheça os produtos e soluções do AquaFlow.",
-            "produtosaquaflow.html",
-          ],
-
-          [
-            "Bem-estar",
-            "Conheça o projeto Bem-estar.",
-            "produtosbemestar.html",
-          ],
-
-          [
-            "PetControl",
-            "Conheça o projeto PetControl.",
-            "produtospetcontrol.html",
-          ],
-
-          ["Dashboard", "Acesse o painel do AquaFlow.", "../backend/dashboard/dashboard.php"],
-
-          [
-            "Nex",
-            "Conheça o Nex, o assistente virtual da GrapeDev.",
-            "nex.html",
-          ],
-        ];
-
-        function escapar(texto) {
-          const div = document.createElement("div");
-
-          div.textContent = texto;
-
-          return div.innerHTML;
-        }
-
-        function mostrarResultados() {
-          const termo = campo.value.trim().toLowerCase();
-
-          resultados.innerHTML = "";
-
-          if (!termo) {
-            resultados.innerHTML =
-              '<div class="search-empty">Digite algo para pesquisar no site.</div>';
-
+          if (!nome || !email || !mensagem) {
+            alert("Preencha todos os campos obrigatórios.");
             return;
           }
 
-          const encontrados = paginas.filter(function (pagina) {
-            return (
-              pagina[0].toLowerCase().includes(termo) ||
-              pagina[1].toLowerCase().includes(termo)
-            );
-          });
+          const texto =
+            "Olá, GrapeDev!%0A%0A" +
+            "Nome: " + encodeURIComponent(nome) + "%0A" +
+            "E-mail: " + encodeURIComponent(email) + "%0A" +
+            "Assunto: " + encodeURIComponent(assunto || "Não informado") + "%0A%0A" +
+            "Mensagem:%0A" + encodeURIComponent(mensagem);
 
-          if (!encontrados.length) {
-            resultados.innerHTML =
-              '<div class="search-empty">Nenhum resultado encontrado para "' +
-              escapar(campo.value) +
-              '".</div>';
+          /*
+            COLOQUE AQUI O NÚMERO DO WHATSAPP DA GRAPEDEV
+            COM DDD E CÓDIGO DO PAÍS. Exemplo: "5519999999999"
+          */
+          const telefone = "5519999999999";
 
-            return;
-          }
-
-          encontrados.forEach(function (pagina) {
-            const link = document.createElement("a");
-
-            link.className = "search-result";
-
-            link.href = pagina[2];
-
-            const titulo = document.createElement("strong");
-
-            titulo.textContent = pagina[0];
-
-            const descricao = document.createElement("span");
-
-            descricao.textContent = pagina[1];
-
-            link.appendChild(titulo);
-
-            link.appendChild(descricao);
-
-            resultados.appendChild(link);
-          });
-        }
-
-        function abrir() {
-          overlay.classList.add("active");
-
-          document.body.style.overflow = "hidden";
-
-          campo.value = "";
-
-          mostrarResultados();
-
-          setTimeout(function () {
-            campo.focus();
-          }, 100);
-        }
-
-        function fechar() {
-          overlay.classList.remove("active");
-
-          document.body.style.overflow = "";
-
-          campo.value = "";
-
-          resultados.innerHTML = "";
-        }
-
-        botao.addEventListener("click", abrir);
-
-        fecharBotao.addEventListener("click", fechar);
-
-        campo.addEventListener("input", mostrarResultados);
-
-        overlay.addEventListener("click", function (evento) {
-          if (evento.target === overlay) {
-            fechar();
-          }
-        });
-
-        document.addEventListener("keydown", function (evento) {
-          if (evento.key === "Escape" && overlay.classList.contains("active")) {
-            fechar();
-          }
+          window.open("https://wa.me/" + telefone + "?text=" + texto, "_blank");
         });
       })();
-
-</script>
-</body>
-
+    </script>
+      <script src="../js/loja.js"></script>
+    <script src="../js/tema.js?v=1"></script>
+  </body>
 </html>

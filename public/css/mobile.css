@@ -1,0 +1,61 @@
+/* =====================================================
+   GRAPEDEV — AJUSTES PARA CELULAR (todas as páginas)
+   Carregado por último para corrigir o que ficava ruim
+   em telas pequenas: topo estourando, botões cortados,
+   cards passando da tela e zoom automático no iPhone.
+   ===================================================== */
+
+/* transição suave das cores quando não houver View Transitions */
+body.tema-trocando, body.tema-trocando * {
+  transition: background-color 0.5s ease, color 0.5s ease, border-color 0.5s ease, fill 0.5s ease !important;
+}
+
+@media (max-width: 640px) {
+  html, body { overflow-x: clip !important; } /* clip (e não hidden): hidden nos dois quebrava a animação que "gruda" na tela ao rolar */
+  img, video, canvas, iframe { max-width: 100%; }
+
+  /* ---------- topo ---------- */
+  .header { padding: 0 12px !important; gap: 8px; }
+  .header .logo { min-width: 0; flex-shrink: 1; gap: 8px; }
+  .header .logo-text { font-size: 15px !important; }
+  .header .logo-grape, .header .logo img { width: 30px !important; height: 30px !important; }
+  .header-actions { gap: 6px !important; flex-shrink: 0; }
+  .header-actions #searchButton, .header-actions .search { display: none !important; }
+  .header-actions .nex-button span, .loja-icone .lj-rotulo { display: none !important; }
+  .header-actions .nex-button,
+  .header-actions .theme-button,
+  .header-actions .mobile-menu,
+  .loja-icone {
+    width: 36px !important; min-width: 36px; height: 36px !important;
+    padding: 0 !important; justify-content: center; display: inline-flex; align-items: center;
+  }
+  .header-actions .login { height: 36px !important; padding: 0 12px !important; font-size: 11.5px !important; }
+  .header-actions .theme-button img { width: 22px; height: 22px; }
+  .header-actions .profile-trigger, .header-actions .profile-btn { max-width: 120px; }
+
+  /* ---------- conteúdo ---------- */
+  .container { padding-left: 16px !important; padding-right: 16px !important; }
+  section { overflow-x: clip; }
+  h1, h2, h3 { overflow-wrap: break-word; }
+  .card, .fb-form, .fb-summary, .comments-area, #commentsList { max-width: 100%; min-width: 0; }
+  .fb-form { padding: 18px !important; }
+
+  /* botões grandes o bastante para o dedo */
+  .btn, .atalho, button.filter { min-height: 44px; }
+  .cg-atalhos .atalho, .hero .btn, .cta .btn { width: 100%; justify-content: center; }
+
+  /* iPhone não dá zoom sozinho ao tocar em campos com fonte >= 16px */
+  input, select, textarea { font-size: 16px !important; }
+
+  /* grades viram 1 coluna */
+  .sols { grid-template-columns: 1fr !important; }
+  .members { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+
+  /* balões e botões flutuantes não cobrem o conteúdo */
+  .dock { bottom: 10px !important; max-width: calc(100vw - 20px); overflow-x: auto; }
+}
+
+@media (max-width: 350px) {
+  .header .logo-text { display: none !important; }
+  .members { grid-template-columns: 1fr !important; }
+}

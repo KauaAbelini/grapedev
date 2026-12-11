@@ -1,0 +1,57 @@
+/* ===== Player do vídeo "O Nex apresenta a GrapeDev" ===== */
+.nv { --nv-roxo: #a855f7; --nv-roxo2: #7c3aed; position: relative; }
+.nv-tela { position: relative; overflow: hidden; border-radius: 20px; background: #05020c;
+  border: 1px solid rgba(168, 85, 247, 0.45);
+  box-shadow: 0 0 0 1px rgba(168, 85, 247, 0.12), 0 30px 80px -20px rgba(124, 58, 237, 0.55), 0 0 60px rgba(168, 85, 247, 0.18); }
+.nv-tela canvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; cursor: pointer; }
+.nv-tela:fullscreen { display: grid; place-items: center; border-radius: 0; border: 0; }
+.nv-tela:fullscreen canvas { width: min(100vw, calc(100vh * 16 / 9)); }
+
+.nv-capa { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end;
+  gap: 6px; padding: clamp(18px, 4vw, 44px); border: 0; background: linear-gradient(0deg, rgba(5, 2, 12, 0.85), transparent 55%);
+  color: #fff; text-align: left; cursor: pointer; font-family: Nunito, sans-serif; }
+.nv-capa[hidden] { display: none; }
+.nv-play { width: clamp(56px, 7vw, 84px); height: clamp(56px, 7vw, 84px); display: grid; place-items: center; margin-bottom: 10px;
+  border-radius: 50%; background: linear-gradient(140deg, var(--nv-roxo), var(--nv-roxo2)); font-size: clamp(30px, 4vw, 44px);
+  box-shadow: 0 0 0 8px rgba(168, 85, 247, 0.18), 0 0 40px rgba(168, 85, 247, 0.7); transition: transform 0.25s ease; }
+.nv-capa:hover .nv-play { transform: scale(1.08); }
+.nv-capa-txt { font-weight: 900; font-size: clamp(16px, 2vw, 22px); }
+.nv-capa-sub { color: #d8b4fe; font-family: "JetBrains Mono", monospace; font-size: 12px; }
+
+.nv-carregando, .nv-gravando { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; align-items: center;
+  gap: 12px; padding: 12px 20px; border-radius: 999px; background: rgba(10, 4, 24, 0.85); border: 1px solid rgba(168, 85, 247, 0.5);
+  color: #efe4ff; font: 700 13px "JetBrains Mono", monospace; }
+.nv-carregando[hidden], .nv-gravando[hidden] { display: none; }
+.nv-gravando { top: 18px; left: auto; right: 18px; transform: none; padding: 7px 14px; font-size: 11px; }
+.nv-spin { width: 18px; height: 18px; border-radius: 50%; border: 3px solid rgba(168, 85, 247, 0.25); border-top-color: var(--nv-roxo); animation: nvGira 0.8s linear infinite; }
+.nv-rec { width: 10px; height: 10px; border-radius: 50%; background: #ef4444; box-shadow: 0 0 10px #ef4444; animation: nvPisca 1s ease infinite; }
+@keyframes nvGira { to { transform: rotate(360deg); } }
+@keyframes nvPisca { 50% { opacity: 0.3; } }
+
+.nv-barra { display: flex; align-items: center; gap: 8px; margin-top: 12px; padding: 8px 10px; border-radius: 16px;
+  background: rgba(20, 8, 40, 0.6); border: 1px solid rgba(168, 85, 247, 0.25); }
+.nv-btn { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; height: 38px; min-width: 38px; padding: 0 10px; justify-content: center;
+  border: 1px solid rgba(168, 85, 247, 0.3); border-radius: 12px; background: rgba(168, 85, 247, 0.1); color: #f3e8ff; font: 800 13px Nunito, sans-serif;
+  cursor: pointer; transition: background 0.2s, transform 0.15s; }
+.nv-btn:hover { background: rgba(168, 85, 247, 0.28); }
+.nv-btn:active { transform: scale(0.95); }
+.nv-btn i { font-size: 17px; }
+.nv-cc:not(.ativo) { opacity: 0.45; }
+.nv-gravando-on .nv-baixar { background: rgba(239, 68, 68, 0.25); border-color: rgba(239, 68, 68, 0.6); }
+.nv-tocar { background: linear-gradient(140deg, var(--nv-roxo), var(--nv-roxo2)); border-color: transparent; }
+
+.nv-linha { flex: 1; display: flex; gap: 4px; min-width: 0; }
+.nv-seg { position: relative; flex: 1; height: 30px; min-width: 0; padding: 0; border: 0; border-radius: 8px; background: rgba(255, 255, 255, 0.07); cursor: pointer; overflow: hidden; }
+.nv-seg-fill { position: absolute; inset: 0 auto 0 0; width: 0; background: linear-gradient(90deg, rgba(124, 58, 237, 0.75), rgba(168, 85, 247, 0.9)); }
+.nv-seg-nome { position: relative; display: block; padding: 0 6px; overflow: hidden; color: #e9d5ff; font: 700 10.5px Nunito, sans-serif;
+  white-space: nowrap; text-overflow: ellipsis; line-height: 30px; }
+.nv-seg.atual { outline: 1px solid rgba(216, 180, 254, 0.7); }
+.nv-tempo { flex: 0 0 auto; color: #d8b4fe; font: 600 12px "JetBrains Mono", monospace; }
+.nv-fontes { margin-top: 10px; color: var(--muted, #a99fc4); font-size: 12px; line-height: 1.6; }
+
+@media (max-width: 760px) {
+  .nv-seg-nome, .nv-baixar span { display: none; }
+  .nv-barra { flex-wrap: wrap; }
+  .nv-linha { order: 10; flex-basis: 100%; }
+  .nv-seg { height: 8px; }
+}

@@ -1,0 +1,234 @@
+/* =====================================================
+   LOJA GRAPEDEV — botões dos produtos, ícone do carrinho,
+   gaveta do carrinho e página de finalizar compra.
+   Usa as cores da página (AquaFlow azul, Bem-Estar verde,
+   PetControl laranja, GrapeDev roxo) pelas variáveis do
+   grapedev-ui.css; sem elas, cai no roxo da GrapeDev.
+   ===================================================== */
+body {
+  --lj-a: var(--a1, #a855f7);
+  --lj-a2: var(--a2, #e0b3ff);
+  --lj-rgb: var(--a-rgb, 168, 85, 247);
+  --lj-grad: var(--grad-btn, linear-gradient(100deg, #6d28d9 0%, #9333ea 50%, #c026d3 100%));
+  --lj-fundo: rgba(var(--deep-rgb, 8, 3, 20), 0.97);
+  --lj-card: rgba(255, 255, 255, 0.035);
+  --lj-borda: rgba(var(--lj-rgb), 0.22);
+  --lj-texto: var(--text, #f5f0ff);
+  --lj-mudo: var(--muted, #b0a6cc);
+  --lj-ok: #34d399;
+}
+
+/* ---------- ícone do carrinho (topo do site) ---------- */
+.loja-icone {
+  position: relative; display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px 0 12px;
+  border-radius: 14px; border: 1px solid rgba(var(--lj-rgb), 0.38);
+  background: linear-gradient(180deg, rgba(var(--lj-rgb), 0.16), rgba(var(--lj-rgb), 0.05));
+  color: var(--lj-texto); font: 800 13px Nunito, sans-serif; cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+.loja-icone:hover { transform: translateY(-1px); background: rgba(var(--lj-rgb), 0.24); box-shadow: 0 8px 24px -10px rgba(var(--lj-rgb), 0.9); }
+.loja-icone svg { width: 22px; height: 22px; flex: none; }
+.loja-icone .lj-rotulo { white-space: nowrap; }
+.loja-icone.pulo svg { animation: lojaPulo 0.55s ease; }
+@keyframes lojaPulo { 30% { transform: translateY(-4px) rotate(-10deg) scale(1.15); } 60% { transform: translateY(1px) rotate(6deg); } }
+.loja-badge {
+  position: absolute; top: -7px; right: -7px; min-width: 21px; height: 21px; padding: 0 6px;
+  display: grid; place-items: center; border-radius: 999px; background: var(--lj-grad); color: #fff;
+  font: 900 11px Nunito, sans-serif; border: 2px solid var(--bg, #06030f);
+  box-shadow: 0 0 12px rgba(var(--lj-rgb), 0.9);
+}
+.loja-badge[hidden] { display: none; }
+@media (max-width: 1100px) { .loja-icone .lj-rotulo { display: none; } .loja-icone { padding: 0 11px; } }
+
+/* ---------- botões nos cards de produto ---------- */
+.p-foot.lj-foot { display: grid !important; grid-template-columns: 1fr; gap: 12px; align-items: stretch; }
+.lj-foot .price { font: 400 30px/1 "Bebas Neue", sans-serif; letter-spacing: 0.5px; white-space: nowrap; }
+.lj-foot .lj-parcela { display: block; margin-top: 4px; font: 700 12px Nunito, sans-serif; color: var(--lj-mudo); letter-spacing: 0; }
+.lj-acoes { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+.lj-comprar, .lj-add {
+  height: 46px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  border-radius: 13px; font: 900 13px Nunito, sans-serif; letter-spacing: 0.3px; cursor: pointer; text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+.lj-comprar { border: 0; color: #fff; background: var(--lj-grad); box-shadow: 0 10px 26px -12px rgba(var(--lj-rgb), 1); }
+.lj-comprar:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -10px rgba(var(--lj-rgb), 1); }
+.lj-add { width: 52px; padding: 0; border: 1px solid rgba(var(--lj-rgb), 0.45); background: rgba(var(--lj-rgb), 0.1); color: var(--lj-texto); font-size: 18px; }
+.lj-add:hover { background: rgba(var(--lj-rgb), 0.22); border-color: var(--lj-a); transform: translateY(-2px); }
+.lj-add.ok { background: rgba(52, 211, 153, 0.18); border-color: var(--lj-ok); color: var(--lj-ok); }
+.lj-add.ok i { animation: lojaOk 0.4s ease; }
+@keyframes lojaOk { from { transform: scale(0.4); } }
+
+/* ---------- gaveta do carrinho ---------- */
+.loja-gaveta { position: fixed; inset: 0; z-index: 9500; pointer-events: none; font-family: Nunito, sans-serif; color: var(--lj-texto); }
+.loja-fundo { position: absolute; inset: 0; background: rgba(2, 1, 8, 0.62); opacity: 0; transition: opacity 0.3s; backdrop-filter: blur(4px); }
+.loja-painel {
+  position: absolute; top: 12px; right: 12px; bottom: 12px; width: min(440px, calc(100vw - 24px));
+  display: flex; flex-direction: column; overflow: hidden; border-radius: 26px;
+  background: radial-gradient(120% 60% at 100% 0%, rgba(var(--lj-rgb), 0.22), transparent 60%), var(--lj-fundo);
+  border: 1px solid rgba(var(--lj-rgb), 0.35);
+  box-shadow: -30px 0 90px -30px rgba(var(--lj-rgb), 0.7);
+  transform: translateX(110%); transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.loja-gaveta.aberta { pointer-events: auto; }
+.loja-gaveta.aberta .loja-fundo { opacity: 1; }
+.loja-gaveta.aberta .loja-painel { transform: none; }
+.lj-topo { display: flex; align-items: center; gap: 12px; padding: 20px 20px 16px; }
+.lj-topo-icone { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 15px; background: var(--lj-grad); box-shadow: 0 10px 24px -10px rgba(var(--lj-rgb), 1); }
+.lj-topo-icone svg { width: 24px; height: 24px; }
+.lj-topo-txt { flex: 1; min-width: 0; }
+.lj-topo-txt strong { display: block; font: 400 28px/1 "Bebas Neue", sans-serif; letter-spacing: 1px; }
+.lj-topo-txt span { color: var(--lj-mudo); font-size: 13px; font-weight: 700; }
+.loja-x { width: 40px; height: 40px; flex: none; border: 1px solid var(--lj-borda); border-radius: 12px; background: rgba(255, 255, 255, 0.04); color: inherit; cursor: pointer; font-size: 15px; transition: 0.2s; }
+.loja-x:hover { background: rgba(var(--lj-rgb), 0.18); }
+.lj-frete { margin: 0 20px 6px; padding: 12px 14px; border-radius: 16px; background: rgba(var(--lj-rgb), 0.08); border: 1px solid var(--lj-borda); font-size: 13px; font-weight: 700; color: var(--lj-mudo); }
+.lj-frete b { color: var(--lj-texto); }
+.lj-frete.ok { color: var(--lj-ok); border-color: rgba(52, 211, 153, 0.35); background: rgba(52, 211, 153, 0.08); }
+.loja-frete-barra { height: 7px; margin-top: 9px; border-radius: 99px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+.loja-frete-barra span { display: block; height: 100%; border-radius: 99px; background: var(--lj-grad); transition: width 0.5s ease; }
+
+.loja-itens { flex: 1; overflow-y: auto; padding: 10px 20px 16px; display: grid; gap: 10px; align-content: start; }
+.loja-item {
+  display: grid; grid-template-columns: 74px 1fr auto; gap: 14px; align-items: center; padding: 12px;
+  border-radius: 18px; background: var(--lj-card); border: 1px solid rgba(255, 255, 255, 0.06);
+  animation: lojaEntra 0.35s ease both;
+}
+@keyframes lojaEntra { from { opacity: 0; transform: translateY(8px); } }
+.loja-item img { width: 74px; height: 74px; object-fit: contain; border-radius: 14px; background: radial-gradient(circle at 50% 40%, rgba(var(--lj-rgb), 0.25), rgba(255, 255, 255, 0.03)); padding: 6px; }
+.loja-info { min-width: 0; }
+.loja-info strong { display: block; font-size: 15px; line-height: 1.2; }
+.loja-info small { display: block; margin-top: 3px; color: var(--lj-mudo); font-size: 12px; font-weight: 700; }
+.loja-qtd { display: inline-flex; align-items: center; margin-top: 9px; border-radius: 11px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--lj-borda); }
+.loja-qtd button { width: 30px; height: 30px; border: 0; background: none; color: inherit; font-size: 17px; font-weight: 800; cursor: pointer; border-radius: 10px; }
+.loja-qtd button:hover { background: rgba(var(--lj-rgb), 0.2); }
+.loja-qtd span { min-width: 24px; text-align: center; font-weight: 900; font-size: 14px; }
+.loja-preco { display: grid; justify-items: end; gap: 10px; }
+.loja-preco b { font-size: 15px; white-space: nowrap; }
+.loja-preco button { width: 32px; height: 32px; border: 0; border-radius: 10px; background: rgba(248, 113, 113, 0.1); color: #fca5a5; cursor: pointer; transition: 0.2s; }
+.loja-preco button:hover { background: rgba(248, 113, 113, 0.25); }
+
+.lj-rodape { padding: 16px 20px 20px; border-top: 1px solid rgba(255, 255, 255, 0.07); background: rgba(0, 0, 0, 0.18); display: grid; gap: 8px; }
+.loja-linha { display: flex; justify-content: space-between; color: var(--lj-mudo); font-size: 14px; font-weight: 700; }
+.loja-linha b { color: var(--lj-texto); }
+.loja-linha.total { margin-top: 4px; padding-top: 10px; border-top: 1px dashed rgba(255, 255, 255, 0.12); color: var(--lj-texto); font-size: 15px; align-items: baseline; }
+.loja-linha.total b { font: 400 34px/1 "Bebas Neue", sans-serif; letter-spacing: 0.5px; }
+.loja-dica { color: var(--lj-mudo); font-size: 12.5px; font-weight: 700; }
+.loja-dica.pix { color: var(--lj-ok); }
+.loja-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px; height: 54px; margin-top: 6px; padding: 0 22px;
+  border-radius: 16px; background: var(--lj-grad); color: #fff; font: 900 14.5px Nunito, sans-serif; letter-spacing: 0.4px;
+  text-decoration: none; border: 0; cursor: pointer; box-shadow: 0 14px 30px -12px rgba(var(--lj-rgb), 1); transition: 0.2s;
+}
+.loja-btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+.loja-btn.sec { height: 46px; margin-top: 0; background: transparent; border: 1px solid var(--lj-borda); box-shadow: none; color: var(--lj-texto); font-size: 13.5px; }
+.loja-btn.sec:hover { background: rgba(var(--lj-rgb), 0.12); }
+.lj-selos { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin-top: 4px; color: var(--lj-mudo); font-size: 11.5px; font-weight: 700; }
+.lj-selos i { color: var(--lj-a2); margin-right: 4px; }
+.loja-vazio { display: grid; justify-items: center; gap: 10px; padding: 50px 16px; text-align: center; color: var(--lj-mudo); }
+.loja-vazio .lj-vazio-ic { width: 92px; height: 92px; display: grid; place-items: center; border-radius: 28px; background: rgba(var(--lj-rgb), 0.12); border: 1px dashed rgba(var(--lj-rgb), 0.5); margin-bottom: 6px; }
+.loja-vazio .lj-vazio-ic svg { width: 44px; height: 44px; opacity: 0.85; }
+.loja-vazio strong { color: var(--lj-texto); font-size: 18px; }
+.loja-erro { padding: 20px; color: #fca5a5; text-align: center; }
+
+/* ---------- aviso "adicionado" ---------- */
+.loja-toast {
+  position: fixed; left: 50%; bottom: 26px; z-index: 9600; display: flex; align-items: center; gap: 12px;
+  transform: translate(-50%, 30px); padding: 10px 10px 10px 14px; border-radius: 18px;
+  background: var(--lj-fundo); border: 1px solid rgba(var(--lj-rgb), 0.45); color: var(--lj-texto);
+  font: 700 14px Nunito, sans-serif; opacity: 0; pointer-events: none; transition: 0.3s;
+  box-shadow: 0 18px 44px -14px rgba(var(--lj-rgb), 0.8); max-width: calc(100vw - 24px);
+}
+.loja-toast.on { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+.loja-toast img { width: 42px; height: 42px; object-fit: contain; border-radius: 10px; background: rgba(var(--lj-rgb), 0.15); }
+.loja-toast small { display: block; color: var(--lj-ok); font-size: 12px; }
+.loja-toast button { height: 38px; padding: 0 14px; border-radius: 11px; border: 0; background: var(--lj-grad); color: #fff; font: 900 12.5px Nunito, sans-serif; cursor: pointer; white-space: nowrap; }
+
+/* =====================================================
+   PÁGINA FINALIZAR COMPRA (backend/loja/checkout.php)
+   ===================================================== */
+.ck-pagina { min-height: 100vh; margin: 0; overflow-x: hidden; background: radial-gradient(60% 40% at 85% 0%, rgba(124, 58, 237, 0.28), transparent 70%), radial-gradient(50% 40% at 0% 100%, rgba(34, 211, 238, 0.12), transparent 70%), #06030f; color: #f5f0ff; font-family: Nunito, sans-serif; }
+.ck-pagina *, .ck-pagina *::before, .ck-pagina *::after { box-sizing: border-box; }
+.ck-barra { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 14px; padding: 14px clamp(16px, 4vw, 40px); background: rgba(6, 3, 15, 0.8); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(168, 85, 247, 0.18); }
+.ck-marca { display: inline-flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font: 400 26px/1 "Bebas Neue", sans-serif; letter-spacing: 1.5px; }
+.ck-marca img { width: 32px; height: 32px; }
+.ck-passos { flex: 1; display: flex; justify-content: center; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.ck-passos li { display: flex; align-items: center; gap: 8px; color: #8c80aa; font-size: 13px; font-weight: 800; }
+.ck-passos li + li::before { content: ""; width: 34px; height: 2px; border-radius: 2px; background: rgba(168, 85, 247, 0.25); }
+.ck-passos li b { width: 26px; height: 26px; display: grid; place-items: center; border-radius: 9px; border: 1px solid rgba(168, 85, 247, 0.35); font-size: 12px; }
+.ck-passos li.feito { color: #c4b5fd; }
+.ck-passos li.feito b { background: rgba(168, 85, 247, 0.25); }
+.ck-passos li.atual { color: #fff; }
+.ck-passos li.atual b { background: linear-gradient(120deg, #7c3aed, #c026d3); border-color: transparent; box-shadow: 0 0 16px rgba(168, 85, 247, 0.7); }
+.ck-link { display: inline-flex; align-items: center; gap: 7px; height: 40px; padding: 0 14px; border-radius: 12px; border: 1px solid rgba(168, 85, 247, 0.3); color: #e9d5ff; text-decoration: none; font-size: 13px; font-weight: 800; transition: 0.2s; white-space: nowrap; }
+.ck-link:hover { background: rgba(168, 85, 247, 0.15); }
+@media (max-width: 860px) { .ck-passos { display: none; } .ck-barra { justify-content: space-between; } }
+@media (max-width: 520px) { .ck-link span { display: none; } }
+
+.ck { max-width: 1160px; margin: 0 auto; padding: 30px clamp(16px, 4vw, 40px) 70px; }
+.ck-titulo { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px; margin-bottom: 22px; }
+.ck-titulo h1 { margin: 0; font: 400 clamp(44px, 6vw, 68px)/0.9 "Bebas Neue", sans-serif; letter-spacing: 1px; }
+.ck-titulo h1 span { background: linear-gradient(110deg, #22d3ee, #a855f7 55%, #d946ef); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ck-demo { display: inline-flex; gap: 8px; align-items: center; padding: 8px 12px; border-radius: 12px; background: rgba(250, 204, 21, 0.08); border: 1px solid rgba(250, 204, 21, 0.35); color: #fde68a; font-size: 12.5px; font-weight: 700; }
+.ck-rapida { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; padding: 12px 16px; border-radius: 16px; background: rgba(34, 211, 238, 0.08); border: 1px solid rgba(34, 211, 238, 0.35); color: #cffafe; font-size: 13.5px; font-weight: 700; }
+.ck-rapida i { font-size: 20px; color: #22d3ee; }
+.ck-rapida a { color: #fff; }
+
+.ck-grade { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(300px, 0.85fr); gap: 22px; align-items: start; }
+.ck-bloco { padding: 22px; border-radius: 24px; background: rgba(20, 9, 44, 0.6); border: 1px solid rgba(168, 85, 247, 0.2); backdrop-filter: blur(12px); margin-bottom: 18px; }
+.ck-bloco h2 { display: flex; align-items: center; gap: 12px; margin: 0 0 16px; font: 900 17px Nunito, sans-serif; }
+.ck-bloco h2 b { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 10px; background: linear-gradient(120deg, #7c3aed, #c026d3); font-size: 13px; }
+.ck-bloco h2 small { margin-left: auto; color: #b0a6cc; font-size: 12.5px; font-weight: 700; }
+.ck-itens { display: grid; gap: 10px; }
+.ck-itens .loja-item { background: rgba(255, 255, 255, 0.03); }
+
+.ck-campo { display: grid; gap: 7px; margin-bottom: 14px; }
+.ck-campo label { font-size: 13px; font-weight: 800; color: #d8ccf3; }
+.ck-input { display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 14px; border-radius: 14px; background: rgba(5, 2, 12, 0.6); border: 1px solid rgba(168, 85, 247, 0.25); transition: 0.2s; }
+.ck-input:focus-within { border-color: #a855f7; box-shadow: 0 0 0 4px rgba(168, 85, 247, 0.15); }
+.ck-input i { color: #a78bfa; }
+.ck-input input, .ck-input select { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: transparent; color: #fff; font: 700 15px Nunito, sans-serif; }
+.ck-input select option { background: #14082c; }
+.ck-linha2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.ck-dica { margin: 0; color: #9d92bd; font-size: 12.5px; font-weight: 600; line-height: 1.5; }
+
+.ck-metodos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px; }
+.ck-metodos label { position: relative; }
+.ck-metodos label input { position: absolute; opacity: 0; }
+.ck-metodos label span { display: grid; justify-items: center; gap: 4px; padding: 16px 8px; border-radius: 18px; border: 1px solid rgba(168, 85, 247, 0.22); background: rgba(5, 2, 12, 0.5); cursor: pointer; text-align: center; font-weight: 900; font-size: 14px; transition: 0.2s; }
+.ck-metodos label span i { font-size: 26px; color: #c4b5fd; }
+.ck-metodos label span small { color: #9d92bd; font-weight: 700; font-size: 11.5px; }
+.ck-metodos input:checked + span { border-color: #a855f7; background: rgba(168, 85, 247, 0.16); box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.22); }
+.ck-metodos input:checked + span small { color: #34d399; }
+.ck-metodos input:focus-visible + span { outline: 2px solid #22d3ee; }
+
+.ck-cartao { perspective: 900px; margin-bottom: 18px; }
+.ck-plastico { position: relative; height: 196px; max-width: 340px; margin: 0 auto; padding: 22px; border-radius: 20px; color: #fff; background: linear-gradient(135deg, #2e1065, #7c3aed 55%, #c026d3); box-shadow: 0 24px 50px -18px rgba(124, 58, 237, 0.9); font-family: "JetBrains Mono", monospace; overflow: hidden; }
+.ck-plastico::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 85% -10%, rgba(255, 255, 255, 0.35), transparent 50%); }
+.ck-chip { width: 44px; height: 33px; border-radius: 8px; background: linear-gradient(135deg, #fde68a, #b45309); }
+.ck-band { position: absolute; top: 20px; right: 22px; font: 900 18px Nunito, sans-serif; font-style: italic; }
+.ck-num { margin-top: 30px; font-size: 19px; letter-spacing: 0.12em; }
+.ck-baixo { display: flex; justify-content: space-between; margin-top: 18px; font-size: 12px; text-transform: uppercase; opacity: 0.9; }
+
+.ck-resumo { position: sticky; top: 90px; }
+.ck-total { display: flex; justify-content: space-between; align-items: baseline; margin-top: 10px; padding-top: 12px; border-top: 1px dashed rgba(255, 255, 255, 0.15); font-weight: 800; }
+.ck-total b { font: 400 44px/1 "Bebas Neue", sans-serif; }
+.ck-economia { margin-top: 6px; color: #34d399; font-size: 13px; font-weight: 800; text-align: right; }
+.ck-pagar { width: 100%; height: 58px; margin-top: 18px; font-size: 15px; }
+.ck-pagar:disabled { opacity: 0.6; cursor: wait; transform: none; }
+.ck-seg { display: flex; gap: 8px; align-items: center; justify-content: center; margin-top: 12px; color: #9d92bd; font-size: 12.5px; font-weight: 700; }
+.ck-erro { display: flex; gap: 10px; align-items: flex-start; margin-top: 14px; padding: 12px 14px; border-radius: 14px; background: rgba(248, 113, 113, 0.1); border: 1px solid rgba(248, 113, 113, 0.4); color: #fecaca; font-size: 13.5px; font-weight: 700; }
+.ck-centro { max-width: 540px; margin: 10px auto; text-align: center; }
+.ck-qr { width: 230px; height: 230px; margin: 6px auto 14px; padding: 14px; border-radius: 20px; background: #fff; display: grid; place-items: center; }
+.ck-qr svg, .ck-qr img { width: 100%; height: 100%; }
+.ck-relogio { font: 700 14px "JetBrains Mono", monospace; color: #c4b5fd; }
+.ck-copia { display: flex; gap: 8px; margin: 12px 0; }
+.ck-copia input { flex: 1; min-width: 0; height: 46px; padding: 0 12px; border-radius: 12px; border: 1px solid rgba(168, 85, 247, 0.3); background: rgba(5, 2, 12, 0.6); color: #b0a6cc; font: 500 12px "JetBrains Mono", monospace; }
+.ck-copia button { height: 46px; padding: 0 16px; border-radius: 12px; border: 1px solid rgba(168, 85, 247, 0.4); background: rgba(168, 85, 247, 0.15); color: #e9d5ff; font-weight: 900; cursor: pointer; }
+.ck-ok-ic { width: 96px; height: 96px; margin: 4px auto 14px; display: grid; place-items: center; border-radius: 30px; background: linear-gradient(135deg, #10b981, #34d399); color: #fff; font-size: 46px; box-shadow: 0 18px 40px -14px rgba(52, 211, 153, 0.9); animation: lojaOk 0.5s ease; }
+.ck-codigo { display: inline-block; margin: 10px 0 18px; padding: 9px 18px; border-radius: 12px; background: rgba(168, 85, 247, 0.14); border: 1px dashed rgba(192, 132, 252, 0.6); font: 700 18px "JetBrains Mono", monospace; letter-spacing: 0.1em; }
+.ck-centro h2 { justify-content: center; font-size: 22px; }
+.ck-acoes { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.ck-acoes .loja-btn { margin-top: 0; }
+.ck-pagina [hidden] { display: none !important; }
+.ck-pagina .loja-btn { --lj-grad: linear-gradient(110deg, #6d28d9, #9333ea 50%, #c026d3); --lj-rgb: 168, 85, 247; }
+@media (max-width: 920px) { .ck-grade { grid-template-columns: 1fr; } .ck-resumo { position: static; } }
+@media (max-width: 520px) { .ck-metodos { grid-template-columns: 1fr; } .ck-linha2 { grid-template-columns: 1fr; } .loja-item { grid-template-columns: 58px 1fr auto; } .loja-item img { width: 58px; height: 58px; } }

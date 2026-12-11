@@ -3,10 +3,10 @@
 
 session_start();
 
-// Limpa os dados da sessão
+// Limpa a sessão
 $_SESSION = [];
 
-// Remove o cookie da sessão
+// Remove o cookie
 if (ini_get('session.use_cookies')) {
     $params = session_get_cookie_params();
 
@@ -21,10 +21,9 @@ if (ini_get('session.use_cookies')) {
     );
 }
 
-// Encerra a sessão
+// Destrói a sessão
 session_destroy();
 
-// Redireciona para o login
+// Vai para o login
 header('Location: /grapedev/backend/auth/login.php');
 exit;
-

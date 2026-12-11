@@ -3,1338 +3,375 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#05030d" />
+    <meta name="theme-color" content="#030614" />
     <title>AquaFlow | GrapeDev</title>
-
+    <link rel="icon" href="../../storage/images/icone_uva_sem_fundo.png" type="image/png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;500;600;700;800;900&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
-    />
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;500;600;700;800;900&family=Orbitron:wght@500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="../css/grapedev-ui.css" />
     <link rel="stylesheet" href="/grapedev/nex/assets/nex-jarvis.css" />
     <script src="/grapedev/nex/assets/nex-jarvis.js" defer></script>
-
     <style>
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
-      html {
-        scroll-behavior: smooth;
-      }
-      :root {
-        color-scheme: dark;
-        --bg: #05030d;
-        --bg2: #0b0917;
-        --panel: rgba(15, 12, 29, 0.82);
-        --text: #f5f1fa;
-        --text2: #c5bdd5;
-        --muted: #9188a5;
-        --purple: #963cff;
-        --purple2: #c176ff;
-        --blue: #4388ff;
-        --border: rgba(150, 60, 255, 0.25);
-        --grid: rgba(150, 60, 255, 0.045);
-        --header: rgba(5, 3, 13, 0.78);
-        --shadow: rgba(150, 60, 255, 0.16);
-      }
-      body.light {
-        color-scheme: light;
-        --bg: #f5f3fa;
-        --bg2: #fff;
-        --panel: rgba(255, 255, 255, 0.86);
-        --text: #191326;
-        --text2: #514960;
-        --muted: #776e88;
-        --purple: #7528d9;
-        --purple2: #873de6;
-        --blue: #3478ff;
-        --border: rgba(117, 40, 217, 0.2);
-        --grid: rgba(117, 40, 217, 0.045);
-        --header: rgba(245, 243, 250, 0.84);
-        --shadow: rgba(117, 40, 217, 0.1);
-      }
-      body {
-        min-height: 100vh;
-        overflow-x: hidden;
-        background:
-          radial-gradient(
-            ellipse at 82% 8%,
-            rgba(150, 60, 255, 0.075),
-            transparent 34%
-          ),
-          radial-gradient(
-            ellipse at 8% 72%,
-            rgba(91, 54, 180, 0.045),
-            transparent 32%
-          ),
-          #05030d;
-        color: var(--text);
-        font-family: "Nunito", sans-serif;
-        transition:
-          background 0.3s,
-          color 0.3s;
-        position: relative;
-      }
-      body.light {
-        background:
-          radial-gradient(
-            ellipse at 82% 8%,
-            rgba(150, 60, 255, 0.055),
-            transparent 34%
-          ),
-          #f5f3fa;
-      }
-      body::before {
-        content: "";
-        position: fixed;
-        inset: 0;
-        z-index: -3;
-        pointer-events: none;
-        background: linear-gradient(
-          180deg,
-          rgba(5, 3, 13, 0.02),
-          rgba(5, 3, 13, 0.16)
-        );
-      }
-      body::after {
-        content: "";
-        position: fixed;
-        z-index: -2;
-        width: 520px;
-        height: 520px;
-        top: -300px;
-        right: -260px;
-        border-radius: 50%;
-        pointer-events: none;
-        background: radial-gradient(
-          circle,
-          rgba(150, 60, 255, 0.09),
-          transparent 70%
-        );
-        filter: blur(12px);
-      }
-      a {
-        color: inherit;
-        text-decoration: none;
-      }
-      button,
-      input {
-        font: inherit;
-      }
+      .af-hero { position: relative; min-height: 100vh; padding: calc(var(--header-h) + 40px) 0 120px; overflow: hidden; display: flex; align-items: center; }
+      .af-hero-grid { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); align-items: center; gap: 60px; }
+      .af-title { display: flex; flex-direction: column; margin: 22px 0 14px; font-size: clamp(96px, 10vw, 160px); line-height: 0.82; }
+      .af-title span { width: max-content; max-width: 100%; }
+      .af-title .w { color: var(--text); text-shadow: 0 0 40px rgba(var(--a-rgb), 0.3); }
+      .af-sub { color: var(--a2); font-family: var(--font-tech); font-size: 12px; font-weight: 700; letter-spacing: 3px; }
+      body.light .af-sub { color: var(--a3); }
+      .af-hero .lead { margin: 18px 0 30px; }
+      .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
+      .trust { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
 
-      main {
-        width: min(1400px, 92%);
-        margin: auto;
-      }
-      .hero {
-        min-height: calc(100vh - 92px);
-        display: grid;
-        grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
-        align-items: center;
-        gap: clamp(28px, 4vw, 64px);
-        padding: 55px 0 68px;
+      .af-visual { position: relative; }
+      .af-frame {
         position: relative;
-      }
-      .copy {
-        position: relative;
-        z-index: 2;
-        padding: 8px 0;
-      }
-      .eyebrow {
-        display: inline-flex;
-        align-items: center;
-        gap: 9px;
-        padding: 9px 14px;
-        border: 1px solid var(--border);
-        border-radius: 999px;
-        background: rgba(150, 60, 255, 0.07);
-        color: var(--purple2);
-        font-size: 10px;
-        font-weight: 900;
-        letter-spacing: 0.13em;
-        margin-bottom: 25px;
-      }
-      .eyebrow-dot {
-        width: 7px;
-        height: 7px;
-        border-radius: 50%;
-        background: var(--purple2);
-        box-shadow: 0 0 12px var(--purple);
-      }
-      h1 {
-        font-family: "Bebas Neue", sans-serif;
-        font-size: clamp(76px, 8.4vw, 126px);
-        font-weight: 400;
-        line-height: 0.79;
-        letter-spacing: 0.01em;
-        margin: 0 0 24px;
-      }
-      .aqua {
-        color: var(--text);
-      }
-      .flow {
-        background: linear-gradient(
-          100deg,
-          #d7a2ff 0%,
-          #963cff 43%,
-          #4388ff 100%
-        );
-        background-clip: text;
-        -webkit-background-clip: text;
-        color: transparent;
-      }
-      .sub {
-        font-size: clamp(10px, 1vw, 12px);
-        font-weight: 900;
-        letter-spacing: 0.13em;
-        color: var(--text);
-        line-height: 1.8;
-        margin-bottom: 18px;
-      }
-      .desc {
-        max-width: 510px;
-        color: var(--text2);
-        font-size: 14px;
-        font-weight: 600;
-        line-height: 1.9;
-        margin-bottom: 30px;
-      }
-      .hero-actions {
-        display: flex;
-        align-items: center;
-        gap: 13px;
-        flex-wrap: wrap;
-      }
-      .cta {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 14px;
-        padding: 14px 20px;
-        border: 1px solid transparent;
-        border-radius: 11px;
-        background: linear-gradient(105deg, #8738e9, #5b63ed);
-        color: #fff;
-        font-size: 12px;
-        font-weight: 900;
-        box-shadow: 0 8px 28px rgba(123, 56, 233, 0.24);
-        transition:
-          transform 0.25s,
-          box-shadow 0.25s,
-          filter 0.25s;
-      }
-      .cta b {
-        font-size: 18px;
-        font-weight: 400;
-      }
-      .cta:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 12px 32px rgba(123, 56, 233, 0.35);
-        filter: brightness(1.08);
-      }
-      .secondary-link {
-        display: inline-flex;
-        align-items: center;
-        gap: 9px;
-        padding: 12px 14px;
-        border: 1px solid var(--border);
-        border-radius: 11px;
-        color: var(--text2);
-        font-size: 11px;
-        font-weight: 900;
-        transition: 0.25s;
-      }
-      .secondary-link i {
-        color: var(--purple2);
-      }
-      .secondary-link:hover {
-        border-color: var(--purple);
-        color: var(--text);
-        background: rgba(150, 60, 255, 0.07);
-      }
-      .trust-line {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        margin-top: 28px;
-        color: var(--muted);
-        font-size: 10px;
-        font-weight: 800;
-        letter-spacing: 0.04em;
-      }
-      .trust-line i {
-        color: var(--purple2);
-        font-size: 15px;
-      }
-
-      .visual {
-        height: clamp(420px, 43vw, 630px);
-        min-width: 0;
-        position: relative;
-        isolation: isolate;
-        border: 1px solid rgba(150, 60, 255, 0.28);
-        border-radius: 28px;
         overflow: hidden;
-        background:
-          radial-gradient(
-            ellipse at 65% 45%,
-            rgba(43, 105, 255, 0.2),
-            transparent 47%
-          ),
-          radial-gradient(
-            ellipse at 20% 80%,
-            rgba(150, 60, 255, 0.13),
-            transparent 50%
-          ),
-          linear-gradient(145deg, rgba(18, 17, 43, 0.95), rgba(5, 10, 25, 0.96));
-        box-shadow:
-          0 30px 90px rgba(0, 0, 0, 0.2),
-          0 0 50px var(--shadow),
-          inset 0 1px rgba(255, 255, 255, 0.07);
+        border-radius: 28px;
+        border: 1px solid rgba(var(--a-rgb), 0.4);
+        background: linear-gradient(160deg, rgba(16, 40, 110, 0.6), rgba(4, 12, 40, 0.9));
+        box-shadow: 0 30px 90px rgba(0, 8, 40, 0.6), 0 0 80px rgba(var(--a-rgb), 0.3);
+        transform: perspective(1200px) rotateY(-6deg) rotateX(2deg);
+        transition: transform 0.25s ease;
       }
-      body.light .visual {
-        background:
-          radial-gradient(
-            ellipse at 65% 45%,
-            rgba(43, 105, 255, 0.16),
-            transparent 47%
-          ),
-          radial-gradient(
-            ellipse at 20% 80%,
-            rgba(150, 60, 255, 0.11),
-            transparent 50%
-          ),
-          linear-gradient(145deg, #fff, #eef1ff);
-        box-shadow:
-          0 25px 70px rgba(54, 45, 95, 0.12),
-          0 0 35px var(--shadow);
+      .af-frame img { display: block; width: 100%; height: auto; transition: transform 0.8s ease; }
+      .af-frame:hover img { transform: scale(1.04); }
+      .af-frame .scan { position: absolute; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, #7fe6ff, transparent); box-shadow: 0 0 16px #4dc9ff; animation: scan 4s ease-in-out infinite; z-index: 2; }
+      @keyframes scan { 0%, 100% { top: 5%; opacity: 0; } 15% { opacity: 1; } 50% { top: 92%; opacity: 1; } 65% { opacity: 0; } }
+      .af-label { position: absolute; z-index: 3; left: 18px; bottom: 18px; display: flex; align-items: center; gap: 9px; padding: 10px 14px; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 12px; background: rgba(3, 10, 30, 0.7); backdrop-filter: blur(12px); color: var(--a2); font-family: var(--font-tech); font-size: 9px; letter-spacing: 1.6px; }
+      .af-label i { color: var(--cyan); }
+      .af-orbit { position: absolute; left: 50%; top: 50%; border-radius: 50%; transform: translate(-50%, -50%); pointer-events: none; z-index: -1; }
+      .af-orbit.o1 { width: 115%; aspect-ratio: 1; border: 1px dashed rgba(var(--a-rgb), 0.28); animation: spinC 60s linear infinite; }
+      .af-orbit.o2 { width: 95%; aspect-ratio: 1; border: 2px solid transparent; border-left-color: rgba(var(--cyan-rgb), 0.55); border-right-color: rgba(var(--a-rgb), 0.45); animation: spinC 20s linear infinite reverse; }
+      @keyframes spinC { to { transform: translate(-50%, -50%) rotate(360deg); } }
+      .float-chip { position: absolute; z-index: 4; display: flex; align-items: center; gap: 10px; padding: 11px 14px; border: 1px solid rgba(var(--a-rgb), 0.4); border-radius: 14px; background: rgba(6, 18, 56, 0.88); backdrop-filter: blur(14px); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35), 0 0 26px rgba(var(--a-rgb), 0.25); color: var(--a2); font-size: 11px; font-weight: 800; white-space: nowrap; animation: floatY 5s ease-in-out infinite; }
+      .float-chip i { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 9px; background: rgba(var(--a-rgb), 0.2); color: var(--cyan); font-size: 15px; }
+      .float-chip small { display: block; color: var(--a2); font-size: 9px; font-weight: 700; }
+      .chip-a { left: -6%; top: 8%; }
+      .chip-b { right: -4%; bottom: 14%; animation-delay: 1.4s; }
+      .chip-b i { background: rgba(45, 255, 166, 0.15); color: var(--green); }
+
+      .waves { position: absolute; left: 0; right: 0; bottom: -1px; height: 110px; overflow: hidden; pointer-events: none; z-index: 2; }
+      .waves svg { position: absolute; bottom: 0; left: 0; width: 200%; height: 100%; }
+      .wave-back { fill: rgba(var(--a-rgb), 0.3); animation: waveMove 14s linear infinite; }
+      .wave-front { fill: rgba(var(--a-rgb), 0.14); animation: waveMove 9s linear infinite reverse; }
+      @keyframes waveMove { to { transform: translateX(-50%); } }
+      .bubbles { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+      .bubbles span { position: absolute; bottom: -30px; border-radius: 50%; border: 1px solid rgba(var(--cyan-rgb), 0.45); background: radial-gradient(circle at 30% 30%, rgba(var(--cyan-rgb), 0.45), rgba(var(--a-rgb), 0.06) 60%); animation: bubbleUp linear infinite; }
+      @keyframes bubbleUp { 0% { transform: translateY(0); opacity: 0; } 10% { opacity: 0.85; } 100% { transform: translateY(-1100px) translateX(40px); opacity: 0; } }
+
+      .band { background: linear-gradient(180deg, transparent, rgba(var(--a-rgb), 0.08) 30%, rgba(var(--a-rgb), 0.08) 70%, transparent); }
+      .feature { padding: 30px 26px; transition: transform 0.3s ease; }
+      .feature:hover { transform: translateY(-6px); }
+      .feature h3 { margin: 20px 0 10px; font-family: var(--font-tech); font-size: 14px; letter-spacing: 0.8px; }
+      .feature p { color: var(--muted); font-size: 14px; line-height: 1.7; }
+      .feature:nth-child(2) .icon-box { background: linear-gradient(145deg, #00c6ff, var(--a3)); }
+      .feature:nth-child(3) .icon-box { background: linear-gradient(145deg, #5b5bff, #2a2ad1); }
+      .feature:nth-child(4) .icon-box { background: linear-gradient(145deg, #8f3dff, #5a1fd1); }
+
+      .steps { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+      .steps::before { content: ""; position: absolute; top: 30px; left: 12.5%; right: 12.5%; height: 2px; background: linear-gradient(90deg, var(--cyan), var(--a1), var(--purple), var(--cyan)); background-size: 200% 100%; box-shadow: 0 0 14px rgba(var(--a-rgb), 0.8); animation: gradientShift 4s linear infinite; }
+      .step { text-align: center; }
+      .step-num { position: relative; z-index: 1; width: 60px; height: 60px; display: grid; place-items: center; margin: 0 auto 18px; border: 2px solid rgba(var(--a-rgb), 0.7); border-radius: 50%; background: var(--bg-2); box-shadow: 0 0 0 6px rgba(var(--a-rgb), 0.12), 0 0 26px rgba(var(--a-rgb), 0.55); color: var(--a2); font-size: 22px; }
+      .step h4 { font-family: var(--font-tech); font-size: 12px; letter-spacing: 1px; }
+      .step p { max-width: 230px; margin: 8px auto 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+
+      .prod-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 30px; margin-bottom: 40px; }
+      .prod { display: flex; flex-direction: column; overflow: hidden; text-decoration: none; transition: transform 0.2s ease; }
+      .prod-pic { display: grid; place-items: center; height: 220px; padding: 20px; background: radial-gradient(circle at 50% 60%, rgba(var(--a-rgb), 0.3), transparent 65%); }
+      .prod-pic img { width: 100%; height: 180px; object-fit: contain; filter: drop-shadow(0 16px 30px rgba(var(--a-rgb), 0.5)); transition: transform 0.5s ease; }
+      .prod:hover .prod-pic img { transform: scale(1.08) translateY(-6px); }
+      .prod-body { padding: 0 24px 24px; }
+      .prod-body h3 { font-family: var(--font-tech); font-size: 15px; }
+      .prod-body p { margin-top: 6px; color: var(--muted); font-size: 13px; line-height: 1.6; }
+
+      .city { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); align-items: center; gap: 50px; padding: 50px; overflow: hidden; }
+      .city-art { position: relative; aspect-ratio: 4 / 3; border-radius: 20px; overflow: hidden; background: linear-gradient(180deg, #020a26, #04185a); border: 1px solid rgba(var(--a-rgb), 0.3); }
+      .city-art .bld { position: absolute; bottom: 0; width: 11%; background: linear-gradient(180deg, rgba(var(--a-rgb), 0.55), rgba(var(--a-rgb), 0.9)); border: 1px solid rgba(var(--a-rgb), 0.5); border-bottom: 0; box-shadow: 0 0 20px rgba(var(--a-rgb), 0.35); }
+      .city-art .bld::after { content: ""; position: absolute; inset: 10px 8px; background-image: linear-gradient(rgba(var(--cyan-rgb), 0.7) 2px, transparent 2px); background-size: 100% 12px; opacity: 0.55; }
+      .city-art .ground { position: absolute; left: -20%; right: -20%; bottom: -60%; height: 90%; transform: perspective(300px) rotateX(60deg); background-image: linear-gradient(rgba(var(--a-rgb), 0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(var(--a-rgb), 0.5) 1px, transparent 1px); background-size: 40px 40px; animation: groundMove 3s linear infinite; }
+      @keyframes groundMove { to { background-position: 0 40px; } }
+      .city-art .pipe { position: absolute; left: 6%; right: 6%; bottom: 14%; height: 3px; background: linear-gradient(90deg, transparent, var(--cyan), transparent); background-size: 50% 100%; background-repeat: no-repeat; animation: flow 2.2s linear infinite; box-shadow: 0 0 12px var(--cyan); }
+      @keyframes flow { from { background-position: -50% 0; } to { background-position: 150% 0; } }
+      .city h2 { margin: 14px 0; }
+      .city p { color: var(--muted); font-size: 15px; line-height: 1.8; margin-bottom: 26px; }
+
+      @media (max-width: 1000px) {
+        .af-hero-grid, .city { grid-template-columns: 1fr; }
+        .af-hero { min-height: 0; }
+        .steps { grid-template-columns: 1fr 1fr; row-gap: 40px; }
+        .steps::before { display: none; }
       }
-      .visual::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        z-index: 1;
-        pointer-events: none;
-        background:
-          linear-gradient(90deg, rgba(5, 3, 13, 0.2), transparent 45%),
-          linear-gradient(0deg, rgba(5, 3, 13, 0.36), transparent 35%);
-      }
-      .visual img {
-        display: block;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        object-position: center;
-        transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
-        opacity: 0.96;
-      }
-      .visual:hover img {
-        transform: scale(1.035);
-      }
-      .visual-label {
-        position: absolute;
-        z-index: 2;
-        left: 20px;
-        bottom: 19px;
-        display: flex;
-        align-items: center;
-        gap: 9px;
-        padding: 10px 13px;
-        border: 1px solid rgba(255, 255, 255, 0.14);
-        border-radius: 10px;
-        background: rgba(5, 8, 22, 0.62);
-        backdrop-filter: blur(12px);
-        color: #e9e2ff;
-        font-size: 9px;
-        font-weight: 900;
-        letter-spacing: 0.12em;
-      }
-      .visual-label i {
-        color: #9f6bff;
-        font-size: 14px;
-      }
-      .visual-orbit {
-        position: absolute;
-        z-index: 0;
-        width: 70%;
-        aspect-ratio: 1;
-        top: 12%;
-        left: 17%;
-        border: 1px solid rgba(150, 60, 255, 0.19);
-        border-radius: 50%;
-        box-shadow:
-          0 0 45px rgba(150, 60, 255, 0.08),
-          inset 0 0 45px rgba(67, 136, 255, 0.05);
-        pointer-events: none;
-      }
-      .visual-orbit::after {
-        content: "";
-        position: absolute;
-        inset: 12%;
-        border: 1px solid rgba(67, 136, 255, 0.18);
-        border-radius: 50%;
-      }
-      .ambient {
-        position: absolute;
-        z-index: -1;
-        width: 230px;
-        height: 230px;
-        right: -50px;
-        bottom: -55px;
-        border-radius: 50%;
-        background: rgba(67, 136, 255, 0.16);
-        filter: blur(45px);
-        pointer-events: none;
-      }
-      .bottom-accent {
-        position: absolute;
-        bottom: 0;
-        left: 0;
-        width: 100%;
-        height: 2px;
-        background: linear-gradient(
-          90deg,
-          transparent,
-          var(--purple),
-          var(--blue),
-          transparent
-        );
-        opacity: 0.85;
-      }
-      .search-highlight {
-        animation: foundGlow 1.2s ease;
-      }
-      @keyframes foundGlow {
-        0%,
-        100% {
-          text-shadow: none;
-        }
-        35% {
-          text-shadow:
-            0 0 16px var(--purple),
-            0 0 28px var(--blue);
-        }
-      }
-      @media (max-width: 1050px) {
-        .hero {
-          gap: 30px;
-          grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-        }
-        h1 {
-          font-size: clamp(72px, 8vw, 100px);
-        }
-        .visual {
-          height: 500px;
-        }
-      }
-      @media (max-width: 850px) {
-        .hero {
-          min-height: auto;
-          grid-template-columns: 1fr;
-          padding: 65px 0 55px;
-          gap: 35px;
-        }
-        .copy {
-          max-width: 650px;
-        }
-        .visual {
-          height: min(66vw, 480px);
-          min-height: 310px;
-        }
-      }
-      @media (max-width: 560px) {
-        main {
-          width: 90%;
-        }
-        .hero {
-          padding: 48px 0 42px;
-          gap: 28px;
-        }
-        .eyebrow {
-          font-size: 9px;
-          padding: 8px 11px;
-          margin-bottom: 21px;
-        }
-        h1 {
-          font-size: clamp(68px, 19vw, 92px);
-          margin-bottom: 20px;
-        }
-        .sub {
-          font-size: 9px;
-          letter-spacing: 0.09em;
-        }
-        .desc {
-          font-size: 13px;
-          line-height: 1.8;
-        }
-        .hero-actions {
-          gap: 9px;
-        }
-        .cta {
-          padding: 13px 15px;
-          font-size: 11px;
-        }
-        .secondary-link {
-          padding: 12px;
-          font-size: 10px;
-        }
-        .visual {
-          height: 340px;
-          min-height: 0;
-          border-radius: 20px;
-        }
-        .visual-label {
-          left: 12px;
-          bottom: 12px;
-          font-size: 8px;
-          padding: 8px 10px;
-        }
-        .trust-line {
-          font-size: 9px;
-          margin-top: 22px;
-        }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        *,
-        *::before,
-        *::after {
-          scroll-behavior: auto !important;
-          animation-duration: 0.01ms !important;
-          transition-duration: 0.01ms !important;
-        }
-      }
-      /* Moldura acompanha o formato da imagem: mostra a imagem inteira, sem cortes */
-      .visual,
-      .visual:hover {
-        height: auto !important;
-        min-height: 0 !important;
-        align-self: center;
-      }
-      .visual img {
-        height: auto;
-        object-fit: contain;
-      }
-    </style>
-  
-<style>
-      /* ================= CABEÇALHO PADRÃO (igual à página inicial) ================= */
-      .header {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 92px;
-        padding: 0 6%;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        z-index: 100;
-      }
-
-      .logo {
-        display: flex;
-        align-items: center;
-        gap: 9px;
-        text-decoration: none;
-        color: #fff;
-      }
-
-      .logo-grape {
-        width: 38px;
-        height: 42px;
-        object-fit: contain;
-        filter: drop-shadow(0 0 8px rgba(145, 55, 255, 0.7));
-      }
-
-      .logo-text {
-        font-size: 20px;
-        font-weight: 900;
-        letter-spacing: -0.7px;
-      }
-
-      body.light .logo {
-        color: #24152f;
-      }
-      .menu {
-        display: flex;
-        align-items: center;
-        gap: 30px;
-      }
-
-      .menu a {
-        position: relative;
-
-        color: #c9c6d5;
-
-        font-family: "Nunito", sans-serif;
-        font-size: 12px;
-        font-weight: 800;
-
-        letter-spacing: 2px;
-        text-transform: uppercase;
-        text-decoration: none;
-        white-space: nowrap;
-
-        transition: color 0.25s ease;
-      }
-
-      /* Linha roxa invisível (início) */
-      .menu a::after {
-        content: "";
-
-        position: absolute;
-
-        left: 0;
-        bottom: -8px;
-
-        width: 0;
-        height: 2px;
-
-        background: #963cff;
-
-        box-shadow: 0 0 10px rgba(150, 60, 255, 0.5);
-
-        transition: width 0.25s ease;
-      }
-
-      /* Efeito ao passar o mouse (hover) e no link ativo */
-      .menu a:hover,
-      .menu a.active {
-        color: #ffffff;
-      }
-
-      /* Animação da linha expandindo para 100% */
-      .menu a:hover::after,
-      .menu a.active::after {
-        width: 100%;
-      }
-
-      /* Suporte ao Modo Claro (Light Mode) */
-      body.light .menu a {
-        color: #574d61;
-      }
-
-      body.light .menu a:hover,
-      body.light .menu a.active {
-        color: #7022ca;
-      }
-
-      .header-actions {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-      }
-
-      .search {
-        width: 32px;
-        height: 40px;
-        border: 0;
-        background: none;
-        color: #d5d1df;
-        font-size: 19px;
-        cursor: pointer;
-      }
-
-      .search:hover {
-        color: #a744ff;
-      }
-
-      .login {
-        width: 82px;
-        height: 40px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        border: 1px solid #7620d5;
-        border-radius: 10px;
-        color: #ddd8e7;
-        text-decoration: none;
-        font-size: 12px;
-        font-weight: 800;
-        transition: 0.25s;
-      }
-
-      .login:hover {
-        border-color: #a744ff;
-        box-shadow: 0 0 20px rgba(150, 60, 255, 0.25);
-      }
-
-      body.light .login {
-        color: #5c496c;
-      }
-
-      .nex-button {
-        height: 40px;
-
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 7px;
-
-        padding: 0 14px;
-
-        border: 1px solid rgba(167, 68, 255, 0.55);
-        border-radius: 10px;
-
-        background: linear-gradient(
-          135deg,
-          rgba(126, 37, 230, 0.18),
-          rgba(72, 20, 130, 0.1)
-        );
-
-        color: #d8b5ff;
-
-        text-decoration: none;
-
-        font-size: 11px;
-        font-weight: 900;
-
-        box-shadow: 0 0 15px rgba(150, 60, 255, 0.08);
-
-        transition: 0.25s ease;
-      }
-
-      .nex-button i {
-        font-size: 14px;
-        color: #b45cff;
-        transition: 0.25s ease;
-      }
-
-      .nex-button:hover {
-        transform: translateY(-2px);
-
-        border-color: #a744ff;
-
-        color: #fff;
-
-        background: linear-gradient(
-          135deg,
-          rgba(126, 37, 230, 0.35),
-          rgba(72, 20, 130, 0.2)
-        );
-
-        box-shadow: 0 0 22px rgba(150, 60, 255, 0.25);
-      }
-
-      .nex-button:hover i {
-        color: #d38cff;
-        transform: rotate(8deg) scale(1.1);
-      }
-
-      body.light .nex-button {
-        color: #7022ca;
-        border-color: rgba(112, 34, 202, 0.3);
-        background: rgba(112, 34, 202, 0.06);
-      }
-
-      body.light .nex-button i {
-        color: #7022ca;
-      }
-
-      body.light .nex-button:hover {
-        color: #fff;
-        background: #7022ca;
-        border-color: #7022ca;
-      }
-
-      body.light .nex-button:hover i {
-        color: #fff;
-      }
-
-      .theme-button {
-        width: 40px;
-        height: 40px;
-        border: none;
-        border-radius: 10px;
-        background: linear-gradient(145deg, #6c18d8, #4b0ba8);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        cursor: pointer;
-        box-shadow: 0 7px 20px rgba(78, 16, 170, 0.28);
-        transition: 0.25s;
-      }
-
-      .theme-button:hover {
-        transform: translateY(-2px);
-      }
-
-      .theme-button img {
-        width: 24px;
-        height: 24px;
-        object-fit: contain;
-        filter: brightness(0) invert(1);
-      }
-
-      .mobile-menu {
-        display: none;
-        width: 40px;
-        height: 40px;
-        border: 1px solid #7620d5;
-        border-radius: 10px;
-        background: transparent;
-        color: white;
-        font-size: 20px;
-        cursor: pointer;
-      }
-
-      @media (max-width: 1200px) {
-        .header { padding: 0 4%; }
-        .menu { gap: 20px; }
-      }
-
-      @media (max-width: 900px) {
-        .menu { display: none; }
-        .mobile-menu { display: flex; align-items: center; justify-content: center; }
-        .header-actions { gap: 8px; }
-        .mobile-menu.open { background: #7021e8; }
-        .header.mobile-open .menu {
-          position: absolute; top: 78px; left: 20px; right: 20px;
-          width: auto; height: auto; transform: none;
-          display: flex; flex-direction: column; align-items: flex-start; gap: 0;
-          padding: 15px;
-          border: 1px solid rgba(145, 55, 255, 0.25); border-radius: 14px;
-          background: rgba(10, 6, 20, 0.96); backdrop-filter: blur(20px);
-        }
-        .header.mobile-open .menu a { width: 100%; padding: 14px; }
-        .header.mobile-open .menu a.active::after { display: none; }
-      }
-
       @media (max-width: 600px) {
-        .header { height: 75px; padding: 0 20px; }
-        .logo-text { font-size: 18px; }
-        .logo-grape { width: 34px; height: 36px; }
-        .search { display: flex !important; }
-        .login { width: 70px; height: 36px; }
-        .nex-button { width: 36px; height: 36px; padding: 0; }
-        .nex-button span { display: none; }
-        .nex-button i { font-size: 16px; }
-        .theme-button { width: 36px; height: 36px; }
-        .mobile-menu { width: 36px; height: 36px; }
+        .af-title { font-size: 96px; }
+        .float-chip { display: none; }
+        .af-frame { transform: none; }
+        .steps { grid-template-columns: 1fr; }
+        .prod-head { flex-direction: column; align-items: flex-start; }
+        .city { padding: 24px; }
       }
-
-      /* ================= PESQUISA ================= */
-
-      .search-overlay {
-        position: fixed;
-        inset: 0;
-        z-index: 99999;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        padding: 120px 20px 40px;
-        background: rgba(3, 2, 10, 0.88);
-        backdrop-filter: blur(18px);
-        opacity: 0;
-        visibility: hidden;
-        pointer-events: none;
-        transition: 0.25s ease;
-      }
-
-      .search-overlay.active {
-        opacity: 1;
-        visibility: visible;
-        pointer-events: auto;
-      }
-
-      .search-box {
-        width: min(720px, 100%);
-        height: 58px;
-        display: flex;
-        align-items: center;
-        gap: 14px;
-        padding: 0 16px;
-        border: 1px solid #7620d5;
-        border-radius: 14px;
-        background: #100b1b;
-        box-shadow: 0 0 35px rgba(130, 45, 255, 0.2);
-      }
-
-      .search-box > i {
-        color: #a744ff;
-        font-size: 20px;
-      }
-
-      .search-box input {
-        flex: 1;
-        border: 0;
-        outline: 0;
-        background: transparent;
-        color: #fff;
-        font:
-          700 15px Nunito,
-          sans-serif;
-      }
-
-      .search-box input::placeholder {
-        color: #888195;
-      }
-
-      .search-box button {
-        width: 38px;
-        height: 38px;
-        border: 0;
-        border-radius: 9px;
-        background: transparent;
-        color: #aaa3b5;
-        cursor: pointer;
-        font-size: 17px;
-      }
-
-      .search-box button:hover {
-        color: #fff;
-        background: rgba(255, 255, 255, 0.06);
-      }
-
-      .search-results {
-        width: min(720px, 100%);
-        margin-top: 14px;
-        display: flex;
-        flex-direction: column;
-        gap: 9px;
-        max-height: 65vh;
-        overflow: auto;
-      }
-
-      .search-result {
-        display: flex;
-        flex-direction: column;
-        gap: 5px;
-        padding: 16px 18px;
-        border: 1px solid rgba(150, 68, 255, 0.25);
-        border-radius: 12px;
-        background: rgba(16, 11, 27, 0.94);
-        color: #fff;
-        text-decoration: none;
-        transition: 0.2s;
-      }
-
-      .search-result:hover {
-        border-color: #913bff;
-        transform: translateY(-2px);
-      }
-
-      .search-result strong {
-        font-size: 14px;
-        color: #c47cff;
-      }
-
-      .search-result span {
-        font-size: 12px;
-        color: #aaa3b5;
-        line-height: 1.4;
-      }
-
-      .search-empty {
-        padding: 20px;
-        text-align: center;
-        color: #aaa3b5;
-        font-size: 13px;
-        border: 1px solid rgba(150, 68, 255, 0.2);
-        border-radius: 12px;
-        background: rgba(16, 11, 27, 0.8);
-      }
-
-      body.light .search-overlay {
-        background: rgba(245, 241, 250, 0.88);
-      }
-
-      body.light .search-box,
-      body.light .search-result {
-        background: #fff;
-        color: #24152f;
-      }
-
-      body.light .search-box input {
-        color: #24152f;
-      }
-
-      body.light .search-result span {
-        color: #675b70;
-      }
-
-      body.light .search-empty {
-        background: #fff;
-        color: #675b70;
-      }
-
-      @media (max-width: 600px) {
-        .search {
-          display: flex !important;
-        }
-
-        .search-overlay {
-          padding: 90px 15px 25px;
-        }
-
-        .search-box {
-          height: 54px;
-        }
-
-        .search-results {
-          max-height: 70vh;
-        }
-      }
-
-      .search-box input { width: auto; padding: 0; border-radius: 0; box-shadow: none !important; }
-
-      /* nesta página o cabeçalho fica no fluxo, sem sobrepor o conteúdo */
-      .header { position: relative; }
-
 </style>
-</head>
-  <body>
+      <link rel="stylesheet" href="../css/loja.css?v=3" />
+    <link rel="stylesheet" href="../css/mobile.css?v=1" />
+  </head>
+  <body class="accent-aqua">
+    <div class="page-bg" aria-hidden="true"></div>
     <header class="header" id="header">
-      <a href="home.html" class="logo">
-        <img
-          src="../../storage/images/icone_uva_sem_fundo.png"
-          class="logo-grape"
-          alt="GrapeDev"
-        />
-
-        <span class="logo-text"> GrapeDev </span>
+      <a href="home.php" class="logo">
+        <img src="../../storage/images/icone_uva_sem_fundo.png" class="logo-grape" alt="GrapeDev" />
+        <span class="logo-text">GrapeDev</span>
       </a>
 
       <nav class="menu">
-        <a href="home.html"> Início </a>
-
-        <a class="active" href="projetos.html"> Projetos </a>
-
-        <a href="sobre_nos.html"> Sobre nós </a>
-
-        <a href="cartao.html"> Cartão de Visita </a>
-
-        <a href="contato.html"> Contato </a>
+        <a href="home.php">Início</a>
+        <a href="aquaflow.html" class="active">AquaFlow</a>
+        <a href="sobre_nos.html">Sobre nós</a>
+        <a href="cartao.html">Cartão de Visita</a>
+        <a href="contato.html">Contato</a>
       </nav>
 
       <div class="header-actions">
-        <button
-          class="search"
-          id="searchButton"
-          type="button"
-          aria-label="Abrir pesquisa"
-        >
-          <i class="bi bi-search"></i>
+        <button class="search" id="searchButton" type="button" aria-label="Abrir pesquisa"><i class="bi bi-search"></i></button>
+        <a href="nex.html" class="nex-button" title="Ir para o Nex"><i class="bi bi-stars"></i><span>Nex</span></a>
+        <a href="../../backend/auth/login.php" class="login">Login</a>
+        <button class="theme-button" id="themeButton" type="button" aria-label="Alternar tema">
+          <img src="../../storage/images/icone_uva_sem_fundo.png" alt="" />
         </button>
-
-        <!-- ================= NEX ================= -->
-
-        <a href="nex.html" class="nex-button" title="Ir para o Nex">
-          <i class="bi bi-stars"></i>
-          <span>Nex</span>
-        </a>
-
-        <a href="../../backend/auth/login.php" class="login"> Login </a>
-
-        <button class="theme-button" id="themeButton">
-          <img src="../../storage/images/icone_uva_sem_fundo.png" alt="Tema" />
-        </button>
-
-        <button class="mobile-menu" id="mobileMenu">
-          <i class="bi bi-list"></i>
-        </button>
+        <button class="mobile-menu" id="mobileMenu" type="button" aria-label="Abrir menu"><i class="bi bi-list"></i></button>
       </div>
     </header>
 
     <div class="search-overlay" id="searchOverlay">
       <div class="search-box">
         <i class="bi bi-search"></i>
-
-        <input
-          type="search"
-          id="searchInput"
-          placeholder="Pesquisar no site..."
-          autocomplete="off"
-        />
-
-        <button type="button" id="closeSearch" aria-label="Fechar pesquisa">
-          <i class="bi bi-x-lg"></i>
-        </button>
+        <input type="search" id="searchInput" placeholder="Pesquisar no site..." autocomplete="off" />
+        <button type="button" id="closeSearch" aria-label="Fechar pesquisa"><i class="bi bi-x-lg"></i></button>
       </div>
-
       <div class="search-results" id="searchResults"></div>
     </div>
 
-
     <main>
-      <section class="hero" aria-labelledby="aquaTitle">
-        <div class="copy">
-          <span class="eyebrow"
-            ><span class="eyebrow-dot"></span> PROJETO EM DESTAQUE</span
-          >
-          <h1 id="aquaTitle">
-            <span class="aqua">Aqua</span><br /><span class="flow">Flow</span>
-          </h1>
-          <p class="sub">CONTROLE INTELIGENTE DO CONSUMO DE ÁGUA</p>
-          <p class="desc">
-            O AquaFlow é um sistema inteligente que monitora o consumo de água e
-            ajuda a identificar possíveis vazamentos, acompanhar o uso e
-            incentivar um consumo mais consciente por meio da tecnologia IoT.
-          </p>
-          <div class="hero-actions">
-            <a class="cta" href="produtosaquaflow.html"
-              >Comprar Agora <b>↗</b></a
-            >
-            <a class="secondary-link" href="projetos.html"
-              ><i class="bi bi-grid-1x2"></i> Ver todos os projetos</a
-            >
+      <section class="af-hero">
+        <div class="grid-reveal" data-spot aria-hidden="true"></div>
+        <div class="bubbles" id="bubbles" aria-hidden="true"></div>
+        <div class="container af-hero-grid">
+          <div class="hero-in">
+            <span class="badge"><span class="pulse-dot"></span> Projeto em destaque</span>
+            <h1 class="display af-title"><span class="w">AQUA</span><span class="title-grad">FLOW</span></h1>
+            <p class="af-sub">CONTROLE INTELIGENTE DO CONSUMO DE ÁGUA</p>
+            <p class="lead">
+              O AquaFlow é um sistema inteligente que monitora o consumo de água e
+              ajuda a identificar possíveis vazamentos, acompanhar o uso e
+              incentivar um consumo mais consciente por meio da tecnologia IoT.
+            </p>
+            <div class="btn-row">
+              <a class="btn btn-primary" href="produtosaquaflow.html">Comprar agora <i class="bi bi-arrow-up-right"></i></a>
+              <a class="btn btn-ghost" href="cidade_3d.html"><i class="bi bi-buildings"></i> Explorar cidade 3D</a>
+            </div>
+            <div class="trust">
+              <span class="chip"><i class="bi bi-droplet-half"></i> Tecnologia</span>
+              <span class="chip"><i class="bi bi-broadcast"></i> Monitoramento</span>
+              <span class="chip"><i class="bi bi-recycle"></i> Sustentabilidade</span>
+            </div>
           </div>
-          <div class="trust-line">
-            <i class="bi bi-droplet-half"></i
-            ><span>TECNOLOGIA, MONITORAMENTO E SUSTENTABILIDADE</span>
+
+          <div class="af-visual hero-in">
+            <div class="af-orbit o1"></div>
+            <div class="af-orbit o2"></div>
+            <div class="float-chip chip-a"><i class="bi bi-wifi"></i><span>Sensor conectado<small>Dados em tempo real</small></span></div>
+            <div class="af-frame spot tilt" data-spot>
+              <span class="scan"></span>
+              <img src="../../storage/images/aquaflow_capa_projetos.png" alt="Apresentação visual do projeto AquaFlow" />
+              <div class="af-label"><i class="bi bi-stars"></i> GRAPEDEV · AQUAFLOW SYSTEM</div>
+            </div>
+            <div class="float-chip chip-b"><i class="bi bi-bell-fill"></i><span>Alerta de vazamento<small>Aviso na hora</small></span></div>
           </div>
         </div>
+        <div class="waves" aria-hidden="true">
+          <svg viewBox="0 0 2880 110" preserveAspectRatio="none"><path class="wave-back" d="M0,55 C240,100 480,10 720,55 C960,100 1200,10 1440,55 C1680,100 1920,10 2160,55 C2400,100 2640,10 2880,55 L2880,110 L0,110 Z" /></svg>
+          <svg viewBox="0 0 2880 110" preserveAspectRatio="none"><path class="wave-front" d="M0,70 C240,35 480,100 720,70 C960,35 1200,100 1440,70 C1680,35 1920,100 2160,70 C2400,35 2640,100 2880,70 L2880,110 L0,110 Z" /></svg>
+        </div>
+      </section>
 
-        <div
-          class="visual"
-          aria-label="Imagem de apresentação do sistema AquaFlow"
-        >
-          <div class="visual-orbit"></div>
-          <div class="ambient"></div>
-          <img
-            src="../../storage/images/aquaflow_capa_projetos.png"
-            alt="Apresentação visual do projeto AquaFlow"
-          />
-          <div class="visual-label">
-            <i class="bi bi-stars"></i> GRAPEDEV · AQUAFLOW SYSTEM
+      <section class="section band">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <span class="eyebrow">O que ele faz</span>
+            <h2 class="section-title">Tecnologia em <span class="grad-text">cada gota</span></h2>
+            <p>Tudo o que você precisa para entender e controlar o uso da água, num só lugar.</p>
           </div>
-          <div class="bottom-accent"></div>
+          <div class="grid-4">
+            <article class="card feature spot" data-spot data-reveal>
+              <div class="icon-box"><i class="bi bi-activity"></i></div>
+              <h3>Monitoramento</h3>
+              <p>Acompanhe o consumo de água com dados atualizados e gráficos claros.</p>
+            </article>
+            <article class="card feature spot" data-spot data-reveal>
+              <div class="icon-box"><i class="bi bi-shield-exclamation"></i></div>
+              <h3>Vazamentos</h3>
+              <p>Identifique possíveis vazamentos antes que virem desperdício.</p>
+            </article>
+            <article class="card feature spot" data-spot data-reveal>
+              <div class="icon-box"><i class="bi bi-speedometer2"></i></div>
+              <h3>Dashboard</h3>
+              <p>Um painel completo para ver o uso de cada local que você cadastrar.</p>
+            </article>
+            <article class="card feature spot" data-spot data-reveal>
+              <div class="icon-box"><i class="bi bi-leaf"></i></div>
+              <h3>Consumo consciente</h3>
+              <p>Entenda seus hábitos e use cada recurso com mais responsabilidade.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <span class="eyebrow">Como funciona</span>
+            <h2 class="section-title">Do sensor ao <span class="grad-text">seu celular</span></h2>
+          </div>
+          <div class="steps">
+            <div class="step" data-reveal><div class="step-num"><i class="bi bi-broadcast"></i></div><h4>01 · SENSOR</h4><p>O sensor mede o fluxo de água no ponto instalado.</p></div>
+            <div class="step" data-reveal><div class="step-num"><i class="bi bi-cloud-arrow-up"></i></div><h4>02 · NUVEM</h4><p>Os dados são enviados e organizados automaticamente.</p></div>
+            <div class="step" data-reveal><div class="step-num"><i class="bi bi-bar-chart-line"></i></div><h4>03 · PAINEL</h4><p>Você acompanha tudo no dashboard, de qualquer lugar.</p></div>
+            <div class="step" data-reveal><div class="step-num"><i class="bi bi-bell"></i></div><h4>04 · ALERTA</h4><p>Algo fora do normal? Você é avisado na hora.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section band">
+        <div class="container">
+          <div class="prod-head" data-reveal>
+            <div class="section-head left" style="margin-bottom: 0">
+              <span class="eyebrow">Smart devices</span>
+              <h2 class="section-title">Os dispositivos <span class="grad-text">AquaFlow</span></h2>
+            </div>
+            <a class="btn btn-ghost" href="produtosaquaflow.html">Ver todos os produtos <i class="bi bi-arrow-right"></i></a>
+          </div>
+          <div class="grid-3">
+            <a class="card prod spot tilt" data-spot data-reveal href="produtosaquaflow.html">
+              <div class="prod-pic"><img src="../../storage/images/aquaflow_smart_sensor.png" alt="Smart Sensor" loading="lazy" /></div>
+              <div class="prod-body"><h3>Smart Sensor</h3><p>Sensor inteligente para monitoramento automático de consumo.</p></div>
+            </a>
+            <a class="card prod spot tilt" data-spot data-reveal href="produtosaquaflow.html">
+              <div class="prod-pic"><img src="../../storage/images/aquaflow_leak_guard.png" alt="Leak Guard" loading="lazy" /></div>
+              <div class="prod-body"><h3>Leak Guard</h3><p>Detecta vazamentos e alerta em tempo real.</p></div>
+            </a>
+            <a class="card prod spot tilt" data-spot data-reveal href="produtosaquaflow.html">
+              <div class="prod-pic"><img src="../../storage/images/aquaflow_smart_valve.png" alt="Smart Valve" loading="lazy" /></div>
+              <div class="prod-body"><h3>Smart Valve</h3><p>Uma válvula inteligente controlada por aplicativo.</p></div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="card city spot" data-spot data-reveal>
+            <div class="city-art" aria-hidden="true">
+              <div class="ground"></div>
+              <div class="bld" style="left: 6%; height: 38%"></div>
+              <div class="bld" style="left: 19%; height: 62%"></div>
+              <div class="bld" style="left: 32%; height: 48%"></div>
+              <div class="bld" style="left: 45%; height: 78%"></div>
+              <div class="bld" style="left: 58%; height: 54%"></div>
+              <div class="bld" style="left: 71%; height: 68%"></div>
+              <div class="bld" style="left: 84%; height: 42%"></div>
+              <div class="pipe"></div>
+            </div>
+            <div>
+              <span class="eyebrow left">Experiência interativa</span>
+              <h2 class="section-title">AquaFlow <span class="grad-text">City 3D</span></h2>
+              <p>Explore uma cidade 3D e veja como o AquaFlow acompanha a água em cada construção.</p>
+              <a class="btn btn-primary" href="cidade_3d.html">Entrar na cidade <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-tight" style="padding-bottom: 110px">
+        <div class="container">
+          <div class="cta-card spot" data-spot data-reveal>
+            <div>
+              <h2>Já tem o AquaFlow?</h2>
+              <p>Acesse o dashboard para acompanhar o consumo, seus locais e os alertas.</p>
+            </div>
+            <div class="cta-actions">
+              <a href="../../backend/dashboard/dashboard.php" class="btn btn-white"><i class="bi bi-speedometer2"></i> Acessar dashboard</a>
+              <a href="produtosaquaflow.html" class="btn btn-outline-white">Ver produtos AquaFlow</a>
+            </div>
+          </div>
         </div>
       </section>
     </main>
 
-  
-<script>
-  /* ================= CABEÇALHO: TEMA, MENU MOBILE E PESQUISA ================= */
-  (function () {
-      /* ================= TEMA ================= */
+    <footer class="footer">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <img src="../../storage/images/icone_uva_sem_fundo.png" alt="GrapeDev" />
+            GrapeDev <span>BR</span>
+          </div>
+          <p class="footer-description">Desenvolvendo soluções inteligentes para transformar ideias em tecnologia real.</p>
+        </div>
+        <div>
+          <h3 class="footer-title">Links rápidos</h3>
+          <div class="footer-links">
+            <a href="home.php">Início</a>
+            <a href="sobre_nos.html">Sobre nós</a>
+            <a href="cartao.html">Cartão de Visita</a>
+            <a href="contato.html">Contato</a>
+            <a href="../../backend/dashboard/dashboard.php">Dashboard</a>
+          </div>
+        </div>
+        <div>
+          <h3 class="footer-title">Projetos</h3>
+          <div class="footer-links">
+            <a href="aquaflow.html">AquaFlow</a>
+            <a href="produtosaquaflow.html">Produtos AquaFlow</a>
+            <a href="bemestar.html">Bem-Estar Academy</a>
+            <a href="petcontrol.html">PetControl</a>
+            <a href="catalogo.html">Catálogo</a>
+          </div>
+        </div>
+        <div>
+          <h3 class="footer-title">Sigam-nos</h3>
+          <div class="footer-socials">
+            <a href="#" class="footer-social" title="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="footer-social" title="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="footer-social" title="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+            <a href="#" class="footer-social" title="LinkedIn"><i class="bi bi-linkedin"></i></a>
+          </div>
+          <h3 class="footer-title">Formas de pagamento</h3>
+          <div class="payment-icons">
+            <span class="master">Mastercard</span><span class="visa">VISA</span><span class="amex">AMERICAN EXPRESS</span>
+            <span>ELO</span><span class="hiper">Hipercard</span><span>DISCOVER</span><span class="pix">PIX</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom"><div class="copyright">© 2026 GrapeDev. Todos os direitos reservados.</div></div>
+    </footer>
 
-      const themeButton = document.getElementById("themeButton");
-
-      const body = document.body;
-
-      const savedTheme = localStorage.getItem("grapedev-theme");
-
-      if (savedTheme === "light") {
-        body.classList.add("light");
-      }
-
-      themeButton.addEventListener("click", () => {
-        body.classList.toggle("light");
-
-        const isLight = body.classList.contains("light");
-
-        localStorage.setItem("grapedev-theme", isLight ? "light" : "dark");
-      });
-
-      /* ================= MENU MOBILE ================= */
-
-      const mobileMenu = document.getElementById("mobileMenu");
-
-      const header = document.getElementById("header");
-
-      mobileMenu.addEventListener("click", () => {
-        header.classList.toggle("mobile-open");
-
-        const icon = mobileMenu.querySelector("i");
-
-        if (header.classList.contains("mobile-open")) {
-          icon.classList.remove("bi-list");
-          icon.classList.add("bi-x-lg");
-        } else {
-          icon.classList.remove("bi-x-lg");
-          icon.classList.add("bi-list");
-        }
-      });
-
-  })();
-
+    <script src="../js/grapedev-ui.js"></script>
+    <script>
       (function () {
-        const botao = document.getElementById("searchButton");
-
-        const overlay = document.getElementById("searchOverlay");
-
-        const campo = document.getElementById("searchInput");
-
-        const fecharBotao = document.getElementById("closeSearch");
-
-        const resultados = document.getElementById("searchResults");
-
-        if (!botao || !overlay || !campo || !fecharBotao || !resultados) return;
-
-        const paginas = [
-          [
-            "Início",
-            "Conheça a GrapeDev e nossas soluções digitais.",
-            "home.html",
-          ],
-
-          [
-            "Projetos",
-            "Conheça os projetos desenvolvidos pela GrapeDev.",
-            "projetos.html",
-          ],
-
-          [
-            "AquaFlow",
-            "Sistema inteligente de monitoramento e controle de água.",
-            "aquaflow.html",
-          ],
-
-          [
-            "Sobre nós",
-            "Conheça a equipe e a história da GrapeDev.",
-            "sobre_nos.html",
-          ],
-
-          [
-            "Cartão de Visita",
-            "Conheça o cartão digital da GrapeDev.",
-            "cartao.html",
-          ],
-
-          [
-            "Contato",
-            "Entre em contato com a equipe GrapeDev.",
-            "contato.html",
-          ],
-
-          [
-            "Produtos AquaFlow",
-            "Conheça os produtos e soluções do AquaFlow.",
-            "produtosaquaflow.html",
-          ],
-
-          [
-            "Bem-estar",
-            "Conheça o projeto Bem-estar.",
-            "produtosbemestar.html",
-          ],
-
-          [
-            "PetControl",
-            "Conheça o projeto PetControl.",
-            "produtospetcontrol.html",
-          ],
-
-          ["Dashboard", "Acesse o painel do AquaFlow.", "../backend/dashboard/dashboard.php"],
-
-          [
-            "Nex",
-            "Conheça o Nex, o assistente virtual da GrapeDev.",
-            "nex.html",
-          ],
-        ];
-
-        function escapar(texto) {
-          const div = document.createElement("div");
-
-          div.textContent = texto;
-
-          return div.innerHTML;
+        const bolhas = document.getElementById("bubbles");
+        if (!bolhas || window.GrapeUI.reduzirMovimento) return;
+        for (let i = 0; i < 18; i++) {
+          const b = document.createElement("span");
+          const t = 6 + Math.random() * 22;
+          b.style.width = b.style.height = t + "px";
+          b.style.left = Math.random() * 100 + "%";
+          b.style.animationDuration = 9 + Math.random() * 12 + "s";
+          b.style.animationDelay = -Math.random() * 20 + "s";
+          bolhas.appendChild(b);
         }
-
-        function mostrarResultados() {
-          const termo = campo.value.trim().toLowerCase();
-
-          resultados.innerHTML = "";
-
-          if (!termo) {
-            resultados.innerHTML =
-              '<div class="search-empty">Digite algo para pesquisar no site.</div>';
-
-            return;
-          }
-
-          const encontrados = paginas.filter(function (pagina) {
-            return (
-              pagina[0].toLowerCase().includes(termo) ||
-              pagina[1].toLowerCase().includes(termo)
-            );
-          });
-
-          if (!encontrados.length) {
-            resultados.innerHTML =
-              '<div class="search-empty">Nenhum resultado encontrado para "' +
-              escapar(campo.value) +
-              '".</div>';
-
-            return;
-          }
-
-          encontrados.forEach(function (pagina) {
-            const link = document.createElement("a");
-
-            link.className = "search-result";
-
-            link.href = pagina[2];
-
-            const titulo = document.createElement("strong");
-
-            titulo.textContent = pagina[0];
-
-            const descricao = document.createElement("span");
-
-            descricao.textContent = pagina[1];
-
-            link.appendChild(titulo);
-
-            link.appendChild(descricao);
-
-            resultados.appendChild(link);
-          });
-        }
-
-        function abrir() {
-          overlay.classList.add("active");
-
-          document.body.style.overflow = "hidden";
-
-          campo.value = "";
-
-          mostrarResultados();
-
-          setTimeout(function () {
-            campo.focus();
-          }, 100);
-        }
-
-        function fechar() {
-          overlay.classList.remove("active");
-
-          document.body.style.overflow = "";
-
-          campo.value = "";
-
-          resultados.innerHTML = "";
-        }
-
-        botao.addEventListener("click", abrir);
-
-        fecharBotao.addEventListener("click", fechar);
-
-        campo.addEventListener("input", mostrarResultados);
-
-        overlay.addEventListener("click", function (evento) {
-          if (evento.target === overlay) {
-            fechar();
-          }
-        });
-
-        document.addEventListener("keydown", function (evento) {
-          if (evento.key === "Escape" && overlay.classList.contains("active")) {
-            fechar();
-          }
-        });
       })();
-
-</script>
-</body>
+    </script>
+      <script src="../js/loja.js?v=3"></script>
+    <script src="../js/tema.js?v=1"></script>
+  </body>
 </html>

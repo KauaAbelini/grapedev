@@ -5945,7 +5945,7 @@ function updateComponentCard(component) {
     if(activeLeaks.size){
         const leakingName=Array.from(activeLeaks).map(k=>environmentPoints[currentEnvironment][k]?.label).includes(component.name);
         if(leakingName){
-            html += `<div class="loss-card"><strong>⚠ Vazamento ativo</strong><br>
+            html += `<div class="loss-card"><strong>Vazamento ativo</strong><br>
             <span>${rate.toFixed(2)} L/min sendo perdido</span></div>`;
         }
     }

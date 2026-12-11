@@ -1,1569 +1,306 @@
 <!doctype html>
 <html lang="pt-BR">
-
-<head>
-
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#030614" />
     <title>Produtos AquaFlow | GrapeDev</title>
-
-    <link rel="icon" href="fotos/favicon-32x32.png" type="image/png">
-
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-
-    <link
-        rel="stylesheet"
-        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
-    >
-
-
-<link
-    rel="stylesheet"
-    href="/grapedev/nex/assets/nex-jarvis.css"
->
-
-<script
-    src="/grapedev/nex/assets/nex-jarvis.js"
-    defer
-></script>
-
+    <link rel="icon" href="../../storage/images/icone_uva_sem_fundo.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;500;600;700;800;900&family=Orbitron:wght@500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="../css/grapedev-ui.css" />
+    <link rel="stylesheet" href="/grapedev/nex/assets/nex-jarvis.css" />
+    <script src="/grapedev/nex/assets/nex-jarvis.js" defer></script>
     <style>
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        :root {
-            --bg: #020817;
-            --text: #ffffff;
-            --muted: #aab4c7;
-            --nav: #c2c9d7;
-            --border: #2879ff55;
-
-            --purple: #8d35ff;
-            --purple-light: #c084fc;
-
-            --blue: #27cfff;
-            --card: linear-gradient(145deg, #071b38, #050d20);
-        }
-
-        body {
-            background: var(--bg);
-            color: var(--text);
-
-            font-family: 'Nunito', sans-serif;
-
-            overflow-x: hidden;
-
-            transition:
-                background .35s ease,
-                color .35s ease;
-        }
-
-        body::before {
-            content: "";
-
-            position: fixed;
-            inset: 0;
-
-            pointer-events: none;
-
-            opacity: .32;
-
-            background-image:
-                linear-gradient(#1677ff0b 1px, transparent 1px),
-                linear-gradient(90deg, #1677ff0b 1px, transparent 1px);
-
-            background-size: 70px 70px;
-
-            z-index: -1;
-        }
-
-        a {
-            text-decoration: none;
-            color: inherit;
-        }
-
-        /* =========================
-           LIGHT MODE
-        ========================= */
-
-        body.light {
-            --bg: #f3f7fc;
-            --text: #111827;
-            --muted: #526174;
-            --nav: #465266;
-            --border: rgba(73,80,220,.25);
-
-            background:
-                radial-gradient(
-                    circle at 15% 20%,
-                    rgba(115,62,220,.08),
-                    transparent 30%
-                ),
-                #f3f7fc;
-        }
-
-        body.light::before {
-            opacity: .18;
-
-            background-image:
-                linear-gradient(#6d35b80d 1px, transparent 1px),
-                linear-gradient(90deg, #6d35b80d 1px, transparent 1px);
-        }
-
-        /* =========================
-           MAIN
-        ========================= */
-
-        main {
-            width: 92%;
-
-            max-width: 1400px;
-
-            margin: auto;
-        }
-
-        /* =========================
-           INTRO
-        ========================= */
-
-        .intro {
-            padding: 55px 0 28px;
-
-            display: grid;
-
-            grid-template-columns: 42% 58%;
-
-            align-items: center;
-        }
-
-        .intro .eyebrow {
-            font-size: 11px;
-
-            letter-spacing: .18em;
-
-            color: var(--blue);
-
-            font-weight: 800;
-
-            margin-bottom: 14px;
-        }
-
-        .intro h1 {
-            font:
-                400 clamp(48px, 5vw, 76px)/.88
-                'Bebas Neue';
-
-            letter-spacing: .03em;
-        }
-
-        .intro h1 span {
-            background:
-                linear-gradient(
-                    100deg,
-                    #eefaff,
-                    #1dc8ff 55%,
-                    #813bff
-                );
-
-            -webkit-background-clip: text;
-
-            background-clip: text;
-
-            color: transparent;
-        }
-
-        .intro p {
-            color: var(--muted);
-
-            font-size: 13px;
-
-            line-height: 1.7;
-
-            max-width: 610px;
-
-            margin-top: 16px;
-        }
-
-        /* =========================
-           IMAGEM
-        ========================= */
-
-        .device-show {
-            height: 235px;
-
-            display: flex;
-
-            justify-content: center;
-
-            align-items: center;
-        }
-
-        .device-show img {
-            width: 100%;
-            height: 100%;
-
-            object-fit: contain;
-
-            filter:
-                drop-shadow(0 0 35px #007cff33);
-        }
-
-        /* =========================
-           SEÇÃO
-        ========================= */
-
-        .section {
-            padding: 28px 0 75px;
-        }
-
-        .heading {
-            display: flex;
-
-            justify-content: space-between;
-
-            align-items: end;
-
-            margin-bottom: 22px;
-        }
-
-        .heading h2 {
-            font:
-                400 42px
-                'Bebas Neue';
-
-            letter-spacing: .04em;
-        }
-
-        .heading p {
-            max-width: 570px;
-
-            text-align: right;
-
-            color: #8794aa;
-
-            font-size: 11px;
-
-            line-height: 1.65;
-        }
-
-        /* =========================
-           PRODUTOS
-        ========================= */
-
-        .grid {
-            display: grid;
-
-            grid-template-columns:
-                repeat(8, 1fr);
-
-            gap: 15px;
-        }
-
-        .card {
-            min-width: 0;
-
-            background: var(--card);
-
-            border: 1px solid #168cffaa;
-
-            border-radius: 13px;
-
-            padding: 12px 10px 11px;
-
-            box-shadow:
-                inset 0 0 20px #078cff0b;
-
-            transition: .25s;
-        }
-
-        .card:hover {
-            transform: translateY(-6px);
-
-            box-shadow:
-                0 15px 35px #0007;
-
-            border-color: #35cfff;
-        }
-
-        .pic {
-            height: 100px;
-
-            display: grid;
-
-            place-items: center;
-        }
-
-        .pic img {
-            height: 100px;
-            width: auto;
-            max-width: 100%;
-
-            object-fit: contain;
-
-            filter:
-                drop-shadow(0 7px 12px #008cff33);
-        }
-
-        .card h3 {
-            font-size: 12px;
-
-            margin-top: 8px;
-        }
-
-        .card p {
-            font-size: 8px;
-
-            line-height: 1.45;
-
-            color: #aeb8c9;
-
-            min-height: 44px;
-
-            margin: 6px 0 9px;
-        }
-
-        .price {
-            font-size: 11px;
-
-            font-weight: 800;
-
-            margin-bottom: 8px;
-        }
-
-        .buy {
-            display: block;
-
-            text-align: center;
-
-            border: 1px solid #385cff;
-
-            border-radius: 14px;
-
-            padding: 7px 4px;
-
-            color: #d8ddff;
-
-            font-size: 9px;
-
-            font-weight: 800;
-
-            transition: .3s;
-        }
-
-        .buy:hover {
-            background: #385cff;
-
-            color: white;
-        }
-
-        /* =========================
-           FOOTER
-        ========================= */
-
-        footer {
-            border-top: 1px solid #ffffff12;
-
-            padding: 20px 0;
-
-            color: #66738a;
-
-            font-size: 9px;
-
-            letter-spacing: .13em;
-
-            display: flex;
-
-            justify-content: space-between;
-        }
-
-        /* =========================
-           RESPONSIVO
-        ========================= */
-
-        @media(max-width: 1100px) {
-
-            .intro {
-                grid-template-columns: 1fr;
-            }
-
-            .device-show {
-                height: 260px;
-            }
-
-            .grid {
-                grid-template-columns:
-                    repeat(4, 1fr);
-            }
-
-            .heading {
-                align-items: start;
-
-                gap: 15px;
-
-                flex-direction: column;
-            }
-
-            .heading p {
-                text-align: left;
-            }
-
-        }
-
-        @media(max-width: 650px) {
-
-            .intro {
-                padding-top: 45px;
-            }
-
-            .intro h1 {
-                font-size: 55px;
-            }
-
-            .device-show {
-                height: 220px;
-            }
-
-            .grid {
-                grid-template-columns:
-                    repeat(2, 1fr);
-            }
-
-            .card p {
-                min-height: 55px;
-            }
-
-            footer {
-                gap: 10px;
-
-                flex-direction: column;
-            }
-
-        }
-
-    </style>
-
-
-<style>
-      /* ================= CABEÇALHO PADRÃO (igual à página inicial) ================= */
-      .header {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 92px;
-        padding: 0 6%;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        z-index: 100;
-      }
-
-      .logo {
-        display: flex;
-        align-items: center;
-        gap: 9px;
-        text-decoration: none;
-        color: #fff;
-      }
-
-      .logo-grape {
-        width: 38px;
-        height: 42px;
-        object-fit: contain;
-        filter: drop-shadow(0 0 8px rgba(145, 55, 255, 0.7));
-      }
-
-      .logo-text {
-        font-size: 20px;
-        font-weight: 900;
-        letter-spacing: -0.7px;
-      }
-
-      body.light .logo {
-        color: #24152f;
-      }
-      .menu {
-        display: flex;
-        align-items: center;
-        gap: 30px;
-      }
-
-      .menu a {
-        position: relative;
-
-        color: #c9c6d5;
-
-        font-family: "Nunito", sans-serif;
-        font-size: 12px;
-        font-weight: 800;
-
-        letter-spacing: 2px;
-        text-transform: uppercase;
-        text-decoration: none;
-        white-space: nowrap;
-
-        transition: color 0.25s ease;
-      }
-
-      /* Linha roxa invisível (início) */
-      .menu a::after {
-        content: "";
-
-        position: absolute;
-
-        left: 0;
-        bottom: -8px;
-
-        width: 0;
-        height: 2px;
-
-        background: #963cff;
-
-        box-shadow: 0 0 10px rgba(150, 60, 255, 0.5);
-
-        transition: width 0.25s ease;
-      }
-
-      /* Efeito ao passar o mouse (hover) e no link ativo */
-      .menu a:hover,
-      .menu a.active {
-        color: #ffffff;
-      }
-
-      /* Animação da linha expandindo para 100% */
-      .menu a:hover::after,
-      .menu a.active::after {
-        width: 100%;
-      }
-
-      /* Suporte ao Modo Claro (Light Mode) */
-      body.light .menu a {
-        color: #574d61;
-      }
-
-      body.light .menu a:hover,
-      body.light .menu a.active {
-        color: #7022ca;
-      }
-
-      .header-actions {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-      }
-
-      .search {
-        width: 32px;
-        height: 40px;
-        border: 0;
-        background: none;
-        color: #d5d1df;
-        font-size: 19px;
-        cursor: pointer;
-      }
-
-      .search:hover {
-        color: #a744ff;
-      }
-
-      .login {
-        width: 82px;
-        height: 40px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        border: 1px solid #7620d5;
-        border-radius: 10px;
-        color: #ddd8e7;
-        text-decoration: none;
-        font-size: 12px;
-        font-weight: 800;
-        transition: 0.25s;
-      }
-
-      .login:hover {
-        border-color: #a744ff;
-        box-shadow: 0 0 20px rgba(150, 60, 255, 0.25);
-      }
-
-      body.light .login {
-        color: #5c496c;
-      }
-
-      .nex-button {
-        height: 40px;
-
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 7px;
-
-        padding: 0 14px;
-
-        border: 1px solid rgba(167, 68, 255, 0.55);
-        border-radius: 10px;
-
-        background: linear-gradient(
-          135deg,
-          rgba(126, 37, 230, 0.18),
-          rgba(72, 20, 130, 0.1)
-        );
-
-        color: #d8b5ff;
-
-        text-decoration: none;
-
-        font-size: 11px;
-        font-weight: 900;
-
-        box-shadow: 0 0 15px rgba(150, 60, 255, 0.08);
-
-        transition: 0.25s ease;
-      }
-
-      .nex-button i {
-        font-size: 14px;
-        color: #b45cff;
-        transition: 0.25s ease;
-      }
-
-      .nex-button:hover {
-        transform: translateY(-2px);
-
-        border-color: #a744ff;
-
-        color: #fff;
-
-        background: linear-gradient(
-          135deg,
-          rgba(126, 37, 230, 0.35),
-          rgba(72, 20, 130, 0.2)
-        );
-
-        box-shadow: 0 0 22px rgba(150, 60, 255, 0.25);
-      }
-
-      .nex-button:hover i {
-        color: #d38cff;
-        transform: rotate(8deg) scale(1.1);
-      }
-
-      body.light .nex-button {
-        color: #7022ca;
-        border-color: rgba(112, 34, 202, 0.3);
-        background: rgba(112, 34, 202, 0.06);
-      }
-
-      body.light .nex-button i {
-        color: #7022ca;
-      }
-
-      body.light .nex-button:hover {
-        color: #fff;
-        background: #7022ca;
-        border-color: #7022ca;
-      }
-
-      body.light .nex-button:hover i {
-        color: #fff;
-      }
-
-      .theme-button {
-        width: 40px;
-        height: 40px;
-        border: none;
-        border-radius: 10px;
-        background: linear-gradient(145deg, #6c18d8, #4b0ba8);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        cursor: pointer;
-        box-shadow: 0 7px 20px rgba(78, 16, 170, 0.28);
-        transition: 0.25s;
-      }
-
-      .theme-button:hover {
-        transform: translateY(-2px);
-      }
-
-      .theme-button img {
-        width: 24px;
-        height: 24px;
-        object-fit: contain;
-        filter: brightness(0) invert(1);
-      }
-
-      .mobile-menu {
-        display: none;
-        width: 40px;
-        height: 40px;
-        border: 1px solid #7620d5;
-        border-radius: 10px;
-        background: transparent;
-        color: white;
-        font-size: 20px;
-        cursor: pointer;
-      }
-
-      @media (max-width: 1200px) {
-        .header { padding: 0 4%; }
-        .menu { gap: 20px; }
-      }
-
-      @media (max-width: 900px) {
-        .menu { display: none; }
-        .mobile-menu { display: flex; align-items: center; justify-content: center; }
-        .header-actions { gap: 8px; }
-        .mobile-menu.open { background: #7021e8; }
-        .header.mobile-open .menu {
-          position: absolute; top: 78px; left: 20px; right: 20px;
-          width: auto; height: auto; transform: none;
-          display: flex; flex-direction: column; align-items: flex-start; gap: 0;
-          padding: 15px;
-          border: 1px solid rgba(145, 55, 255, 0.25); border-radius: 14px;
-          background: rgba(10, 6, 20, 0.96); backdrop-filter: blur(20px);
-        }
-        .header.mobile-open .menu a { width: 100%; padding: 14px; }
-        .header.mobile-open .menu a.active::after { display: none; }
-      }
-
-      @media (max-width: 600px) {
-        .header { height: 75px; padding: 0 20px; }
-        .logo-text { font-size: 18px; }
-        .logo-grape { width: 34px; height: 36px; }
-        .search { display: flex !important; }
-        .login { width: 70px; height: 36px; }
-        .nex-button { width: 36px; height: 36px; padding: 0; }
-        .nex-button span { display: none; }
-        .nex-button i { font-size: 16px; }
-        .theme-button { width: 36px; height: 36px; }
-        .mobile-menu { width: 36px; height: 36px; }
-      }
-
-      /* ================= PESQUISA ================= */
-
-      .search-overlay {
-        position: fixed;
-        inset: 0;
-        z-index: 99999;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        padding: 120px 20px 40px;
-        background: rgba(3, 2, 10, 0.88);
-        backdrop-filter: blur(18px);
-        opacity: 0;
-        visibility: hidden;
-        pointer-events: none;
-        transition: 0.25s ease;
-      }
-
-      .search-overlay.active {
-        opacity: 1;
-        visibility: visible;
-        pointer-events: auto;
-      }
-
-      .search-box {
-        width: min(720px, 100%);
-        height: 58px;
-        display: flex;
-        align-items: center;
-        gap: 14px;
-        padding: 0 16px;
-        border: 1px solid #7620d5;
-        border-radius: 14px;
-        background: #100b1b;
-        box-shadow: 0 0 35px rgba(130, 45, 255, 0.2);
-      }
-
-      .search-box > i {
-        color: #a744ff;
-        font-size: 20px;
-      }
-
-      .search-box input {
-        flex: 1;
-        border: 0;
-        outline: 0;
-        background: transparent;
-        color: #fff;
-        font:
-          700 15px Nunito,
-          sans-serif;
-      }
-
-      .search-box input::placeholder {
-        color: #888195;
-      }
-
-      .search-box button {
-        width: 38px;
-        height: 38px;
-        border: 0;
-        border-radius: 9px;
-        background: transparent;
-        color: #aaa3b5;
-        cursor: pointer;
-        font-size: 17px;
-      }
-
-      .search-box button:hover {
-        color: #fff;
-        background: rgba(255, 255, 255, 0.06);
-      }
-
-      .search-results {
-        width: min(720px, 100%);
-        margin-top: 14px;
-        display: flex;
-        flex-direction: column;
-        gap: 9px;
-        max-height: 65vh;
-        overflow: auto;
-      }
-
-      .search-result {
-        display: flex;
-        flex-direction: column;
-        gap: 5px;
-        padding: 16px 18px;
-        border: 1px solid rgba(150, 68, 255, 0.25);
-        border-radius: 12px;
-        background: rgba(16, 11, 27, 0.94);
-        color: #fff;
-        text-decoration: none;
-        transition: 0.2s;
-      }
-
-      .search-result:hover {
-        border-color: #913bff;
-        transform: translateY(-2px);
-      }
-
-      .search-result strong {
-        font-size: 14px;
-        color: #c47cff;
-      }
-
-      .search-result span {
-        font-size: 12px;
-        color: #aaa3b5;
-        line-height: 1.4;
-      }
-
-      .search-empty {
-        padding: 20px;
-        text-align: center;
-        color: #aaa3b5;
-        font-size: 13px;
-        border: 1px solid rgba(150, 68, 255, 0.2);
-        border-radius: 12px;
-        background: rgba(16, 11, 27, 0.8);
-      }
-
-      body.light .search-overlay {
-        background: rgba(245, 241, 250, 0.88);
-      }
-
-      body.light .search-box,
-      body.light .search-result {
-        background: #fff;
-        color: #24152f;
-      }
-
-      body.light .search-box input {
-        color: #24152f;
-      }
-
-      body.light .search-result span {
-        color: #675b70;
-      }
-
-      body.light .search-empty {
-        background: #fff;
-        color: #675b70;
-      }
-
-      @media (max-width: 600px) {
-        .search {
-          display: flex !important;
-        }
-
-        .search-overlay {
-          padding: 90px 15px 25px;
-        }
-
-        .search-box {
-          height: 54px;
-        }
-
-        .search-results {
-          max-height: 70vh;
-        }
-      }
-
-      .search-box input { width: auto; padding: 0; border-radius: 0; box-shadow: none !important; }
-
-      /* nesta página o cabeçalho fica no fluxo, sem sobrepor o conteúdo */
-      .header { position: relative; }
-
+      .pa-hero { position: relative; overflow: hidden; padding: calc(var(--header-h) + 60px) 0 90px; }
+      .pa-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 60px; }
+      .pa-title { margin: 20px 0 6px; font-size: clamp(56px, 6vw, 96px); }
+      .pa-hero .lead { margin: 20px 0 30px; }
+      .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
+      .pa-show { position: relative; padding: 18px; border-radius: 28px; transform: perspective(1200px) rotateY(-6deg); transition: transform 0.25s ease; }
+      .pa-show img { display: block; width: 100%; border-radius: 18px; }
+      .pa-show::selection { background: none; }
+      .pa-glow { position: absolute; inset: 10% 5%; z-index: -2; border-radius: 50%; background: radial-gradient(circle, rgba(var(--a-rgb), 0.45), transparent 65%); filter: blur(40px); }
+
+      .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 34px; }
+      .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+      .filter { height: 40px; padding: 0 16px; border: 1px solid var(--border); border-radius: 30px; background: var(--surface); color: var(--muted); font-size: 12px; font-weight: 800; cursor: pointer; transition: 0.2s ease; }
+      .filter:hover { color: var(--text); border-color: var(--border-strong); }
+      .filter.active { color: #fff; border-color: transparent; background: var(--grad-btn); box-shadow: 0 8px 24px rgba(var(--a-rgb), 0.4); }
+      .count { color: var(--muted); font-family: var(--font-mono); font-size: 12px; }
+
+      .products { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+      .product { display: flex; flex-direction: column; overflow: hidden; transition: transform 0.2s ease, opacity 0.3s ease; }
+      .product.hide { display: none; }
+      .p-pic { position: relative; display: grid; place-items: center; height: 230px; padding: 18px; background: radial-gradient(circle at 50% 62%, rgba(var(--a-rgb), 0.32), transparent 65%); }
+      .p-pic img { width: 100%; height: 190px; object-fit: contain; filter: drop-shadow(0 18px 30px rgba(var(--a-rgb), 0.55)); transition: transform 0.5s ease; }
+      .product:hover .p-pic img { transform: scale(1.08) translateY(-6px); }
+      .p-tag { position: absolute; top: 14px; left: 14px; padding: 5px 10px; border-radius: 20px; background: rgba(var(--a-rgb), 0.2); border: 1px solid rgba(var(--a-rgb), 0.4); color: #a9e4ff; font-family: var(--font-tech); font-size: 8px; letter-spacing: 1.4px; }
+      body.light .p-tag { color: var(--a3); }
+      .p-body { display: flex; flex: 1; flex-direction: column; padding: 4px 22px 22px; }
+      .p-body h3 { font-family: var(--font-tech); font-size: 15px; letter-spacing: 0.5px; }
+      .p-body p { flex: 1; margin: 8px 0 18px; color: var(--muted); font-size: 13px; line-height: 1.6; }
+      .p-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+      .price { font-family: var(--font-tech); font-size: 18px; font-weight: 900; color: var(--text); }
+      .price small { display: block; color: var(--muted); font-family: "Nunito", sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+      .buy { height: 42px; padding: 0 16px; }
+
+      .perks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+      .perk { display: flex; align-items: center; gap: 16px; padding: 22px; }
+      .perk h4 { font-family: var(--font-tech); font-size: 12px; letter-spacing: 0.8px; }
+      .perk p { margin-top: 4px; color: var(--muted); font-size: 13px; }
+
+      @media (max-width: 1100px) { .products { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+      @media (max-width: 900px) { .pa-grid { grid-template-columns: 1fr; } .pa-show { transform: none; } .perks { grid-template-columns: 1fr; } }
+      @media (max-width: 560px) { .products { grid-template-columns: 1fr; } .toolbar { flex-direction: column; align-items: flex-start; } }
 </style>
-</head>
-
-
-<body>
-
-
+      <link rel="stylesheet" href="../css/loja.css?v=3" />
+    <link rel="stylesheet" href="../css/mobile.css?v=1" />
+  </head>
+  <body class="accent-aqua">
+    <div class="page-bg" aria-hidden="true"></div>
     <header class="header" id="header">
-      <a href="home.html" class="logo">
-        <img
-          src="../../storage/images/icone_uva_sem_fundo.png"
-          class="logo-grape"
-          alt="GrapeDev"
-        />
-
-        <span class="logo-text"> GrapeDev </span>
+      <a href="home.php" class="logo">
+        <img src="../../storage/images/icone_uva_sem_fundo.png" class="logo-grape" alt="GrapeDev" />
+        <span class="logo-text">GrapeDev</span>
       </a>
 
       <nav class="menu">
-        <a href="home.html"> Início </a>
-
-        <a class="active" href="projetos.html"> Projetos </a>
-
-        <a href="sobre_nos.html"> Sobre nós </a>
-
-        <a href="cartao.html"> Cartão de Visita </a>
-
-        <a href="contato.html"> Contato </a>
+        <a href="home.php">Início</a>
+        <a href="aquaflow.html" class="active">AquaFlow</a>
+        <a href="sobre_nos.html">Sobre nós</a>
+        <a href="cartao.html">Cartão de Visita</a>
+        <a href="contato.html">Contato</a>
       </nav>
 
       <div class="header-actions">
-        <button
-          class="search"
-          id="searchButton"
-          type="button"
-          aria-label="Abrir pesquisa"
-        >
-          <i class="bi bi-search"></i>
+        <button class="search" id="searchButton" type="button" aria-label="Abrir pesquisa"><i class="bi bi-search"></i></button>
+        <a href="nex.html" class="nex-button" title="Ir para o Nex"><i class="bi bi-stars"></i><span>Nex</span></a>
+        <a href="../../backend/auth/login.php" class="login">Login</a>
+        <button class="theme-button" id="themeButton" type="button" aria-label="Alternar tema">
+          <img src="../../storage/images/icone_uva_sem_fundo.png" alt="" />
         </button>
-
-        <!-- ================= NEX ================= -->
-
-        <a href="nex.html" class="nex-button" title="Ir para o Nex">
-          <i class="bi bi-stars"></i>
-          <span>Nex</span>
-        </a>
-
-        <a href="../../backend/auth/login.php" class="login"> Login </a>
-
-        <button class="theme-button" id="themeButton">
-          <img src="../../storage/images/icone_uva_sem_fundo.png" alt="Tema" />
-        </button>
-
-        <button class="mobile-menu" id="mobileMenu">
-          <i class="bi bi-list"></i>
-        </button>
+        <button class="mobile-menu" id="mobileMenu" type="button" aria-label="Abrir menu"><i class="bi bi-list"></i></button>
       </div>
     </header>
 
     <div class="search-overlay" id="searchOverlay">
       <div class="search-box">
         <i class="bi bi-search"></i>
-
-        <input
-          type="search"
-          id="searchInput"
-          placeholder="Pesquisar no site..."
-          autocomplete="off"
-        />
-
-        <button type="button" id="closeSearch" aria-label="Fechar pesquisa">
-          <i class="bi bi-x-lg"></i>
-        </button>
+        <input type="search" id="searchInput" placeholder="Pesquisar no site..." autocomplete="off" />
+        <button type="button" id="closeSearch" aria-label="Fechar pesquisa"><i class="bi bi-x-lg"></i></button>
       </div>
-
       <div class="search-results" id="searchResults"></div>
     </div>
 
-
-
-    <!-- =========================
-         CONTEÚDO
-    ========================= -->
-
     <main>
+      <section class="pa-hero">
+        <div class="grid-reveal" data-spot aria-hidden="true"></div>
+        <div class="container pa-grid">
+          <div class="hero-in">
+            <span class="badge"><span class="pulse-dot"></span> Produtos AquaFlow</span>
+            <h1 class="display pa-title">Soluções inteligentes<br /><span class="title-grad">para um futuro sustentável.</span></h1>
+            <p class="lead">
+              Equipamentos e dispositivos de última geração que trabalham juntos para
+              monitorar, controlar e otimizar o consumo de água, com mais eficiência,
+              economia e sustentabilidade.
+            </p>
+            <div class="btn-row">
+              <a href="#produtos" class="btn btn-primary">Ver produtos <i class="bi bi-arrow-down"></i></a>
+              <a href="aquaflow.html" class="btn btn-ghost"><i class="bi bi-droplet-half"></i> Conhecer o AquaFlow</a>
+            </div>
+          </div>
+          <div class="hero-in">
+            <div class="pa-show card spot tilt" data-spot>
+              <div class="pa-glow"></div>
+              <img src="../../storage/images/aquaflow_imagem.png" alt="Painel AquaFlow" />
+            </div>
+          </div>
+        </div>
+      </section>
 
+      <section class="section" id="produtos" style="padding-top: 40px">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <span class="eyebrow">Smart devices</span>
+            <h2 class="section-title">Tecnologia em <span class="grad-text">cada gota.</span></h2>
+            <p>Dispositivos conectados para transformar o monitoramento da água em uma experiência inteligente.</p>
+          </div>
 
-        <section class="intro">
+          <div class="toolbar" data-reveal>
+            <div class="filters" role="tablist" aria-label="Filtrar produtos">
+              <button class="filter active" data-filter="todos" type="button">Todos</button>
+              <button class="filter" data-filter="medicao" type="button">Medição</button>
+              <button class="filter" data-filter="controle" type="button">Controle</button>
+              <button class="filter" data-filter="seguranca" type="button">Segurança</button>
+            </div>
+            <span class="count" id="countLabel">8 produtos</span>
+          </div>
 
+          <div class="products" id="productGrid">
+            <article class="card product spot" data-spot data-reveal data-cat="medicao">
+              <div class="p-pic"><span class="p-tag">MEDIÇÃO</span><img src="../../storage/images/aquaflow_smart_sensor.png" alt="Smart Sensor" loading="lazy" /></div>
+              <div class="p-body">
+                <h3>Smart Sensor</h3>
+                <p>Sensor inteligente para monitoramento automático de consumo.</p>
+                <div class="p-foot"><div class="price">R$ 149,90</div><a class="btn btn-primary buy" href="../../backend/auth/login.php">Comprar</a></div>
+              </div>
+            </article>
+            <article class="card product spot" data-spot data-reveal data-cat="medicao">
+              <div class="p-pic"><span class="p-tag">MEDIÇÃO</span><img src="../../storage/images/aquaflow_digital_meter.png" alt="Digital Meter" loading="lazy" /></div>
+              <div class="p-body">
+                <h3>Digital Meter</h3>
+                <p>Controle preciso do uso de água com tecnologia moderna.</p>
+                <div class="p-foot"><div class="price">R$ 229,90</div><a class="btn btn-primary buy" href="../../backend/auth/login.php">Comprar</a></div>
+              </div>
+            </article>
+            <article class="card product spot" data-spot data-reveal data-cat="medicao">
+              <div class="p-pic"><span class="p-tag">SOFTWARE</span><img src="../../storage/images/aquaflow_analytics_dashboard.png" alt="Analytics Dashboard" loading="lazy" /></div>
+              <div class="p-body">
+                <h3>Analytics Dashboard</h3>
+                <p>Painel avançado para análise completa do consumo.</p>
+                <div class="p-foot"><div class="price">R$ 99,90</div><a class="btn btn-primary buy" href="../../backend/auth/login.php">Comprar</a></div>
+              </div>
+            </article>
+            <article class="card product spot" data-spot data-reveal data-cat="controle">
+              <div class="p-pic"><span class="p-tag">CONTROLE</span><img src="../../storage/images/aquaflow_smart_valve.png" alt="Smart Valve" loading="lazy" /></div>
+              <div class="p-body">
+                <h3>Smart Valve</h3>
+                <p>Uma válvula inteligente controlada por aplicativo.</p>
+                <div class="p-foot"><div class="price">R$ 299,90</div><a class="btn btn-primary buy" href="../../backend/auth/login.php">Comprar</a></div>
+              </div>
+            </article>
+            <article class="card product spot" data-spot data-reveal data-cat="seguranca">
+              <div class="p-pic"><span class="p-tag">SEGURANÇA</span><img src="../../storage/images/aquaflow_leak_guard.png" alt="Leak Guard" loading="lazy" /></div>
+              <div class="p-body">
+                <h3>Leak Guard</h3>
+                <p>Detecta vazamentos e alerta em tempo real.</p>
+                <div class="p-foot"><div class="price">R$ 179,90</div><a class="btn btn-primary buy" href="../../backend/auth/login.php">Comprar</a></div>
+              </div>
+            </article>
+            <article class="card product spot" data-spot data-reveal data-cat="controle">
+              <div class="p-pic"><span class="p-tag">CONEXÃO</span><img src="../../storage/images/aquaflow_gateway.png" alt="Gateway" loading="lazy" /></div>
+              <div class="p-body">
+                <h3>Gateway</h3>
+                <p>Conecta todos os dispositivos ao sistema.</p>
+                <div class="p-foot"><div class="price">R$ 249,90</div><a class="btn btn-primary buy" href="../../backend/auth/login.php">Comprar</a></div>
+              </div>
+            </article>
+            <article class="card product spot" data-spot data-reveal data-cat="seguranca">
+              <div class="p-pic"><span class="p-tag">ENERGIA</span><img src="../../storage/images/aquaflow_power_backup.png" alt="Power Backup" loading="lazy" /></div>
+              <div class="p-body">
+                <h3>Power Backup</h3>
+                <p>Mantém o sistema ativo mesmo sem energia.</p>
+                <div class="p-foot"><div class="price">R$ 199,90</div><a class="btn btn-primary buy" href="../../backend/auth/login.php">Comprar</a></div>
+              </div>
+            </article>
+            <article class="card product spot" data-spot data-reveal data-cat="controle">
+              <div class="p-pic"><span class="p-tag">CONTROLE</span><img src="../../storage/images/aquaflow_smart_controller.png" alt="Smart Controller" loading="lazy" /></div>
+              <div class="p-body">
+                <h3>Smart Controller</h3>
+                <p>Controle total na palma da sua mão.</p>
+                <div class="p-foot"><div class="price">R$ 279,90</div><a class="btn btn-primary buy" href="../../backend/auth/login.php">Comprar</a></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-tight">
+        <div class="container perks">
+          <div class="card perk spot" data-spot data-reveal><div class="icon-box"><i class="bi bi-plug"></i></div><div><h4>TUDO CONECTADO</h4><p>Os dispositivos conversam entre si pelo Gateway.</p></div></div>
+          <div class="card perk spot" data-spot data-reveal><div class="icon-box"><i class="bi bi-phone"></i></div><div><h4>CONTROLE NO APP</h4><p>Acompanhe e controle tudo pelo dashboard.</p></div></div>
+          <div class="card perk spot" data-spot data-reveal><div class="icon-box"><i class="bi bi-recycle"></i></div><div><h4>MENOS DESPERDÍCIO</h4><p>Economia e sustentabilidade no dia a dia.</p></div></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="cta-card spot" data-spot data-reveal>
             <div>
-
-                <div class="eyebrow">
-                    // PRODUTOS AQUAFLOW
-                </div>
-
-                <h1>
-
-                    Soluções inteligentes
-
-                    <br>
-
-                    <span>
-                        para um futuro sustentável.
-                    </span>
-
-                </h1>
-
-                <p>
-                    Equipamentos e dispositivos de última geração
-                    que trabalham juntos para monitorar, controlar
-                    e otimizar o consumo de água, com mais eficiência,
-                    economia e sustentabilidade.
-                </p>
-
+              <h2>Ficou com alguma dúvida?</h2>
+              <p>Fale com a equipe GrapeDev ou pergunte ao Nex qual dispositivo combina com você.</p>
             </div>
-
-
-            <div class="device-show">
-
-                <img
-                    src="../../storage/images/foto encima projeto.png"
-                    alt="Painel AquaFlow"
-                >
-
+            <div class="cta-actions">
+              <a href="contato.html" class="btn btn-white">Falar com a GrapeDev <i class="bi bi-arrow-right"></i></a>
+              <a href="nex.html" class="btn btn-outline-white"><i class="bi bi-stars"></i> Perguntar ao Nex</a>
             </div>
-
-        </section>
-
-
-        <section class="section">
-
-
-            <div class="heading">
-
-                <div>
-
-                    <div
-                        class="eyebrow"
-                        style="
-                            color:#27cfff;
-                            font-size:11px;
-                            font-weight:800;
-                            letter-spacing:.18em;
-                            margin-bottom:8px;
-                        "
-                    >
-                        SMART DEVICES
-                    </div>
-
-                    <h2>
-                        TECNOLOGIA EM CADA GOTA.
-                    </h2>
-
-                </div>
-
-
-                <p>
-                    Dispositivos conectados para transformar
-                    o monitoramento da água em uma experiência
-                    inteligente.
-                </p>
-
-            </div>
-
-
-            <div class="grid">
-
-
-                <article class="card">
-
-                    <div class="pic">
-                        <img src="../../storage/images/produtos/aquaflow_smart_sensor.png" alt="Smart Sensor" loading="lazy">
-                    </div>
-
-                    <h3>
-                        Smart Sensor
-                    </h3>
-
-                    <p>
-                        Sensor inteligente para monitoramento
-                        automático de consumo.
-                    </p>
-
-                    <div class="price">
-                        R$ 149,90
-                    </div>
-
-                    <a
-                        class="buy"
-                        href="backend/auth/login.php"
-                    >
-                         Comprar
-                    </a>
-
-                </article>
-
-
-                <article class="card">
-
-                    <div class="pic">
-                        <img src="../../storage/images/produtos/aquaflow_digital_meter.png" alt="Digital Meter" loading="lazy">
-                    </div>
-
-                    <h3>
-                        Digital Meter
-                    </h3>
-
-                    <p>
-                        Controle preciso do uso de água
-                        com tecnologia moderna.
-                    </p>
-
-                    <div class="price">
-                        R$ 229,90
-                    </div>
-
-                    <a
-                        class="buy"
-                        href="backend/auth/login.php"
-                    >
-                         Comprar
-                    </a>
-
-                </article>
-
-
-                <article class="card">
-
-                    <div class="pic">
-                        <img src="../../storage/images/produtos/aquaflow_analytics_dashboard.png" alt="Analytics Dashboard" loading="lazy">
-                    </div>
-
-                    <h3>
-                        Analytics Dashboard
-                    </h3>
-
-                    <p>
-                        Painel avançado para análise
-                        completa do consumo.
-                    </p>
-
-                    <div class="price">
-                        R$ 99,90
-                    </div>
-
-                    <a
-                        class="buy"
-                        href="backend/auth/login.php"
-                    >
-                         Comprar
-                    </a>
-
-                </article>
-
-
-                <article class="card">
-
-                    <div class="pic">
-                        <img src="../../storage/images/produtos/aquaflow_smart_valve.png" alt="Smart Valve" loading="lazy">
-                    </div>
-
-                    <h3>
-                        Smart Valve
-                    </h3>
-
-                    <p>
-                        Uma válvula inteligente controlada
-                        por aplicativo.
-                    </p>
-
-                    <div class="price">
-                        R$ 299,90
-                    </div>
-
-                    <a
-                        class="buy"
-                        href="backend/auth/login.php"
-                    >
-                         Comprar
-                    </a>
-
-                </article>
-
-
-                <article class="card">
-
-                    <div class="pic">
-                        <img src="../../storage/images/produtos/aquaflow_leak_guard.png" alt="Leak Guard" loading="lazy">
-                    </div>
-
-                    <h3>
-                        Leak Guard
-                    </h3>
-
-                    <p>
-                        Detecta vazamentos e alerta
-                        em tempo real.
-                    </p>
-
-                    <div class="price">
-                        R$ 179,90
-                    </div>
-
-                    <a
-                        class="buy"
-                        href="backend/auth/login.php"
-                    >
-                        Comprar
-                    </a>
-
-                </article>
-
-
-                <article class="card">
-
-                    <div class="pic">
-                        <img src="../../storage/images/produtos/aquaflow_gateway.png" alt="Gateway" loading="lazy">
-                    </div>
-
-                    <h3>
-                        Gateway
-                    </h3>
-
-                    <p>
-                        Conecta todos os dispositivos
-                        ao sistema.
-                    </p>
-
-                    <div class="price">
-                        R$ 249,90
-                    </div>
-
-                    <a
-                        class="buy"
-                        href="backend/auth/login.php"
-                    >
-                         Comprar
-                    </a>
-
-                </article>
-
-
-                <article class="card">
-
-                    <div class="pic">
-                        <img src="../../storage/images/produtos/aquaflow_power_backup.png" alt="Power Backup" loading="lazy">
-                    </div>
-
-                    <h3>
-                        Power Backup
-                    </h3>
-
-                    <p>
-                        Mantém o sistema ativo mesmo
-                        sem energia.
-                    </p>
-
-                    <div class="price">
-                        R$ 199,90
-                    </div>
-
-                    <a
-                        class="buy"
-                        href="backend/auth/login.php"
-                    >
-                         Comprar
-                    </a>
-
-                </article>
-
-
-                <article class="card">
-
-                    <div class="pic">
-                        <img src="../../storage/images/produtos/aquaflow_smart_controller.png" alt="Smart Controller" loading="lazy">
-                    </div>
-
-                    <h3>
-                        Smart Controller
-                    </h3>
-
-                    <p>
-                        Controle total na palma
-                        da sua mão.
-                    </p>
-
-                    <div class="price">
-                        R$ 279,90
-                    </div>
-
-                    <a
-                        class="buy"
-                        href="backend/auth/login.php"
-                    >
-                         Comprar
-                    </a>
-
-                </article>
-
-
-            </div>
-
-        </section>
-
-
-        <footer>
-
-            <span>
-                GRAPEDEV / AQUAFLOW
-            </span>
-
-            <span>
-                SMART WATER TECHNOLOGY
-            </span>
-
-        </footer>
-
-
+          </div>
+        </div>
+      </section>
     </main>
 
+    <footer class="footer">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <img src="../../storage/images/icone_uva_sem_fundo.png" alt="GrapeDev" />
+            GrapeDev <span>BR</span>
+          </div>
+          <p class="footer-description">Desenvolvendo soluções inteligentes para transformar ideias em tecnologia real.</p>
+        </div>
+        <div>
+          <h3 class="footer-title">Links rápidos</h3>
+          <div class="footer-links">
+            <a href="home.php">Início</a>
+            <a href="sobre_nos.html">Sobre nós</a>
+            <a href="cartao.html">Cartão de Visita</a>
+            <a href="contato.html">Contato</a>
+            <a href="../../backend/dashboard/dashboard.php">Dashboard</a>
+          </div>
+        </div>
+        <div>
+          <h3 class="footer-title">Projetos</h3>
+          <div class="footer-links">
+            <a href="aquaflow.html">AquaFlow</a>
+            <a href="produtosaquaflow.html">Produtos AquaFlow</a>
+            <a href="bemestar.html">Bem-Estar Academy</a>
+            <a href="petcontrol.html">PetControl</a>
+            <a href="catalogo.html">Catálogo</a>
+          </div>
+        </div>
+        <div>
+          <h3 class="footer-title">Sigam-nos</h3>
+          <div class="footer-socials">
+            <a href="#" class="footer-social" title="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="footer-social" title="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="footer-social" title="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+            <a href="#" class="footer-social" title="LinkedIn"><i class="bi bi-linkedin"></i></a>
+          </div>
+          <h3 class="footer-title">Formas de pagamento</h3>
+          <div class="payment-icons">
+            <span class="master">Mastercard</span><span class="visa">VISA</span><span class="amex">AMERICAN EXPRESS</span>
+            <span>ELO</span><span class="hiper">Hipercard</span><span>DISCOVER</span><span class="pix">PIX</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom"><div class="copyright">© 2026 GrapeDev. Todos os direitos reservados.</div></div>
+    </footer>
 
-
-<script>
-  /* ================= CABEÇALHO: TEMA, MENU MOBILE E PESQUISA ================= */
-  (function () {
-      /* ================= TEMA ================= */
-
-      const themeButton = document.getElementById("themeButton");
-
-      const body = document.body;
-
-      const savedTheme = localStorage.getItem("grapedev-theme");
-
-      if (savedTheme === "light") {
-        body.classList.add("light");
-      }
-
-      themeButton.addEventListener("click", () => {
-        body.classList.toggle("light");
-
-        const isLight = body.classList.contains("light");
-
-        localStorage.setItem("grapedev-theme", isLight ? "light" : "dark");
-      });
-
-      /* ================= MENU MOBILE ================= */
-
-      const mobileMenu = document.getElementById("mobileMenu");
-
-      const header = document.getElementById("header");
-
-      mobileMenu.addEventListener("click", () => {
-        header.classList.toggle("mobile-open");
-
-        const icon = mobileMenu.querySelector("i");
-
-        if (header.classList.contains("mobile-open")) {
-          icon.classList.remove("bi-list");
-          icon.classList.add("bi-x-lg");
-        } else {
-          icon.classList.remove("bi-x-lg");
-          icon.classList.add("bi-list");
-        }
-      });
-
-  })();
-
+    <script src="../js/grapedev-ui.js"></script>
+    <script>
       (function () {
-        const botao = document.getElementById("searchButton");
-
-        const overlay = document.getElementById("searchOverlay");
-
-        const campo = document.getElementById("searchInput");
-
-        const fecharBotao = document.getElementById("closeSearch");
-
-        const resultados = document.getElementById("searchResults");
-
-        if (!botao || !overlay || !campo || !fecharBotao || !resultados) return;
-
-        const paginas = [
-          [
-            "Início",
-            "Conheça a GrapeDev e nossas soluções digitais.",
-            "home.html",
-          ],
-
-          [
-            "Projetos",
-            "Conheça os projetos desenvolvidos pela GrapeDev.",
-            "projetos.html",
-          ],
-
-          [
-            "AquaFlow",
-            "Sistema inteligente de monitoramento e controle de água.",
-            "aquaflow.html",
-          ],
-
-          [
-            "Sobre nós",
-            "Conheça a equipe e a história da GrapeDev.",
-            "sobre_nos.html",
-          ],
-
-          [
-            "Cartão de Visita",
-            "Conheça o cartão digital da GrapeDev.",
-            "cartao.html",
-          ],
-
-          [
-            "Contato",
-            "Entre em contato com a equipe GrapeDev.",
-            "contato.html",
-          ],
-
-          [
-            "Produtos AquaFlow",
-            "Conheça os produtos e soluções do AquaFlow.",
-            "produtosaquaflow.html",
-          ],
-
-          [
-            "Bem-estar",
-            "Conheça o projeto Bem-estar.",
-            "produtosbemestar.html",
-          ],
-
-          [
-            "PetControl",
-            "Conheça o projeto PetControl.",
-            "produtospetcontrol.html",
-          ],
-
-          ["Dashboard", "Acesse o painel do AquaFlow.", "../backend/dashboard/dashboard.php"],
-
-          [
-            "Nex",
-            "Conheça o Nex, o assistente virtual da GrapeDev.",
-            "nex.html",
-          ],
-        ];
-
-        function escapar(texto) {
-          const div = document.createElement("div");
-
-          div.textContent = texto;
-
-          return div.innerHTML;
-        }
-
-        function mostrarResultados() {
-          const termo = campo.value.trim().toLowerCase();
-
-          resultados.innerHTML = "";
-
-          if (!termo) {
-            resultados.innerHTML =
-              '<div class="search-empty">Digite algo para pesquisar no site.</div>';
-
-            return;
-          }
-
-          const encontrados = paginas.filter(function (pagina) {
-            return (
-              pagina[0].toLowerCase().includes(termo) ||
-              pagina[1].toLowerCase().includes(termo)
-            );
+        const filtros = document.querySelectorAll(".filter");
+        const produtos = document.querySelectorAll("#productGrid .product");
+        const contador = document.getElementById("countLabel");
+        filtros.forEach((f) => {
+          f.addEventListener("click", () => {
+            filtros.forEach((x) => x.classList.toggle("active", x === f));
+            const cat = f.dataset.filter;
+            let n = 0;
+            produtos.forEach((p) => {
+              const mostra = cat === "todos" || p.dataset.cat === cat;
+              p.classList.toggle("hide", !mostra);
+              if (mostra) { n++; p.classList.add("visible"); }
+            });
+            contador.textContent = n + (n === 1 ? " produto" : " produtos");
           });
-
-          if (!encontrados.length) {
-            resultados.innerHTML =
-              '<div class="search-empty">Nenhum resultado encontrado para "' +
-              escapar(campo.value) +
-              '".</div>';
-
-            return;
-          }
-
-          encontrados.forEach(function (pagina) {
-            const link = document.createElement("a");
-
-            link.className = "search-result";
-
-            link.href = pagina[2];
-
-            const titulo = document.createElement("strong");
-
-            titulo.textContent = pagina[0];
-
-            const descricao = document.createElement("span");
-
-            descricao.textContent = pagina[1];
-
-            link.appendChild(titulo);
-
-            link.appendChild(descricao);
-
-            resultados.appendChild(link);
-          });
-        }
-
-        function abrir() {
-          overlay.classList.add("active");
-
-          document.body.style.overflow = "hidden";
-
-          campo.value = "";
-
-          mostrarResultados();
-
-          setTimeout(function () {
-            campo.focus();
-          }, 100);
-        }
-
-        function fechar() {
-          overlay.classList.remove("active");
-
-          document.body.style.overflow = "";
-
-          campo.value = "";
-
-          resultados.innerHTML = "";
-        }
-
-        botao.addEventListener("click", abrir);
-
-        fecharBotao.addEventListener("click", fechar);
-
-        campo.addEventListener("input", mostrarResultados);
-
-        overlay.addEventListener("click", function (evento) {
-          if (evento.target === overlay) {
-            fechar();
-          }
-        });
-
-        document.addEventListener("keydown", function (evento) {
-          if (evento.key === "Escape" && overlay.classList.contains("active")) {
-            fechar();
-          }
         });
       })();
-
-</script>
-</body>
-
+    </script>
+      <script src="../js/loja.js?v=3"></script>
+    <script src="../js/tema.js?v=1"></script>
+  </body>
 </html>

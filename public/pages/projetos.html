@@ -1,2182 +1,240 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+  <head>
+  <!-- página antiga de projetos: agora o site é só do AquaFlow -->
+  <meta http-equiv="refresh" content="0; url=aquaflow.html" />
+  <script>location.replace("aquaflow.html");</script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#030614" />
     <title>Projetos | GrapeDev</title>
-
-    <!-- FONTES -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link
-        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;500;600;700;800&display=swap"
-        rel="stylesheet"
-    >
-
-    <!-- BOOTSTRAP ICONS -->
-    <link
-        rel="stylesheet"
-        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
-    >
-
-    
-
-<link
-    rel="stylesheet"
-    href="/grapedev/nex/assets/nex-jarvis.css"
->
-
-<script
-    src="/grapedev/nex/assets/nex-jarvis.js"
-    defer
-></script>
-
+    <link rel="icon" href="../../storage/images/icone_uva_sem_fundo.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;500;600;700;800;900&family=Orbitron:wght@500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="../css/grapedev-ui.css" />
+    <link rel="stylesheet" href="/grapedev/nex/assets/nex-jarvis.css" />
+    <script src="/grapedev/nex/assets/nex-jarvis.js" defer></script>
     <style>
-
-        /* =========================
-           VARIÁVEIS
-        ========================= */
-
-        :root {
-            --bg: #08070d;
-            --bg-soft: #100d18;
-            --surface: #14111e;
-            --surface-2: #1a1625;
-
-            --text: #f7f5fb;
-            --text-soft: #aaa5b6;
-            --text-dark: #77717f;
-
-            --purple: #8247e5;
-            --purple-light: #a86cf2;
-            --purple-dark: #4a2480;
-
-            --border: rgba(255,255,255,.09);
-            --border-hover: rgba(130,71,229,.55);
-
-            --shadow: rgba(0,0,0,.35);
-
-            --header-bg: rgba(8,7,13,.78);
-        }
-
-
-        body.light {
-            --bg: #f5f3f8;
-            --bg-soft: #eeebf3;
-            --surface: #ffffff;
-            --surface-2: #f7f5fa;
-
-            --text: #17131e;
-            --text-soft: #676170;
-            --text-dark: #89838f;
-
-            --purple: #6f35b5;
-            --purple-light: #9253df;
-            --purple-dark: #54208d;
-
-            --border: rgba(40,25,60,.10);
-            --border-hover: rgba(111,53,181,.45);
-
-            --shadow: rgba(40,25,60,.12);
-
-            --header-bg: rgba(245,243,248,.82);
-        }
-
-
-        /* =========================
-           RESET
-        ========================= */
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-
-        body {
-            min-height: 100vh;
-
-            background:
-                radial-gradient(
-                    circle at 85% 15%,
-                    rgba(130,71,229,.10),
-                    transparent 25%
-                ),
-                radial-gradient(
-                    circle at 15% 80%,
-                    rgba(130,71,229,.06),
-                    transparent 25%
-                ),
-                var(--bg);
-
-            color: var(--text);
-
-            font-family: "Nunito", sans-serif;
-
-            overflow-x: hidden;
-
-            transition:
-                background .4s ease,
-                color .4s ease;
-        }
-
-
-        body::before {
-            content: "";
-
-            position: fixed;
-
-            width: 500px;
-            height: 500px;
-
-            left: -280px;
-            top: 45%;
-
-            border-radius: 50%;
-
-            border: 1px solid rgba(130,71,229,.07);
-
-            pointer-events: none;
-
-            z-index: 0;
-        }
-
-
-        body::after {
-            content: "";
-
-            position: fixed;
-
-            width: 350px;
-            height: 350px;
-
-            right: -220px;
-            bottom: 10%;
-
-            border-radius: 50%;
-
-            border: 1px solid rgba(130,71,229,.07);
-
-            pointer-events: none;
-
-            z-index: 0;
-        }
-
-
-        a {
-            color: inherit;
-            text-decoration: none;
-        }
-
-
-        button {
-            font-family: "Nunito", sans-serif;
-        }
-
-
-        /* =========================
-           MAIN
-        ========================= */
-
-        main {
-            width: min(1280px, 92%);
-
-            margin: auto;
-
-            position: relative;
-
-            z-index: 2;
-        }
-
-
-        /* =========================
-           PAGE HEADING
-        ========================= */
-
-        .page-heading {
-            padding: 75px 0 45px;
-
-            display: grid;
-
-            grid-template-columns: 1fr 330px;
-
-            gap: 70px;
-
-            align-items: end;
-        }
-
-
-        .section-label {
-            display: flex;
-            align-items: center;
-
-            gap: 10px;
-
-            margin-bottom: 18px;
-
-            color: var(--purple-light);
-
-            font-family: "Nunito", sans-serif;
-
-            font-size: 10px;
-            font-weight: 800;
-
-            letter-spacing: .18em;
-
-            text-transform: uppercase;
-        }
-
-
-        .section-label::before {
-            content: "";
-
-            width: 25px;
-            height: 1px;
-
-            background: var(--purple-light);
-        }
-
-
-        .page-heading h1 {
-            font-family: "Bebas Neue", sans-serif;
-
-            font-size: clamp(80px, 11vw, 145px);
-
-            font-weight: 400;
-
-            line-height: .78;
-
-            letter-spacing: .025em;
-        }
-
-
-        .page-heading h1 span {
-            color: var(--purple);
-        }
-
-
-        .heading-description {
-            padding-bottom: 5px;
-        }
-
-
-        .heading-description p {
-            color: var(--text-soft);
-
-            font-family: "Nunito", sans-serif;
-
-            font-size: 13px;
-            font-weight: 500;
-
-            line-height: 1.8;
-        }
-
-
-        .heading-line {
-            width: 100%;
-            height: 1px;
-
-            margin-top: 22px;
-
-            background:
-                linear-gradient(
-                    90deg,
-                    var(--purple),
-                    transparent
-                );
-        }
-
-
-        /* =========================
-           PROJETOS
-        ========================= */
-
-        .projects {
-            display: grid;
-
-            grid-template-columns:
-                repeat(3, 1fr);
-
-            gap: 18px;
-
-            padding-bottom: 80px;
-        }
-
-
-        /* =========================
-           CARD
-        ========================= */
-
-        .project-card {
-            position: relative;
-
-            background: var(--surface);
-
-            border: 1px solid var(--border);
-
-            border-radius: 18px;
-
-            overflow: hidden;
-
-            transition:
-                transform .35s ease,
-                border-color .35s ease,
-                box-shadow .35s ease;
-
-            opacity: 0;
-
-            transform: translateY(25px);
-
-            animation:
-                cardIn .7s ease forwards;
-        }
-
-
-        .project-card:nth-child(1) {
-            animation-delay: .10s;
-        }
-
-
-        .project-card:nth-child(2) {
-            animation-delay: .20s;
-        }
-
-
-        .project-card:nth-child(3) {
-            animation-delay: .30s;
-        }
-
-
-        @keyframes cardIn {
-
-            to {
-                opacity: 1;
-
-                transform: translateY(0);
-            }
-
-        }
-
-
-        .project-card:hover {
-            transform: translateY(-8px);
-
-            border-color: var(--border-hover);
-
-            box-shadow:
-                0 25px 55px var(--shadow);
-        }
-
-
-        /* =========================
-           IMAGEM
-        ========================= */
-
-        .project-image {
-            height: 245px;
-
-            position: relative;
-
-            overflow: hidden;
-
-            background: var(--surface-2);
-        }
-
-
-        .project-image img {
-            width: 100%;
-            height: 100%;
-
-            object-fit: cover;
-
-            display: block;
-
-            transition: transform .6s ease;
-        }
-
-
-        .project-card:hover .project-image img {
-            transform: scale(1.055);
-        }
-
-
-        .image-overlay {
-            position: absolute;
-
-            inset: 0;
-
-            background:
-                linear-gradient(
-                    to top,
-                    rgba(5,4,10,.75),
-                    transparent 55%
-                );
-
-            pointer-events: none;
-        }
-
-
-        /* =========================
-           NÚMERO
-        ========================= */
-
-        .project-number {
-            position: absolute;
-
-            left: 18px;
-            top: 18px;
-
-            width: 34px;
-            height: 34px;
-
-            display: grid;
-
-            place-items: center;
-
-            border-radius: 9px;
-
-            background: rgba(8,7,13,.72);
-
-            border:
-                1px solid rgba(255,255,255,.15);
-
-            backdrop-filter: blur(8px);
-
-            color: #fff;
-
-            font-family: "Nunito", sans-serif;
-
-            font-size: 10px;
-            font-weight: 800;
-        }
-
-
-        /* =========================
-           STATUS
-        ========================= */
-
-        .project-status {
-            position: absolute;
-
-            right: 18px;
-            top: 18px;
-
-            padding: 7px 10px;
-
-            border-radius: 20px;
-
-            background: rgba(8,7,13,.72);
-
-            border:
-                1px solid rgba(255,255,255,.12);
-
-            backdrop-filter: blur(8px);
-
-            color: #ddd;
-
-            font-family: "Nunito", sans-serif;
-
-            font-size: 9px;
-            font-weight: 800;
-
-            letter-spacing: .08em;
-
-            text-transform: uppercase;
-        }
-
-
-        /* =========================
-           CARD CONTENT
-        ========================= */
-
-        .project-content {
-            padding: 23px;
-        }
-
-
-        .project-type {
-            display: inline-flex;
-
-            align-items: center;
-
-            gap: 6px;
-
-            margin-bottom: 10px;
-
-            color: var(--purple-light);
-
-            font-family: "Nunito", sans-serif;
-
-            font-size: 9px;
-            font-weight: 800;
-
-            letter-spacing: .13em;
-
-            text-transform: uppercase;
-        }
-
-
-        .project-type::before {
-            content: "";
-
-            width: 5px;
-            height: 5px;
-
-            border-radius: 50%;
-
-            background: currentColor;
-
-            box-shadow:
-                0 0 10px currentColor;
-        }
-
-
-        .project-content h2 {
-            font-family: "Bebas Neue", sans-serif;
-
-            font-size: 42px;
-
-            font-weight: 400;
-
-            letter-spacing: .03em;
-
-            line-height: 1;
-        }
-
-
-        .project-content h2 span {
-            color: var(--purple);
-        }
-
-
-        .project-content p {
-            margin-top: 12px;
-
-            color: var(--text-soft);
-
-            font-family: "Nunito", sans-serif;
-
-            font-size: 12px;
-            font-weight: 500;
-
-            line-height: 1.7;
-
-            min-height: 62px;
-        }
-
-
-        /* =========================
-           FEATURES
-        ========================= */
-
-        .features {
-            display: flex;
-
-            flex-wrap: wrap;
-
-            gap: 7px;
-
-            margin-top: 17px;
-
-            padding-top: 16px;
-
-            border-top:
-                1px solid var(--border);
-        }
-
-
-        .feature {
-            padding: 7px 9px;
-
-            border-radius: 6px;
-
-            background: var(--surface-2);
-
-            color: var(--text-soft);
-
-            font-family: "Nunito", sans-serif;
-
-            font-size: 9px;
-            font-weight: 700;
-        }
-
-
-        /* =========================
-           CARD FOOTER
-        ========================= */
-
-        .card-footer {
-            margin-top: 20px;
-
-            display: flex;
-
-            align-items: center;
-
-            justify-content: space-between;
-
-            gap: 10px;
-        }
-
-
-        .project-link {
-            display: inline-flex;
-
-            align-items: center;
-
-            gap: 8px;
-
-            color: var(--text);
-
-            font-family: "Nunito", sans-serif;
-
-            font-size: 10px;
-            font-weight: 800;
-
-            letter-spacing: .08em;
-
-            text-transform: uppercase;
-
-            transition: color .25s ease;
-        }
-
-
-        .project-link i {
-            color: var(--purple-light);
-
-            transition: transform .25s ease;
-        }
-
-
-        .project-link:hover {
-            color: var(--purple-light);
-        }
-
-
-        .project-link:hover i {
-            transform: translateX(4px);
-        }
-
-
-        .project-tech {
-            color: var(--text-dark);
-
-            font-family: "Nunito", sans-serif;
-
-            font-size: 9px;
-            font-weight: 800;
-
-            letter-spacing: .08em;
-
-            text-transform: uppercase;
-        }
-
-
-        /* =========================
-           CORES DOS PROJETOS
-        ========================= */
-
-        .aqua .project-type {
-            color: #32d8ef;
-        }
-
-
-        .aqua .project-content h2 span {
-            color: #32d8ef;
-        }
-
-
-        .aqua .project-link i {
-            color: #32d8ef;
-        }
-
-
-        .well .project-type {
-            color: #1dc906;
-        }
-
-
-        .well .project-content h2 span {
-            color: #1dc906;
-        }
-
-
-        .well .project-link i {
-            color: #1dc906;
-        }
-
-
-        .pet .project-type {
-            color: #ff7430;
-        }
-
-
-        .pet .project-content h2 span {
-            color: #ff7430;
-        }
-
-
-        .pet .project-link i {
-            color: #ff7430;
-        }
-
-
-        /* =========================
-           CTA FINAL
-        ========================= */
-
-        .bottom-message {
-            margin-bottom: 55px;
-
-            padding: 35px 40px;
-
-            border: 1px solid var(--border);
-
-            border-radius: 18px;
-
-            background:
-                linear-gradient(
-                    110deg,
-                    var(--surface),
-                    var(--surface-2)
-                );
-
-            display: flex;
-
-            align-items: center;
-
-            justify-content: space-between;
-
-            gap: 30px;
-        }
-
-
-        .bottom-message small {
-            display: block;
-
-            margin-bottom: 7px;
-
-            color: var(--purple-light);
-
-            font-family: "Nunito", sans-serif;
-
-            font-size: 9px;
-            font-weight: 800;
-
-            letter-spacing: .16em;
-
-            text-transform: uppercase;
-        }
-
-
-        .bottom-message h3 {
-            font-family: "Bebas Neue", sans-serif;
-
-            font-size: 38px;
-
-            font-weight: 400;
-
-            letter-spacing: .03em;
-        }
-
-
-        .bottom-message p {
-            max-width: 390px;
-
-            color: var(--text-soft);
-
-            font-family: "Nunito", sans-serif;
-
-            font-size: 11px;
-            font-weight: 500;
-
-            line-height: 1.7;
-        }
-
-
-        .contact-button {
-            flex-shrink: 0;
-
-            padding: 13px 19px;
-
-            border-radius: 8px;
-
-            background: var(--purple);
-
-            color: #fff;
-
-            font-family: "Nunito", sans-serif;
-
-            font-size: 10px;
-            font-weight: 800;
-
-            letter-spacing: .08em;
-
-            text-transform: uppercase;
-
-            transition:
-                background .25s ease,
-                transform .25s ease;
-        }
-
-
-        .contact-button:hover {
-            background: var(--purple-light);
-
-            transform: translateY(-2px);
-        }
-
-
-        /* =========================
-           FOOTER
-        ========================= */
-
-        footer {
-            border-top:
-                1px solid var(--border);
-
-            padding: 24px 0 35px;
-
-            display: flex;
-
-            align-items: center;
-
-            justify-content: space-between;
-
-            gap: 20px;
-
-            color: var(--text-dark);
-
-            font-family: "Nunito", sans-serif;
-
-            font-size: 9px;
-            font-weight: 800;
-
-            letter-spacing: .14em;
-        }
-
-
-        /* =========================
-           TABLET
-        ========================= */
-
-        @media (max-width: 1050px) {
-
-            .page-heading {
-                grid-template-columns:
-                    1fr 280px;
-
-                gap: 40px;
-            }
-
-
-            .projects {
-                gap: 13px;
-            }
-
-
-            .project-content {
-                padding: 18px;
-            }
-
-
-            .project-content h2 {
-                font-size: 36px;
-            }
-
-
-            .project-image {
-                height: 210px;
-            }
-
-        }
-
-
-        /* =========================
-           TABLET / MOBILE
-        ========================= */
-
-        @media (max-width: 850px) {
-
-            .page-heading {
-                display: block;
-
-                padding-top: 60px;
-            }
-
-
-            .heading-description {
-                max-width: 550px;
-
-                margin-top: 25px;
-            }
-
-
-            .heading-line {
-                margin-top: 25px;
-            }
-
-
-            .projects {
-                grid-template-columns:
-                    repeat(2, 1fr);
-            }
-
-
-            .project-image {
-                height: 230px;
-            }
-
-
-            .bottom-message {
-                align-items: flex-start;
-
-                flex-direction: column;
-            }
-
-        }
-
-
-        /* =========================
-           CELULAR
-        ========================= */
-
-        @media (max-width: 600px) {
-
-            main {
-                width: 90%;
-            }
-
-
-            .page-heading {
-                padding:
-                    55px 0 35px;
-            }
-
-
-            .page-heading h1 {
-                font-size: 76px;
-            }
-
-
-            .heading-description {
-                margin-top: 20px;
-            }
-
-
-            .heading-description p {
-                font-size: 12px;
-            }
-
-
-            .projects {
-                grid-template-columns: 1fr;
-
-                padding-bottom: 55px;
-            }
-
-
-            .project-image {
-                height: 230px;
-            }
-
-
-            .project-content {
-                padding: 21px;
-            }
-
-
-            .project-content h2 {
-                font-size: 40px;
-            }
-
-
-            .project-content p {
-                min-height: auto;
-            }
-
-
-            .bottom-message {
-                padding: 27px 23px;
-
-                margin-bottom: 40px;
-            }
-
-
-            .bottom-message h3 {
-                font-size: 32px;
-            }
-
-
-            .bottom-message p {
-                font-size: 11px;
-            }
-
-
-            .contact-button {
-                width: 100%;
-
-                text-align: center;
-            }
-
-
-            footer {
-                flex-direction: column;
-
-                align-items: flex-start;
-
-                line-height: 1.5;
-            }
-
-        }
-
-    </style>
-
-
-<style>
-      /* ================= CABEÇALHO PADRÃO (igual à página inicial) ================= */
-      .header {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 92px;
-        padding: 0 6%;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        z-index: 100;
-      }
-
-      .logo {
-        display: flex;
-        align-items: center;
-        gap: 9px;
-        text-decoration: none;
-        color: #fff;
-      }
-
-      .logo-grape {
-        width: 38px;
-        height: 42px;
-        object-fit: contain;
-        filter: drop-shadow(0 0 8px rgba(145, 55, 255, 0.7));
-      }
-
-      .logo-text {
-        font-size: 20px;
-        font-weight: 900;
-        letter-spacing: -0.7px;
-      }
-
-      body.light .logo {
-        color: #24152f;
-      }
-      .menu {
-        display: flex;
-        align-items: center;
-        gap: 30px;
-      }
-
-      .menu a {
-        position: relative;
-
-        color: #c9c6d5;
-
-        font-family: "Nunito", sans-serif;
-        font-size: 12px;
-        font-weight: 800;
-
-        letter-spacing: 2px;
-        text-transform: uppercase;
-        text-decoration: none;
-        white-space: nowrap;
-
-        transition: color 0.25s ease;
-      }
-
-      /* Linha roxa invisível (início) */
-      .menu a::after {
-        content: "";
-
-        position: absolute;
-
-        left: 0;
-        bottom: -8px;
-
-        width: 0;
-        height: 2px;
-
-        background: #963cff;
-
-        box-shadow: 0 0 10px rgba(150, 60, 255, 0.5);
-
-        transition: width 0.25s ease;
-      }
-
-      /* Efeito ao passar o mouse (hover) e no link ativo */
-      .menu a:hover,
-      .menu a.active {
-        color: #ffffff;
-      }
-
-      /* Animação da linha expandindo para 100% */
-      .menu a:hover::after,
-      .menu a.active::after {
-        width: 100%;
-      }
-
-      /* Suporte ao Modo Claro (Light Mode) */
-      body.light .menu a {
-        color: #574d61;
-      }
-
-      body.light .menu a:hover,
-      body.light .menu a.active {
-        color: #7022ca;
-      }
-
-      .header-actions {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-      }
-
-      .search {
-        width: 32px;
-        height: 40px;
-        border: 0;
-        background: none;
-        color: #d5d1df;
-        font-size: 19px;
-        cursor: pointer;
-      }
-
-      .search:hover {
-        color: #a744ff;
-      }
-
-      .login {
-        width: 82px;
-        height: 40px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        border: 1px solid #7620d5;
-        border-radius: 10px;
-        color: #ddd8e7;
-        text-decoration: none;
-        font-size: 12px;
-        font-weight: 800;
-        transition: 0.25s;
-      }
-
-      .login:hover {
-        border-color: #a744ff;
-        box-shadow: 0 0 20px rgba(150, 60, 255, 0.25);
-      }
-
-      body.light .login {
-        color: #5c496c;
-      }
-
-      .nex-button {
-        height: 40px;
-
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 7px;
-
-        padding: 0 14px;
-
-        border: 1px solid rgba(167, 68, 255, 0.55);
-        border-radius: 10px;
-
-        background: linear-gradient(
-          135deg,
-          rgba(126, 37, 230, 0.18),
-          rgba(72, 20, 130, 0.1)
-        );
-
-        color: #d8b5ff;
-
-        text-decoration: none;
-
-        font-size: 11px;
-        font-weight: 900;
-
-        box-shadow: 0 0 15px rgba(150, 60, 255, 0.08);
-
-        transition: 0.25s ease;
-      }
-
-      .nex-button i {
-        font-size: 14px;
-        color: #b45cff;
-        transition: 0.25s ease;
-      }
-
-      .nex-button:hover {
-        transform: translateY(-2px);
-
-        border-color: #a744ff;
-
-        color: #fff;
-
-        background: linear-gradient(
-          135deg,
-          rgba(126, 37, 230, 0.35),
-          rgba(72, 20, 130, 0.2)
-        );
-
-        box-shadow: 0 0 22px rgba(150, 60, 255, 0.25);
-      }
-
-      .nex-button:hover i {
-        color: #d38cff;
-        transform: rotate(8deg) scale(1.1);
-      }
-
-      body.light .nex-button {
-        color: #7022ca;
-        border-color: rgba(112, 34, 202, 0.3);
-        background: rgba(112, 34, 202, 0.06);
-      }
-
-      body.light .nex-button i {
-        color: #7022ca;
-      }
-
-      body.light .nex-button:hover {
-        color: #fff;
-        background: #7022ca;
-        border-color: #7022ca;
-      }
-
-      body.light .nex-button:hover i {
-        color: #fff;
-      }
-
-      .theme-button {
-        width: 40px;
-        height: 40px;
-        border: none;
-        border-radius: 10px;
-        background: linear-gradient(145deg, #6c18d8, #4b0ba8);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        cursor: pointer;
-        box-shadow: 0 7px 20px rgba(78, 16, 170, 0.28);
-        transition: 0.25s;
-      }
-
-      .theme-button:hover {
-        transform: translateY(-2px);
-      }
-
-      .theme-button img {
-        width: 24px;
-        height: 24px;
-        object-fit: contain;
-        filter: brightness(0) invert(1);
-      }
-
-      .mobile-menu {
-        display: none;
-        width: 40px;
-        height: 40px;
-        border: 1px solid #7620d5;
-        border-radius: 10px;
-        background: transparent;
-        color: white;
-        font-size: 20px;
-        cursor: pointer;
-      }
-
-      @media (max-width: 1200px) {
-        .header { padding: 0 4%; }
-        .menu { gap: 20px; }
-      }
-
+      .pj-hero { position: relative; padding: calc(var(--header-h) + 70px) 0 60px; overflow: hidden; }
+      .pj-head { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); align-items: end; gap: 40px; }
+      .pj-title { margin-top: 18px; font-size: clamp(80px, 10vw, 150px); }
+      .pj-head .lead { margin: 0 0 18px; }
+      .pj-line { height: 2px; background: linear-gradient(90deg, var(--cyan), var(--a1), var(--purple), transparent); box-shadow: 0 0 14px rgba(var(--a-rgb), 0.7); }
+      .pj-stats { display: flex; gap: 12px; margin-top: 28px; }
+      .pj-stat { padding: 14px 18px; }
+      .pj-stat strong { display: block; font-family: var(--font-tech); font-size: 24px; font-weight: 900; }
+      .pj-stat span { color: var(--muted); font-size: 10px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
+
+      .project { --c: 30, 107, 255; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); overflow: hidden; margin-bottom: 28px; border-color: rgba(var(--c), 0.35); }
+      .project:nth-child(even) { grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); }
+      .project:nth-child(even) .pj-img { order: 2; }
+      .project.well { --c: 20, 217, 138; }
+      .project.pet { --c: 255, 122, 26; }
+      .project.spot::before { background: radial-gradient(460px circle at var(--mx) var(--my), rgba(var(--c), 0.2), transparent 55%); }
+      .project.spot::after { background: radial-gradient(280px circle at var(--mx) var(--my), rgba(var(--c), 1), rgba(var(--c), 0.4) 35%, transparent 65%); }
+      .pj-img { position: relative; min-height: 420px; overflow: hidden; background: radial-gradient(circle at 50% 50%, rgba(var(--c), 0.3), transparent 70%); }
+      .pj-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s ease; }
+      .project:hover .pj-img img { transform: scale(1.06); }
+      .pj-img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(3, 6, 20, 0.55), transparent 50%); }
+      .pj-num { position: absolute; z-index: 2; left: 24px; bottom: 14px; color: #fff; font-family: var(--font-display); font-size: 90px; line-height: 1; opacity: 0.9; text-shadow: 0 0 30px rgba(var(--c), 0.9); }
+      .pj-status { position: absolute; z-index: 2; top: 20px; left: 20px; padding: 7px 13px; border-radius: 30px; background: rgba(3, 8, 26, 0.7); border: 1px solid rgba(var(--c), 0.6); backdrop-filter: blur(10px); color: #fff; font-family: var(--font-tech); font-size: 9px; letter-spacing: 1.6px; text-transform: uppercase; }
+      .pj-body { display: flex; flex-direction: column; justify-content: center; padding: 44px; }
+      .pj-type { color: rgb(var(--c)); font-family: var(--font-tech); font-size: 10px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; }
+      .pj-body h2 { margin: 12px 0 14px; font-family: var(--font-display); font-size: clamp(48px, 5vw, 76px); font-weight: 400; line-height: 0.9; letter-spacing: 1px; overflow-wrap: anywhere; }
+      .pj-body h2 span { color: rgb(var(--c)); text-shadow: 0 0 26px rgba(var(--c), 0.6); }
+      .pj-body p { color: var(--muted); font-size: 15px; line-height: 1.8; }
+      .pj-feats { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 28px; }
+      .pj-feats span { padding: 7px 13px; border: 1px solid rgba(var(--c), 0.35); border-radius: 30px; background: rgba(var(--c), 0.08); font-size: 12px; font-weight: 800; }
+      .pj-foot { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+      .pj-link { display: inline-flex; align-items: center; gap: 10px; height: 50px; padding: 0 22px; border-radius: 12px; background: linear-gradient(100deg, rgba(var(--c), 1), rgba(var(--c), 0.7)); color: #fff; font-family: var(--font-tech); font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; text-decoration: none; box-shadow: 0 12px 30px rgba(var(--c), 0.4); transition: 0.25s ease; }
+      .pj-link:hover { transform: translateY(-3px); box-shadow: 0 16px 40px rgba(var(--c), 0.6); }
+      .pj-link i { transition: transform 0.25s ease; }
+      .pj-link:hover i { transform: translateX(4px); }
+      .pj-tech { color: var(--muted); font-family: var(--font-mono); font-size: 12px; }
+
+      @media (max-width: 600px) { .pj-title { font-size: 68px; } }
       @media (max-width: 900px) {
-        .menu { display: none; }
-        .mobile-menu { display: flex; align-items: center; justify-content: center; }
-        .header-actions { gap: 8px; }
-        .mobile-menu.open { background: #7021e8; }
-        .header.mobile-open .menu {
-          position: absolute; top: 78px; left: 20px; right: 20px;
-          width: auto; height: auto; transform: none;
-          display: flex; flex-direction: column; align-items: flex-start; gap: 0;
-          padding: 15px;
-          border: 1px solid rgba(145, 55, 255, 0.25); border-radius: 14px;
-          background: rgba(10, 6, 20, 0.96); backdrop-filter: blur(20px);
-        }
-        .header.mobile-open .menu a { width: 100%; padding: 14px; }
-        .header.mobile-open .menu a.active::after { display: none; }
+        .pj-head { grid-template-columns: 1fr; }
+        .project, .project:nth-child(even) { grid-template-columns: 1fr; }
+        .project:nth-child(even) .pj-img { order: 0; }
+        .pj-img { min-height: 280px; }
+        .pj-body { padding: 28px; }
       }
-
-      @media (max-width: 600px) {
-        .header { height: 75px; padding: 0 20px; }
-        .logo-text { font-size: 18px; }
-        .logo-grape { width: 34px; height: 36px; }
-        .search { display: flex !important; }
-        .login { width: 70px; height: 36px; }
-        .nex-button { width: 36px; height: 36px; padding: 0; }
-        .nex-button span { display: none; }
-        .nex-button i { font-size: 16px; }
-        .theme-button { width: 36px; height: 36px; }
-        .mobile-menu { width: 36px; height: 36px; }
-      }
-
-      /* ================= PESQUISA ================= */
-
-      .search-overlay {
-        position: fixed;
-        inset: 0;
-        z-index: 99999;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        padding: 120px 20px 40px;
-        background: rgba(3, 2, 10, 0.88);
-        backdrop-filter: blur(18px);
-        opacity: 0;
-        visibility: hidden;
-        pointer-events: none;
-        transition: 0.25s ease;
-      }
-
-      .search-overlay.active {
-        opacity: 1;
-        visibility: visible;
-        pointer-events: auto;
-      }
-
-      .search-box {
-        width: min(720px, 100%);
-        height: 58px;
-        display: flex;
-        align-items: center;
-        gap: 14px;
-        padding: 0 16px;
-        border: 1px solid #7620d5;
-        border-radius: 14px;
-        background: #100b1b;
-        box-shadow: 0 0 35px rgba(130, 45, 255, 0.2);
-      }
-
-      .search-box > i {
-        color: #a744ff;
-        font-size: 20px;
-      }
-
-      .search-box input {
-        flex: 1;
-        border: 0;
-        outline: 0;
-        background: transparent;
-        color: #fff;
-        font:
-          700 15px Nunito,
-          sans-serif;
-      }
-
-      .search-box input::placeholder {
-        color: #888195;
-      }
-
-      .search-box button {
-        width: 38px;
-        height: 38px;
-        border: 0;
-        border-radius: 9px;
-        background: transparent;
-        color: #aaa3b5;
-        cursor: pointer;
-        font-size: 17px;
-      }
-
-      .search-box button:hover {
-        color: #fff;
-        background: rgba(255, 255, 255, 0.06);
-      }
-
-      .search-results {
-        width: min(720px, 100%);
-        margin-top: 14px;
-        display: flex;
-        flex-direction: column;
-        gap: 9px;
-        max-height: 65vh;
-        overflow: auto;
-      }
-
-      .search-result {
-        display: flex;
-        flex-direction: column;
-        gap: 5px;
-        padding: 16px 18px;
-        border: 1px solid rgba(150, 68, 255, 0.25);
-        border-radius: 12px;
-        background: rgba(16, 11, 27, 0.94);
-        color: #fff;
-        text-decoration: none;
-        transition: 0.2s;
-      }
-
-      .search-result:hover {
-        border-color: #913bff;
-        transform: translateY(-2px);
-      }
-
-      .search-result strong {
-        font-size: 14px;
-        color: #c47cff;
-      }
-
-      .search-result span {
-        font-size: 12px;
-        color: #aaa3b5;
-        line-height: 1.4;
-      }
-
-      .search-empty {
-        padding: 20px;
-        text-align: center;
-        color: #aaa3b5;
-        font-size: 13px;
-        border: 1px solid rgba(150, 68, 255, 0.2);
-        border-radius: 12px;
-        background: rgba(16, 11, 27, 0.8);
-      }
-
-      body.light .search-overlay {
-        background: rgba(245, 241, 250, 0.88);
-      }
-
-      body.light .search-box,
-      body.light .search-result {
-        background: #fff;
-        color: #24152f;
-      }
-
-      body.light .search-box input {
-        color: #24152f;
-      }
-
-      body.light .search-result span {
-        color: #675b70;
-      }
-
-      body.light .search-empty {
-        background: #fff;
-        color: #675b70;
-      }
-
-      @media (max-width: 600px) {
-        .search {
-          display: flex !important;
-        }
-
-        .search-overlay {
-          padding: 90px 15px 25px;
-        }
-
-        .search-box {
-          height: 54px;
-        }
-
-        .search-results {
-          max-height: 70vh;
-        }
-      }
-
-      .search-box input { width: auto; padding: 0; border-radius: 0; box-shadow: none !important; }
-
-      /* nesta página o cabeçalho fica no fluxo, sem sobrepor o título */
-      .header { position: relative; }
-
 </style>
-</head>
-
-
-<body>
-
-
+      <link rel="stylesheet" href="../css/loja.css" />
+    <link rel="stylesheet" href="../css/mobile.css?v=1" />
+  </head>
+  <body>
+    <div class="page-bg" aria-hidden="true"></div>
     <header class="header" id="header">
-      <a href="home.html" class="logo">
-        <img
-          src="../../storage/images/icone_uva_sem_fundo.png"
-          class="logo-grape"
-          alt="GrapeDev"
-        />
-
-        <span class="logo-text"> GrapeDev </span>
+      <a href="home.php" class="logo">
+        <img src="../../storage/images/icone_uva_sem_fundo.png" class="logo-grape" alt="GrapeDev" />
+        <span class="logo-text">GrapeDev</span>
       </a>
 
       <nav class="menu">
-        <a href="home.html"> Início </a>
-
-        <a class="active" href="projetos.html"> Projetos </a>
-
-        <a href="sobre_nos.html"> Sobre nós </a>
-
-        <a href="cartao.html"> Cartão de Visita </a>
-
-        <a href="contato.html"> Contato </a>
+        <a href="home.php">Início</a>
+        <a href="aquaflow.html" class="active">AquaFlow</a>
+        <a href="sobre_nos.html">Sobre nós</a>
+        <a href="cartao.html">Cartão de Visita</a>
+        <a href="contato.html">Contato</a>
       </nav>
 
       <div class="header-actions">
-        <button
-          class="search"
-          id="searchButton"
-          type="button"
-          aria-label="Abrir pesquisa"
-        >
-          <i class="bi bi-search"></i>
+        <button class="search" id="searchButton" type="button" aria-label="Abrir pesquisa"><i class="bi bi-search"></i></button>
+        <a href="nex.html" class="nex-button" title="Ir para o Nex"><i class="bi bi-stars"></i><span>Nex</span></a>
+        <a href="../../backend/auth/login.php" class="login">Login</a>
+        <button class="theme-button" id="themeButton" type="button" aria-label="Alternar tema">
+          <img src="../../storage/images/icone_uva_sem_fundo.png" alt="" />
         </button>
-
-        <!-- ================= NEX ================= -->
-
-        <a href="nex.html" class="nex-button" title="Ir para o Nex">
-          <i class="bi bi-stars"></i>
-          <span>Nex</span>
-        </a>
-
-        <a href="../../backend/auth/login.php" class="login"> Login </a>
-
-        <button class="theme-button" id="themeButton">
-          <img src="../../storage/images/icone_uva_sem_fundo.png" alt="Tema" />
-        </button>
-
-        <button class="mobile-menu" id="mobileMenu">
-          <i class="bi bi-list"></i>
-        </button>
+        <button class="mobile-menu" id="mobileMenu" type="button" aria-label="Abrir menu"><i class="bi bi-list"></i></button>
       </div>
     </header>
 
     <div class="search-overlay" id="searchOverlay">
       <div class="search-box">
         <i class="bi bi-search"></i>
-
-        <input
-          type="search"
-          id="searchInput"
-          placeholder="Pesquisar no site..."
-          autocomplete="off"
-        />
-
-        <button type="button" id="closeSearch" aria-label="Fechar pesquisa">
-          <i class="bi bi-x-lg"></i>
-        </button>
+        <input type="search" id="searchInput" placeholder="Pesquisar no site..." autocomplete="off" />
+        <button type="button" id="closeSearch" aria-label="Fechar pesquisa"><i class="bi bi-x-lg"></i></button>
       </div>
-
       <div class="search-results" id="searchResults"></div>
     </div>
 
-
-    <!-- =========================
-         CONTEÚDO
-    ========================= -->
-
     <main>
+      <section class="pj-hero">
+        <div class="grid-reveal" data-spot aria-hidden="true"></div>
+        <div class="container pj-head">
+          <div class="hero-in">
+            <span class="eyebrow left">GrapeDev / Portfolio</span>
+            <h1 class="display pj-title">PROJETO<span class="title-grad">S</span></h1>
+          </div>
+          <div class="hero-in">
+            <p class="lead">Ideias que saem do papel e ganham forma através de tecnologia, design e inovação.</p>
+            <div class="pj-line"></div>
+            <div class="pj-stats">
+              <div class="card pj-stat"><strong data-count="3">3</strong><span>Projetos</span></div>
+              <div class="card pj-stat"><strong>IoT</strong><span>Web · Mobile</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
 
+      <section class="section" style="padding-top: 30px">
+        <div class="container">
+          <article class="card project aqua spot" data-spot data-reveal>
+            <div class="pj-img">
+              <img src="../../storage/images/aquaflow_imagem.png" alt="Projeto AquaFlow" />
+              <span class="pj-status">Em destaque</span>
+              <span class="pj-num">01</span>
+            </div>
+            <div class="pj-body">
+              <span class="pj-type">Sustentabilidade</span>
+              <h2>AQUA<span>FLOW</span></h2>
+              <p>Sistema inteligente desenvolvido para monitorar o consumo de água, identificar desperdícios e auxiliar no controle do uso dos recursos hídricos.</p>
+              <div class="pj-feats"><span>Monitoramento</span><span>IoT</span><span>Dashboard</span><span>Alertas</span></div>
+              <div class="pj-foot"><a href="aquaflow.html" class="pj-link">Conhecer projeto <i class="bi bi-arrow-right"></i></a><span class="pj-tech">IoT / Web</span></div>
+            </div>
+          </article>
 
-        <!-- TÍTULO -->
+          <article class="card project well spot" data-spot data-reveal>
+            <div class="pj-img">
+              <img src="../../storage/images/bemestar_imagem.png" alt="Projeto Bem-Estar" />
+              <span class="pj-status">Aplicativo</span>
+              <span class="pj-num">02</span>
+            </div>
+            <div class="pj-body">
+              <span class="pj-type">Saúde e bem-estar</span>
+              <h2>BEM-<span>ESTAR</span></h2>
+              <p>Aplicativo pensado para incentivar hábitos saudáveis através de rotinas, acompanhamento diário e conteúdos voltados à qualidade de vida.</p>
+              <div class="pj-feats"><span>Rotinas</span><span>Acompanhamento</span><span>Hábitos</span><span>Saúde</span></div>
+              <div class="pj-foot"><a href="bemestar.html" class="pj-link">Conhecer projeto <i class="bi bi-arrow-right"></i></a><span class="pj-tech">Mobile / UX</span></div>
+            </div>
+          </article>
 
-        <section class="page-heading">
+          <article class="card project pet spot" data-spot data-reveal>
+            <div class="pj-img">
+              <img src="../../storage/images/petcontrol_imagem.png" alt="Projeto PetControl" />
+              <span class="pj-status">Plataforma</span>
+              <span class="pj-num">03</span>
+            </div>
+            <div class="pj-body">
+              <span class="pj-type">Cuidados animais</span>
+              <h2>PET<span>CONTROL</span></h2>
+              <p>Plataforma criada para organizar os cuidados de animais domésticos, reunindo informações importantes em um único ambiente.</p>
+              <div class="pj-feats"><span>Vacinação</span><span>Consultas</span><span>Histórico</span><span>Organização</span></div>
+              <div class="pj-foot"><a href="petcontrol.html" class="pj-link">Conhecer projeto <i class="bi bi-arrow-right"></i></a><span class="pj-tech">Web / System</span></div>
+            </div>
+          </article>
+        </div>
+      </section>
 
+      <section class="section" style="padding-top: 20px">
+        <div class="container">
+          <div class="cta-card spot" data-spot data-reveal>
             <div>
-
-                <div class="section-label">
-                    GrapeDev / Portfolio
-                </div>
-
-                <h1>
-                    PROJETO<span>S</span>
-                </h1>
-
+              <p style="margin: 0 0 10px; font-family: var(--font-tech); font-size: 10px; letter-spacing: 3px; text-transform: uppercase">Próximo projeto pode ser o seu</p>
+              <h2>Vamos criar algo?</h2>
+              <p>Da ideia inicial ao produto final, transformamos conceitos em experiências digitais funcionais e modernas.</p>
             </div>
-
-
-            <div class="heading-description">
-
-                <p>
-                    Ideias que saem do papel e ganham forma
-                    através de tecnologia, design e inovação.
-                </p>
-
-                <div class="heading-line"></div>
-
+            <div class="cta-actions">
+              <a href="contato.html" class="btn btn-white">Falar com a GrapeDev <i class="bi bi-arrow-right"></i></a>
             </div>
-
-        </section>
-
-
-        <!-- =========================
-             PROJETOS
-        ========================= -->
-
-        <section class="projects">
-
-
-            <!-- AQUAFLOW -->
-
-            <article class="project-card aqua">
-
-                <div class="project-image">
-
-                    <img
-                        src="../../storage/images/aquaflow_imagem.png"
-                        alt="Projeto AquaFlow"
-                    >
-
-                    <div class="image-overlay"></div>
-
-                    <span class="project-number">
-                        01
-                    </span>
-
-                    <span class="project-status">
-                        Em destaque
-                    </span>
-
-                </div>
-
-
-                <div class="project-content">
-
-                    <div class="project-type">
-                        Sustentabilidade
-                    </div>
-
-                    <h2>
-                        AQUA<span>FLOW</span>
-                    </h2>
-
-                    <p>
-                        Sistema inteligente desenvolvido para
-                        monitorar o consumo de água, identificar
-                        desperdícios e auxiliar no controle do
-                        uso dos recursos hídricos.
-                    </p>
-
-
-                    <div class="features">
-
-                        <span class="feature">
-                            Monitoramento
-                        </span>
-
-                        <span class="feature">
-                            IoT
-                        </span>
-
-                        <span class="feature">
-                            Dashboard
-                        </span>
-
-                        <span class="feature">
-                            Alertas
-                        </span>
-
-                    </div>
-
-
-                    <div class="card-footer">
-
-                        <a
-                            href="aquaflow.html"
-                            class="project-link"
-                        >
-
-                            Conhecer projeto
-
-                            <i class="bi bi-arrow-right"></i>
-
-                        </a>
-
-
-                        <span class="project-tech">
-                            IoT / Web
-                        </span>
-
-                    </div>
-
-                </div>
-
-            </article>
-
-
-            <!-- BEM-ESTAR -->
-
-            <article class="project-card well">
-
-                <div class="project-image">
-
-                    <img
-                        src="../../storage/images/bemestar_imagem.png"
-                        alt="Projeto Bem-Estar"
-                    >
-
-                    <div class="image-overlay"></div>
-
-                    <span class="project-number">
-                        02
-                    </span>
-
-                    <span class="project-status">
-                        Aplicativo
-                    </span>
-
-                </div>
-
-
-                <div class="project-content">
-
-                    <div class="project-type">
-                        Saúde e bem-estar
-                    </div>
-
-                    <h2>
-                        BEM-<span>ESTAR</span>
-                    </h2>
-
-                    <p>
-                        Aplicativo pensado para incentivar
-                        hábitos saudáveis através de rotinas,
-                        acompanhamento diário e conteúdos
-                        voltados à qualidade de vida.
-                    </p>
-
-
-                    <div class="features">
-
-                        <span class="feature">
-                            Rotinas
-                        </span>
-
-                        <span class="feature">
-                            Acompanhamento
-                        </span>
-
-                        <span class="feature">
-                            Hábitos
-                        </span>
-
-                        <span class="feature">
-                            Saúde
-                        </span>
-
-                    </div>
-
-
-                    <div class="card-footer">
-
-                        <a
-                            href="bemestar.html"
-                            class="project-link"
-                        >
-
-                            Conhecer projeto
-
-                            <i class="bi bi-arrow-right"></i>
-
-                        </a>
-
-
-                        <span class="project-tech">
-                            Mobile / UX
-                        </span>
-
-                    </div>
-
-                </div>
-
-            </article>
-
-
-            <!-- PETCONTROL -->
-
-            <article class="project-card pet">
-
-                <div class="project-image">
-
-                    <img
-                        src="../../storage/images/petcontrol_imagem.png"
-                        alt="Projeto PetControl"
-                    >
-
-                    <div class="image-overlay"></div>
-
-                    <span class="project-number">
-                        03
-                    </span>
-
-                    <span class="project-status">
-                        Plataforma
-                    </span>
-
-                </div>
-
-
-                <div class="project-content">
-
-                    <div class="project-type">
-                        Cuidados animais
-                    </div>
-
-                    <h2>
-                        PET<span>CONTROL</span>
-                    </h2>
-
-                    <p>
-                        Plataforma criada para organizar os
-                        cuidados de animais domésticos,
-                        reunindo informações importantes em
-                        um único ambiente.
-                    </p>
-
-
-                    <div class="features">
-
-                        <span class="feature">
-                            Vacinação
-                        </span>
-
-                        <span class="feature">
-                            Consultas
-                        </span>
-
-                        <span class="feature">
-                            Histórico
-                        </span>
-
-                        <span class="feature">
-                            Organização
-                        </span>
-
-                    </div>
-
-
-                    <div class="card-footer">
-
-                        <a
-                            href="petcontrol.html"
-                            class="project-link"
-                        >
-
-                            Conhecer projeto
-
-                            <i class="bi bi-arrow-right"></i>
-
-                        </a>
-
-
-                        <span class="project-tech">
-                            Web / System
-                        </span>
-
-                    </div>
-
-                </div>
-
-            </article>
-
-        </section>
-
-
-        <!-- =========================
-             CTA
-        ========================= -->
-
-        <section class="bottom-message">
-
-            <div>
-
-                <small>
-                    Próximo projeto pode ser o seu
-                </small>
-
-                <h3>
-                    VAMOS CRIAR ALGO?
-                </h3>
-
-            </div>
-
-
-            <p>
-                Da ideia inicial ao produto final,
-                transformamos conceitos em experiências
-                digitais funcionais e modernas.
-            </p>
-
-
-            <a
-                href="contato.html"
-                class="contact-button"
-            >
-                Falar com a GrapeDev
-            </a>
-
-        </section>
-
-
-        <!-- =========================
-             FOOTER
-        ========================= -->
-
-        <footer>
-
-            <span>
-                GRAPEDEV / PROJETOS
-            </span>
-
-            <span>
-                TECNOLOGIA + DESIGN + INOVAÇÃO
-            </span>
-
-        </footer>
-
+          </div>
+        </div>
+      </section>
     </main>
 
-
-
-<script>
-  /* ================= CABEÇALHO: TEMA, MENU MOBILE E PESQUISA ================= */
-  (function () {
-      /* ================= TEMA ================= */
-
-      const themeButton = document.getElementById("themeButton");
-
-      const body = document.body;
-
-      const savedTheme = localStorage.getItem("grapedev-theme");
-
-      if (savedTheme === "light") {
-        body.classList.add("light");
-      }
-
-      themeButton.addEventListener("click", () => {
-        body.classList.toggle("light");
-
-        const isLight = body.classList.contains("light");
-
-        localStorage.setItem("grapedev-theme", isLight ? "light" : "dark");
-      });
-
-      /* ================= MENU MOBILE ================= */
-
-      const mobileMenu = document.getElementById("mobileMenu");
-
-      const header = document.getElementById("header");
-
-      mobileMenu.addEventListener("click", () => {
-        header.classList.toggle("mobile-open");
-
-        const icon = mobileMenu.querySelector("i");
-
-        if (header.classList.contains("mobile-open")) {
-          icon.classList.remove("bi-list");
-          icon.classList.add("bi-x-lg");
-        } else {
-          icon.classList.remove("bi-x-lg");
-          icon.classList.add("bi-list");
-        }
-      });
-
-  })();
-
-      (function () {
-        const botao = document.getElementById("searchButton");
-
-        const overlay = document.getElementById("searchOverlay");
-
-        const campo = document.getElementById("searchInput");
-
-        const fecharBotao = document.getElementById("closeSearch");
-
-        const resultados = document.getElementById("searchResults");
-
-        if (!botao || !overlay || !campo || !fecharBotao || !resultados) return;
-
-        const paginas = [
-          [
-            "Início",
-            "Conheça a GrapeDev e nossas soluções digitais.",
-            "home.html",
-          ],
-
-          [
-            "Projetos",
-            "Conheça os projetos desenvolvidos pela GrapeDev.",
-            "projetos.html",
-          ],
-
-          [
-            "AquaFlow",
-            "Sistema inteligente de monitoramento e controle de água.",
-            "aquaflow.html",
-          ],
-
-          [
-            "Sobre nós",
-            "Conheça a equipe e a história da GrapeDev.",
-            "sobre_nos.html",
-          ],
-
-          [
-            "Cartão de Visita",
-            "Conheça o cartão digital da GrapeDev.",
-            "cartao.html",
-          ],
-
-          [
-            "Contato",
-            "Entre em contato com a equipe GrapeDev.",
-            "contato.html",
-          ],
-
-          [
-            "Produtos AquaFlow",
-            "Conheça os produtos e soluções do AquaFlow.",
-            "produtosaquaflow.html",
-          ],
-
-          [
-            "Bem-estar",
-            "Conheça o projeto Bem-estar.",
-            "produtosbemestar.html",
-          ],
-
-          [
-            "PetControl",
-            "Conheça o projeto PetControl.",
-            "produtospetcontrol.html",
-          ],
-
-          ["Dashboard", "Acesse o painel do AquaFlow.", "../backend/dashboard/dashboard.php"],
-
-          [
-            "Nex",
-            "Conheça o Nex, o assistente virtual da GrapeDev.",
-            "nex.html",
-          ],
-        ];
-
-        function escapar(texto) {
-          const div = document.createElement("div");
-
-          div.textContent = texto;
-
-          return div.innerHTML;
-        }
-
-        function mostrarResultados() {
-          const termo = campo.value.trim().toLowerCase();
-
-          resultados.innerHTML = "";
-
-          if (!termo) {
-            resultados.innerHTML =
-              '<div class="search-empty">Digite algo para pesquisar no site.</div>';
-
-            return;
-          }
-
-          const encontrados = paginas.filter(function (pagina) {
-            return (
-              pagina[0].toLowerCase().includes(termo) ||
-              pagina[1].toLowerCase().includes(termo)
-            );
-          });
-
-          if (!encontrados.length) {
-            resultados.innerHTML =
-              '<div class="search-empty">Nenhum resultado encontrado para "' +
-              escapar(campo.value) +
-              '".</div>';
-
-            return;
-          }
-
-          encontrados.forEach(function (pagina) {
-            const link = document.createElement("a");
-
-            link.className = "search-result";
-
-            link.href = pagina[2];
-
-            const titulo = document.createElement("strong");
-
-            titulo.textContent = pagina[0];
-
-            const descricao = document.createElement("span");
-
-            descricao.textContent = pagina[1];
-
-            link.appendChild(titulo);
-
-            link.appendChild(descricao);
-
-            resultados.appendChild(link);
-          });
-        }
-
-        function abrir() {
-          overlay.classList.add("active");
-
-          document.body.style.overflow = "hidden";
-
-          campo.value = "";
-
-          mostrarResultados();
-
-          setTimeout(function () {
-            campo.focus();
-          }, 100);
-        }
-
-        function fechar() {
-          overlay.classList.remove("active");
-
-          document.body.style.overflow = "";
-
-          campo.value = "";
-
-          resultados.innerHTML = "";
-        }
-
-        botao.addEventListener("click", abrir);
-
-        fecharBotao.addEventListener("click", fechar);
-
-        campo.addEventListener("input", mostrarResultados);
-
-        overlay.addEventListener("click", function (evento) {
-          if (evento.target === overlay) {
-            fechar();
-          }
-        });
-
-        document.addEventListener("keydown", function (evento) {
-          if (evento.key === "Escape" && overlay.classList.contains("active")) {
-            fechar();
-          }
-        });
-      })();
-
-</script>
-</body>
-
+    <footer class="footer">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <img src="../../storage/images/icone_uva_sem_fundo.png" alt="GrapeDev" />
+            GrapeDev <span>BR</span>
+          </div>
+          <p class="footer-description">Desenvolvendo soluções inteligentes para transformar ideias em tecnologia real.</p>
+        </div>
+        <div>
+          <h3 class="footer-title">Links rápidos</h3>
+          <div class="footer-links">
+            <a href="home.php">Início</a>
+            <a href="sobre_nos.html">Sobre nós</a>
+            <a href="cartao.html">Cartão de Visita</a>
+            <a href="contato.html">Contato</a>
+            <a href="../../backend/dashboard/dashboard.php">Dashboard</a>
+          </div>
+        </div>
+        <div>
+          <h3 class="footer-title">Projetos</h3>
+          <div class="footer-links">
+            <a href="aquaflow.html">AquaFlow</a>
+            <a href="produtosaquaflow.html">Produtos AquaFlow</a>
+            <a href="bemestar.html">Bem-Estar Academy</a>
+            <a href="petcontrol.html">PetControl</a>
+            <a href="catalogo.html">Catálogo</a>
+          </div>
+        </div>
+        <div>
+          <h3 class="footer-title">Sigam-nos</h3>
+          <div class="footer-socials">
+            <a href="#" class="footer-social" title="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="footer-social" title="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="footer-social" title="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+            <a href="#" class="footer-social" title="LinkedIn"><i class="bi bi-linkedin"></i></a>
+          </div>
+          <h3 class="footer-title">Formas de pagamento</h3>
+          <div class="payment-icons">
+            <span class="master">Mastercard</span><span class="visa">VISA</span><span class="amex">AMERICAN EXPRESS</span>
+            <span>ELO</span><span class="hiper">Hipercard</span><span>DISCOVER</span><span class="pix">PIX</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom"><div class="copyright">© 2026 GrapeDev. Todos os direitos reservados.</div></div>
+    </footer>
+
+    <script src="../js/grapedev-ui.js"></script>
+      <script src="../js/loja.js"></script>
+    <script src="../js/tema.js?v=1"></script>
+  </body>
 </html>

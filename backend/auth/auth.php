@@ -1,4 +1,3 @@
-
 <?php
 
 function iniciarSessao(): void
@@ -22,12 +21,13 @@ function destinoSeguro(
         return $padrao;
     }
 
-    if (
-        preg_match('#^(https?:)?//#i', $destino) ||
-        str_starts_with($destino, '/')
-    ) {
+    // nada de sites externos ("http://...", "//site")
+    if (preg_match('#^(https?:)?//#i', $destino) || preg_match('#^[a-z][a-z0-9+.-]*:#i', $destino) || str_contains($destino, '\\')) {
         return $padrao;
     }
+
+    // caminho absoluto dentro do próprio site vale (ex.: /grapedev/backend/dashboard/dashboard.php no XAMPP
+    // ou /backend/dashboard/dashboard.php no grapedev.com.br). Sites externos já foram barrados acima.
 
     return $destino;
 }

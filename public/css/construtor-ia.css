@@ -1,0 +1,106 @@
+/* AquaFlow · Construtor 3D com IA */
+[hidden] { display: none !important; } /* o "hidden" do HTML sempre vence (antes a tela "A IA está projetando…" não sumia) */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: #020a17; color: #eaf3ff; font-family: "Nunito", sans-serif; }
+button { font: inherit; cursor: pointer; }
+
+.ci { display: grid; grid-template-columns: 400px 1fr; height: 100vh; }
+
+/* ---------- painel ---------- */
+.ci-painel { display: flex; flex-direction: column; min-height: 0; padding: 20px 18px 16px; gap: 14px;
+  background: linear-gradient(180deg, #061633 0%, #030d20 100%); border-right: 1px solid rgba(56, 189, 248, .14); }
+.ci-topo { display: flex; align-items: center; gap: 14px; }
+.ci-voltar { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; color: #cfe6ff; text-decoration: none;
+  background: rgba(56, 189, 248, .08); border: 1px solid rgba(56, 189, 248, .2); transition: .2s; }
+.ci-voltar:hover { background: rgba(56, 189, 248, .18); transform: translateX(-2px); }
+.ci-selo { display: inline-flex; align-items: center; gap: 6px; font: 800 10px "Nunito"; letter-spacing: .2em; text-transform: uppercase; color: #38bdf8; }
+.ci-topo h1 { font: 400 34px/1 "Bebas Neue", Impact, sans-serif; letter-spacing: .03em; }
+
+.ci-conversa { flex: 1; min-height: 120px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding-right: 4px; }
+.ci-conversa::-webkit-scrollbar { width: 6px; } .ci-conversa::-webkit-scrollbar-thumb { background: rgba(56, 189, 248, .25); border-radius: 6px; }
+.ci-msg { max-width: 92%; padding: 11px 14px; border-radius: 16px; font-size: 14px; line-height: 1.5; animation: ciEntra .3s ease; }
+.ci-msg.ia { align-self: flex-start; background: rgba(56, 189, 248, .09); border: 1px solid rgba(56, 189, 248, .18); border-bottom-left-radius: 4px; }
+.ci-msg.eu { align-self: flex-end; background: linear-gradient(110deg, #0a5ce0, #1d8cf0); border-bottom-right-radius: 4px; }
+.ci-msg.erro { border-color: rgba(255, 90, 110, .4); background: rgba(255, 90, 110, .08); }
+.ci-msg small { display: block; margin-top: 6px; font-size: 11px; color: #7fb6ee; }
+@keyframes ciEntra { from { opacity: 0; transform: translateY(6px); } }
+
+.ci-exemplos { display: flex; flex-direction: column; gap: 6px; }
+.ci-exemplos button { text-align: left; padding: 9px 12px; border-radius: 12px; font-size: 12.5px; color: #bcd6f5;
+  background: rgba(255, 255, 255, .03); border: 1px dashed rgba(56, 189, 248, .28); transition: .2s; }
+.ci-exemplos button:hover { background: rgba(56, 189, 248, .1); color: #fff; }
+
+.ci-form { display: flex; flex-direction: column; gap: 8px; padding: 10px; border-radius: 16px; background: rgba(2, 10, 23, .6); border: 1px solid rgba(56, 189, 248, .22); }
+.ci-form textarea { resize: none; border: 0; outline: 0; background: transparent; color: #eaf3ff; font: 600 14px/1.5 "Nunito"; }
+.ci-form textarea::placeholder { color: #6f8fb4; }
+.ci-form-acoes { display: flex; justify-content: space-between; gap: 8px; }
+.ci-novo { padding: 0 12px; height: 40px; border-radius: 11px; background: transparent; color: #a9c6ea; border: 1px solid rgba(169, 198, 234, .25); }
+.ci-gerar { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 18px; border: 0; border-radius: 11px; color: #fff; font-weight: 900;
+  background: linear-gradient(100deg, #0a5ce0, #38bdf8); box-shadow: 0 10px 26px -10px rgba(56, 189, 248, .9); transition: .2s; }
+.ci-gerar:hover { transform: translateY(-1px); } .ci-gerar:disabled { opacity: .55; cursor: wait; transform: none; }
+
+.ci-salvos h2 { font: 800 11px "Nunito"; letter-spacing: .18em; text-transform: uppercase; color: #7fb6ee; margin-bottom: 8px; }
+.ci-salvos ul { list-style: none; display: flex; flex-direction: column; gap: 6px; max-height: 150px; overflow-y: auto; }
+.ci-salvos li { display: flex; gap: 6px; } .ci-salvos li.vazio { font-size: 12.5px; color: #6f8fb4; }
+.ci-salvos li > button:first-child { flex: 1; display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 10px; color: #dbeafe; text-align: left;
+  background: rgba(255, 255, 255, .03); border: 1px solid rgba(56, 189, 248, .14); }
+.ci-salvos li span { flex: 1; font-size: 13px; font-weight: 700; } .ci-salvos li small { color: #6f8fb4; font-size: 11px; }
+.ci-del { width: 34px; border-radius: 10px; background: transparent; color: #7f93ad; border: 1px solid rgba(255, 255, 255, .08); }
+.ci-del:hover { color: #ff6b80; border-color: rgba(255, 107, 128, .4); }
+
+/* ---------- palco 3D ---------- */
+.ci-palco { position: relative; min-width: 0; background: radial-gradient(100% 80% at 50% 0%, #0b2a5c, #020a17 75%); }
+.ci-cena { position: absolute; inset: 0; }
+.ci-cena canvas { display: block; }
+.ci-vazio, .ci-carregando { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 8px; text-align: center; pointer-events: none; }
+.ci-vazio i { font-size: 54px; color: #38bdf8; opacity: .8; } .ci-vazio strong { font: 400 30px "Bebas Neue", Impact, sans-serif; letter-spacing: .04em; }
+.ci-vazio span, .ci-carregando span { color: #8fb0d6; font-size: 14px; }
+.ci-carregando { background: rgba(2, 10, 23, .55); backdrop-filter: blur(6px); z-index: 5; }
+.ci-carregando strong { font: 400 28px "Bebas Neue", Impact, sans-serif; letter-spacing: .05em; }
+.ci-gota { width: 46px; height: 46px; border-radius: 0 50% 50% 50%; transform: rotate(45deg);
+  background: radial-gradient(circle at 35% 35%, #e8fbff, #38bdf8 45%, #0636a8); animation: ciPinga 1.1s ease-in-out infinite; box-shadow: 0 0 30px rgba(56, 189, 248, .6); }
+@keyframes ciPinga { 50% { transform: rotate(45deg) translate(-6px, -6px) scale(.9); } }
+
+.ci-resumo { position: absolute; top: 18px; left: 18px; right: 18px; display: flex; flex-wrap: wrap; gap: 8px; z-index: 3; pointer-events: none; }
+.ci-resumo span { padding: 7px 12px; border-radius: 999px; font: 800 12px "Nunito"; background: rgba(2, 10, 23, .62); border: 1px solid rgba(56, 189, 248, .25); backdrop-filter: blur(8px); }
+.ci-resumo span.nome { font: 400 18px "Bebas Neue", Impact, sans-serif; letter-spacing: .05em; color: #7dd3fc; }
+
+.ci-barra { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; padding: 8px; z-index: 3;
+  border-radius: 16px; background: rgba(2, 10, 23, .72); border: 1px solid rgba(56, 189, 248, .22); backdrop-filter: blur(10px); max-width: calc(100% - 24px); overflow-x: auto; }
+.ci-barra button { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border-radius: 10px; white-space: nowrap;
+  background: transparent; color: #a9c6ea; border: 1px solid transparent; font-weight: 800; font-size: 12.5px; }
+.ci-barra button:hover { color: #fff; background: rgba(255, 255, 255, .05); }
+.ci-barra button.on { color: #fff; background: rgba(56, 189, 248, .16); border-color: rgba(56, 189, 248, .35); }
+.ci-grupo { display: flex; gap: 4px; padding-right: 8px; margin-right: 2px; border-right: 1px solid rgba(255, 255, 255, .1); }
+.ci-barra .ci-salvar { color: #fff; background: linear-gradient(100deg, #0a5ce0, #38bdf8); }
+
+.ci-ponto { position: absolute; right: 18px; top: 70px; width: 280px; padding: 16px; z-index: 4; border-radius: 16px;
+  background: rgba(3, 17, 39, .9); border: 1px solid rgba(34, 211, 238, .35); backdrop-filter: blur(10px); animation: ciEntra .25s ease; }
+.ci-ponto-tag { font: 800 10px "Nunito"; letter-spacing: .18em; text-transform: uppercase; color: #22d3ee; }
+.ci-ponto strong { display: block; margin: 6px 0; font: 400 26px "Bebas Neue", Impact, sans-serif; letter-spacing: .04em; }
+.ci-ponto p { font-size: 13px; color: #a9c6ea; line-height: 1.5; }
+.ci-link { display: inline-flex; gap: 6px; margin-top: 10px; color: #7dd3fc; font-weight: 800; font-size: 13px; text-decoration: none; }
+.ci-x { position: absolute; top: 10px; right: 10px; width: 28px; height: 28px; border-radius: 8px; border: 0; background: rgba(255, 255, 255, .06); color: #a9c6ea; }
+.ci-toast { position: absolute; left: 50%; top: 18px; transform: translateX(-50%); padding: 10px 16px; border-radius: 12px; z-index: 6;
+  background: #0a5ce0; font-weight: 800; font-size: 13px; box-shadow: 0 12px 30px -10px rgba(10, 92, 224, .9); }
+
+@media (max-width: 900px) {
+  .ci { grid-template-columns: 1fr; grid-template-rows: 55vh auto; height: auto; }
+  .ci-palco { order: -1; min-height: 55vh; }
+  .ci-painel { border-right: 0; border-top: 1px solid rgba(56, 189, 248, .14); }
+  .ci-conversa { max-height: 260px; }
+  .ci-ponto { left: 12px; right: 12px; width: auto; top: auto; bottom: 74px; }
+}
+
+/* ---------- Raio-X ---------- */
+.ci-barra .ci-raio.on { color: #fff; background: linear-gradient(100deg, #0e7490, #22d3ee); border-color: transparent; box-shadow: 0 0 18px rgba(34, 211, 238, .55); }
+#btnVazar.on { color: #fff; background: rgba(255, 77, 109, .22); border-color: rgba(255, 77, 109, .6); }
+.ci-legenda { position: absolute; left: 18px; bottom: 80px; z-index: 3; display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; max-width: 280px;
+  border-radius: 14px; background: rgba(2, 10, 23, .8); border: 1px solid rgba(34, 211, 238, .35); backdrop-filter: blur(8px); font-size: 12.5px; color: #cfe6ff; }
+.ci-legenda strong { font: 400 20px "Bebas Neue", Impact, sans-serif; letter-spacing: .06em; color: #22d3ee; }
+.ci-legenda span { display: flex; align-items: center; gap: 8px; font-weight: 700; }
+.ci-legenda span i { width: 22px; height: 5px; border-radius: 3px; display: inline-block; }
+.ci-legenda small { margin-top: 4px; color: #93c5fd; font-size: 12px; line-height: 1.4; }
+.ci-alerta { display: inline-flex; align-items: center; gap: 6px; margin: 2px 0 8px; padding: 5px 10px; border-radius: 999px; font: 800 12px "Nunito";
+  color: #ffd1da; background: rgba(255, 77, 109, .18); border: 1px solid rgba(255, 77, 109, .5); }
+@media (max-width: 900px) { .ci-legenda { bottom: auto; top: 60px; } }

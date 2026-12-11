@@ -1,9 +1,15 @@
 <?php
-session_start();
-include("conexao.php");
-include("local_contexto.php");
-
+/* Vazamentos ativos do local atual (usado pelo "Monitoramento 3D" do dashboard). */
 header("Content-Type: application/json; charset=utf-8");
+header("Cache-Control: no-store");
+
+require_once __DIR__ . "/../auth/auth.php";
+ob_start();
+require_once __DIR__ . "/../database/conexao.php";
+require_once __DIR__ . "/../locais/local_contexto.php";
+ob_end_clean();
+iniciarSessao();
+session_write_close(); // só lê a sessão: não trava as outras chamadas do dashboard
 
 if (!isset($_SESSION["usuario_id"])) {
     http_response_code(401);

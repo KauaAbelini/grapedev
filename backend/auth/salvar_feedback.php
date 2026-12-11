@@ -3,7 +3,7 @@
 include("conexao.php");
 
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
-    header("Location: home.html");
+    header("Location: home.php");
     exit();
 }
 
@@ -14,17 +14,17 @@ $comentario = trim($_POST["comentario"] ?? "");
 
 // Validações
 if ($nome === "" || $comentario === "") {
-    header("Location: home.html?feedback=erro");
+    header("Location: home.php?feedback=erro");
     exit();
 }
 
 if ($nota < 1 || $nota > 5) {
-    header("Location: home.html?feedback=erro");
+    header("Location: home.php?feedback=erro");
     exit();
 }
 
 if ($email !== "" && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
-    header("Location: home.html?feedback=erro");
+    header("Location: home.php?feedback=erro");
     exit();
 }
 
@@ -48,7 +48,7 @@ $stmt->bind_param(
 
 if ($stmt->execute()) {
 
-    header("Location: home.html?feedback=sucesso");
+    header("Location: home.php?feedback=sucesso");
     exit();
 
 } else {
